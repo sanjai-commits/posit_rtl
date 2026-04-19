@@ -17,10 +17,7 @@ reg signed [5:0] exp_scale;
 reg [2:0] exp_frac;
 
 // ---------- Instantiate DUT ----------
-posit_decoder #(
-    .N(N),
-    .ES(ES)
-) dut (
+posit_decoder dut (
     .posit_val(posit_val),
     .scale_val(scale_val),
     .frac_val(frac_val)
@@ -56,8 +53,8 @@ initial begin
     // exponent = 01 → 1
     // scale = 1*4 + 1 = 5
     // fraction bits = 01 → aligned = 001
-    posit_val = 8'b00010101;
-    exp_scale = -7;
+    posit_val = 8'b10001011;
+    exp_scale = 10;
     exp_frac  = 3'b001;
     check_result();
 

@@ -7,7 +7,7 @@ module exception_detector#(
     input          [N-1:0]posit_val,
     output                sign_bit,
     output signed   [5:0] scale_val,
-    output          [2:0] frac_val,
+    // output          [2:0] frac_val,
     output reg     [N-5:0]mantissa,
     output                zero_flag,
     output                nar_flag
@@ -27,7 +27,7 @@ posit_decoder #(
     .posit_val(posit_val),
     .sign_bit(dec_sign_bit),
     .scale_val(dec_scale),
-    .frac_val(dec_frac),
+    // .frac_val(dec_frac),
     .mantissa(dec_mantissa)
 );
 

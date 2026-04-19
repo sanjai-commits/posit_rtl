@@ -2,37 +2,37 @@ module leading_bit_detector #(
     parameter IN_W  = 7,
     parameter OUT_W = 3
 )(
-    input  [IN_W-1:0] data_in,
-    input                  leading_bit,
-    output reg [OUT_W-1:0] run_count
+    input  [IN_W-1:0]      data_in_i,
+    input                  leading_bit_i,
+    output reg [OUT_W-1:0] run_count_o
 );
 
 always @(*) begin
 
-    if (leading_bit) begin
+    if (leading_bit_i) begin
         // Leading ONE detector
-        casez(data_in)
-            7'b1111111: run_count = 3'd7;
-            7'b1111110: run_count = 3'd6;
-            7'b111110?: run_count = 3'd5;
-            7'b11110??: run_count = 3'd4;
-            7'b1110???: run_count = 3'd3;
-            7'b110????: run_count = 3'd2;
-            7'b10?????: run_count = 3'd1;
-            default:   run_count = 3'd1;
+        casez(data_in_i)
+            7'b1111111: run_count_o = 3'd7;
+            7'b1111110: run_count_o = 3'd6;
+            7'b111110?: run_count_o = 3'd5;
+            7'b11110??: run_count_o = 3'd4;
+            7'b1110???: run_count_o = 3'd3;
+            7'b110????: run_count_o = 3'd2;
+            7'b10?????: run_count_o = 3'd1;
+            default:   run_count_o = 3'd1;
         endcase
     end
     else begin
         // Leading ZERO detector
-        casez(data_in)
-            7'b0000000: run_count = 3'd7;
-            7'b0000001: run_count = 3'd6;
-            7'b000001?: run_count = 3'd5;
-            7'b00001??: run_count = 3'd4;
-            7'b0001???: run_count = 3'd3;
-            7'b001????: run_count = 3'd2;
-            7'b01?????: run_count = 3'd1;
-            default:   run_count = 3'd1;
+        casez(data_in_i)
+            7'b0000000: run_count_o = 3'd7;
+            7'b0000001: run_count_o = 3'd6;
+            7'b000001?: run_count_o = 3'd5;
+            7'b00001??: run_count_o = 3'd4;
+            7'b0001???: run_count_o = 3'd3;
+            7'b001????: run_count_o = 3'd2;
+            7'b01?????: run_count_o = 3'd1;
+            default:   run_count_o = 3'd1;
         endcase
     end
 end

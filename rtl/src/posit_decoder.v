@@ -1,21 +1,22 @@
 `timescale 1ns/1ps
 `include "POSIT_CONSTANT.vh"
+`include "leading_bit_detector.v"
 
 //Decoder converts the posit format to scale and fraction part
 module posit_decoder #(
     parameter       N  = 8,
     parameter       ES = 2
 )(
-    input           [N-1:0]posit_val,//0_110_01_010
-    output          sign_bit,
-    output signed   [5:0] scale_val,
-    output          [2:0] frac_val,
-    output   reg    [N-5:0]mantissa
+    input           [N-1:0]posit_val_i,//0_110_01_010
+    output          sign_bit_o,
+    output signed   [5:0] scale_val_o,
+    // output          [2:0] frac_val_o,
+    output   reg    [N-5:0]mantissa_o
 );
 
 // ---------- Wire/Reg declarations -----------------
 // wire                sign_bit;
-
+wire [N-1:0]         posit_mag;
 wire                 regime_bit;
 wire [2:0]           run_count; // 0 -> 7
 reg signed [3:0]     k;         //-8 → +7
@@ -34,18 +35,18 @@ reg  [1:0]           shift_amt;
 // reg  [N-5:0]         mantissa;
 
 // ---------- sign bit ------------------------------
-assign sign_bit     = posit_val[N-1];
+assign sign_bit_o     = posit_val_i[N-1];
+
+// --- Conversion of -ve number to 2's complement ---
+assign posit_mag    = sign_bit_o ? (~posit_val_i + 1'b1) : posit_val_i;
 
 // ---------- k and regime bit -----------------------
-assign regime_bit = posit_val[N-2];
+assign regime_bit   = posit_mag[N-2];
 
-leading_bit_detector #(
-        .input_dim(7),
-        .output_dim(3)
-    )inst_1(
-        .data_in(posit_val[N-2:0]),
-        .leading_bit(regime_bit),
-        .run_count(run_count)
+leading_bit_detector inst_1(
+        .data_in_i(posit_mag[N-2:0]),
+        .leading_bit_i(regime_bit),
+        .run_count_o(run_count)
     );
 
 always @(*) begin
@@ -67,11 +68,11 @@ assign range = k <<< ES;
 //achieved dynamic bit slicing with shifting and masking
 always @(*) begin
     if(count >= ES)begin
-        exponent = (posit_val >> (N-3-run_count-ES+1)) & ((1<<ES)-1);
+        exponent = (posit_mag >> (N-3-run_count-ES+1)) & ((1<<ES)-1);
         count = count - ES;
     end
     else if (count > 0 && count < ES) begin //consider count is 1 
-        exponent = (posit_val >> (N-3-run_count-count+1)) & ((1<<count)-1);
+        exponent = (posit_mag >> (N-3-run_count-count+1)) & ((1<<count)-1);
         count = 4'd0;
     end
     else begin
@@ -80,7 +81,7 @@ always @(*) begin
     end
 end
 
-assign scale_val = range + exponent;
+assign scale_val_o = range + exponent;
 
 // ---------- fraction ------------------------------
 assign fract_index_raw = N-3-run_count-ES;//check for case when only one fract bit
@@ -92,7 +93,7 @@ always @(*) begin
         fract_bits = 3'd0;
     end
     else begin //when fract is 1/2/3 bits
-        fract_bits = posit_val & fract_mask;//equals  shift_amt[2:0] with mask
+        fract_bits = posit_mag & fract_mask;//equals  shift_amt[2:0] with mask
     end
 end
 
@@ -104,11 +105,11 @@ always @(*) begin
     else
         shift_amt = 3 - (fract_index + 1);
 
-    //to make it align fixed point format 1.fff
+    //to make it align fixed point format
     shifted_fract_bits = fract_bits << shift_amt;
-    mantissa = {1'b1, shifted_fract_bits};
+    mantissa_o = {1'b1, shifted_fract_bits};
 end
 
-assign frac_val = fract_bits;
+//  assign frac_val_o = fract_bits;
 
 endmodule
