@@ -10,7 +10,6 @@ module posit_decoder #(
     input           [N-1:0]posit_val_i,//0_110_01_010
     output          sign_bit_o,
     output signed   [5:0] scale_val_o,
-    // output          [2:0] frac_val_o,
     output   reg    [N-5:0]mantissa_o
 );
 
@@ -22,7 +21,8 @@ wire [2:0]           run_count; // 0 -> 7
 reg signed [3:0]     k;         //-8 → +7
 wire signed [5:0]    range;     //-24 → +24
 
-reg [3:0] count;
+wire [3:0] count;
+reg [3:0] count_rem;
 
 reg [ES-1:0]         exponent;
 
@@ -56,9 +56,8 @@ end
 
 //count and condition to include/exclude R0_bar count
 // assign count = (run_count < 3'd7) ? N - 2 - run_count : N - 1 - run_count;
-always@(*)begin
-    count = (run_count != (N-1)) ? N - 2 - run_count : 0;
-end
+
+assign count = (run_count != (N-1)) ? N - 2 - run_count : 0;
 
 
 // range = k * 2^ES
@@ -67,17 +66,18 @@ assign range = k <<< ES;
 // ---------- exponent ------------------------------
 //achieved dynamic bit slicing with shifting and masking
 always @(*) begin
-    if(count >= ES)begin
-        exponent = (posit_mag >> (N-3-run_count-ES+1)) & ((1<<ES)-1);
-        count = count - ES;
+    count_rem = count;
+    if(count_rem >= ES)begin
+        exponent = (posit_mag >> (N-3-run_count-ES+1)) & ((1'b1<<ES)-1);
+        count_rem = count_rem - ES;
     end
-    else if (count > 0 && count < ES) begin //consider count is 1 
-        exponent = (posit_mag >> (N-3-run_count-count+1)) & ((1<<count)-1);
-        count = 4'd0;
+    else if (count_rem > 0 && count_rem < ES) begin //consider count is 1 
+        exponent = (posit_mag >> (N-3-run_count-count_rem+1)) & ((1'b1<<count_rem)-1);
+        count_rem = 4'd0;
     end
     else begin
         exponent = {ES{1'b0}};
-        count = 4'd0;
+        count_rem = 4'd0;
     end
 end
 
@@ -109,7 +109,5 @@ always @(*) begin
     shifted_fract_bits = fract_bits << shift_amt;
     mantissa_o = {1'b1, shifted_fract_bits};
 end
-
-//  assign frac_val_o = fract_bits;
 
 endmodule
