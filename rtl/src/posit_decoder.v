@@ -25,6 +25,7 @@ wire [3:0] count;
 reg [3:0] count_rem;
 
 reg [ES-1:0]         exponent;
+reg [ES-1:0]         exponent_raw;
 
 wire [2:0]           fract_index;
 wire signed [3:0]    fract_index_raw;
@@ -72,7 +73,8 @@ always @(*) begin
         count_rem = count_rem - ES;
     end
     else if (count_rem > 0 && count_rem < ES) begin //consider count is 1 
-        exponent = (posit_mag >> (N-3-run_count-count_rem+1)) & ((1'b1<<count_rem)-1);
+        exponent_raw = (posit_mag >> (N-3-run_count-count_rem+1)) & ((1'b1<<count_rem)-1);
+        exponent = exponent_raw << 1;
         count_rem = 4'd0;
     end
     else begin
