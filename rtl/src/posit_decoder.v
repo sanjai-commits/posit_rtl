@@ -7,7 +7,7 @@ module posit_decoder #(
     parameter       N  = 8,
     parameter       ES = 2
 )(
-    input           [N-1:0]posit_val_i,//0_110_01_010
+    input           [N-1:0]posit_val_i,
     output          sign_bit_o,
     output signed   [5:0] scale_val_o,
     output   reg    [N-5:0]mantissa_o
@@ -56,8 +56,6 @@ always @(*) begin
 end
 
 //count and condition to include/exclude R0_bar count
-// assign count = (run_count < 3'd7) ? N - 2 - run_count : N - 1 - run_count;
-
 assign count = (run_count != (N-1)) ? N - 2 - run_count : 0;
 
 

@@ -13,7 +13,7 @@ module posit_multiplier #(
     input [3:0] mantissa_b_i,
 
     output sign_bit_o,
-    output signed [5:0] scale_val_o,
+    output reg signed [5:0] scale_val_o,
     output reg [MANT_WIDTH-1:0] mantissa_o
 );
 
@@ -33,10 +33,10 @@ assign mantissa_product = mantissa_a_i * mantissa_b_i;
 // ---------- Normalise -----------------------------
 always @(*) begin
     if (mantissa_product[2*MANT_WIDTH-1]) begin
-        mantissa_o = mantissa_product[2*MANT_WIDTH-1:MANT_WIDTH];
+        mantissa_o = mantissa_product[2*MANT_WIDTH-1:MANT_WIDTH];//7:4
         scale_val_o = scale_sum + 1;
     end else begin
-        mantissa_o = mantissa_product[2*MANT_WIDTH-2:MANT_WIDTH-1];
+        mantissa_o = mantissa_product[2*MANT_WIDTH-2:MANT_WIDTH-1];//6:3
         scale_val_o = scale_sum;
     end
 end

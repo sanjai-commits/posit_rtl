@@ -3,42 +3,88 @@
 
 module posit_top #(
     parameter N  = 8,
-    parameter ES = 2
+    parameter ES = 2,
+    parameter MANT_WIDTH = 4
 )(
-    input  [N-1:0] posit_val_i,
-    output signed [31:0] p_val_o
+    input  [N-1:0] posit_valA_i,
+    input  [N-1:0] posit_valB_i,
+    output signed [31:0] p_val_o,
+    output signed [5:0] scale_valA,
+    output [N-5:0] mantissaA,
+    output signed [5:0] scale_valB,
+    output [N-5:0] mantissaB
 );
 
-wire zero_flag_w;
-wire nar_flag_w;
+wire zero_flagA_w;
+wire nar_flagA_w;
 
-wire sign_bit;
-wire signed [5:0] scale_val;
-wire [N-5:0] mantissa;
+wire zero_flagB_w;
+wire nar_flagB_w;
+
+wire sign_bitA;
+// wire signed [5:0] scale_valA;
+// wire [N-5:0] mantissaA;
+
+wire sign_bitB;
+// wire signed [5:0] scale_valB;
+// wire [N-5:0] mantissaB;
+
+wire sign_bit_mul;
+wire signed [5:0] scale_val_mul;
+wire [N-5:0] mantissa_mul;
 
 // ----- Exception Detector and Decoder------
 exception_detector#(
     .N(N),
     .ES(ES)
-) expection_detector_inst(
-    .posit_val(posit_val_i),
-    .sign_bit(sign_bit),
-    .scale_val(scale_val),
-    .mantissa(mantissa),
-    .zero_flag(zero_flag_w),
-    .nar_flag(nar_flag_w)
+) expection_detector_iA(
+    .posit_val_i(posit_valA_i),
+    .sign_bit_o(sign_bitA),
+    .scale_val_o(scale_valA),
+    .mantissa_o(mantissaA),
+    .zero_flag_o(zero_flagA_w),
+    .nar_flag_o(nar_flagA_w)
+);
+
+exception_detector#(
+    .N(N),
+    .ES(ES)
+) expection_detector_iB(
+    .posit_val_i(posit_valB_i),
+    .sign_bit_o(sign_bitB),
+    .scale_val_o(scale_valB),
+    .mantissa_o(mantissaB),
+    .zero_flag_o(zero_flagB_w),
+    .nar_flag_o(nar_flagB_w)
+);
+
+// ---------------- Multiplier ----------------
+posit_multiplier#(
+    .N(N),
+    .ES(ES),
+    .MANT_WIDTH(MANT_WIDTH)
+)posit_multiplier_i(
+    .sign_bit_a_i(sign_bitA),
+    .sign_bit_b_i(sign_bitB),
+    .scale_val_a_i(scale_valA),
+    .scale_val_b_i(scale_valB),
+    .mantissa_a_i(mantissaA),
+    .mantissa_b_i(mantissaB),
+    .sign_bit_o(sign_bit_mul),
+    .scale_val_o(scale_val_mul),
+    .mantissa_o(mantissa_mul)
 );
 
 // ---------------- Scaler ----------------
 posit_scaler #(
     .N(N),
     .ES(ES)
-) u_scaler (
-    .sign_bit_i  (sign_bit),
-    .scale_val_i (scale_val),
-    .mantissa_i  (mantissa),
-    .zero_flag_i(zero_flag_w),
-    .nar_flag_i(nar_flag_w),
+) posit_scaler_i (
+    .sign_bit_i  (sign_bit_mul),
+    .scale_val_i (scale_val_mul),
+    .mantissa_i  (mantissa_mul),
+    .zero_flag_i (zero_flagA_w || zero_flagB_w),
+    .nar_flag_i  (nar_flagA_w || nar_flagB_w),
     .p_val_o     (p_val_o)
 );
 
