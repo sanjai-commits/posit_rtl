@@ -22,15 +22,11 @@ wire zero_flagB_w;
 wire nar_flagB_w;
 
 wire sign_bitA;
-// wire signed [5:0] scale_valA;
-// wire [N-5:0] mantissaA;
 
 wire sign_bitB;
-// wire signed [5:0] scale_valB;
-// wire [N-5:0] mantissaB;
 
 wire sign_bit_mul;
-wire signed [5:0] scale_val_mul;
+wire signed [8:0] scale_val_mul;
 wire [N-5:0] mantissa_mul;
 
 // ----- Exception Detector and Decoder------

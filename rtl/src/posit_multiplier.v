@@ -13,13 +13,13 @@ module posit_multiplier #(
     input [3:0] mantissa_b_i,
 
     output sign_bit_o,
-    output reg signed [5:0] scale_val_o,
+    output reg signed [8:0] scale_val_o,
     output reg [MANT_WIDTH-1:0] mantissa_o
 );
 
 // ---------- Wire/Reg declarations -----------------
 wire [2*MANT_WIDTH-1:0] mantissa_product;
-wire signed [5:0] scale_sum;
+wire signed [8:0] scale_sum;
 
 // ---------- Sign ----------------------------------
 assign sign_bit_o = sign_bit_a_i ^ sign_bit_b_i;

@@ -6,7 +6,7 @@ module posit_scaler#(
     parameter ES = 2
 )(
     input                sign_bit_i,
-    input  signed [5:0]  scale_val_i,
+    input  signed [8:0]  scale_val_i,
     input        [N-5:0] mantissa_i,
     input                zero_flag_i,
     input                nar_flag_i,
@@ -15,7 +15,7 @@ module posit_scaler#(
 
 localparam FRAC_W = N-5;
 
-reg signed [6:0] effective_scale;
+reg signed [8:0] effective_scale;
 reg signed [31:0] temp;
 
 always @(*) begin
