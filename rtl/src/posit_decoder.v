@@ -10,6 +10,8 @@ module posit_decoder #(
     input           [N-1:0]posit_val_i,
     output          sign_bit_o,
     output signed   [5:0] scale_val_o,
+    output signed   [5:0] regime_o,
+    output          [1:0] exponent_o,
     output   reg    [N-5:0]mantissa_o
 );
 
@@ -20,6 +22,7 @@ wire                 regime_bit;
 wire [2:0]           run_count; // 0 -> 7
 reg signed [3:0]     k;         //-8 → +7
 wire signed [5:0]    range;     //-24 → +24
+wire signed [5:0]    regime;     //-24 → +24
 
 wire [3:0] count;
 reg [3:0] count_rem;
@@ -61,6 +64,7 @@ assign count = (run_count != (N-1)) ? N - 2 - run_count : 0;
 
 // range = k * 2^ES
 assign range = k <<< ES;
+assign regime = k; 
 
 // ---------- exponent ------------------------------
 //achieved dynamic bit slicing with shifting and masking
@@ -82,6 +86,8 @@ always @(*) begin
 end
 
 assign scale_val_o = range + exponent;
+assign regime_o = regime;
+assign exponent_o = exponent;
 
 // ---------- fraction ------------------------------
 assign fract_index_raw = N-3-run_count-ES;//check for case when only one fract bit
