@@ -11,13 +11,17 @@ reg  [N-1:0] posit_valA_i;
 reg  [N-1:0] posit_valB_i;
 
 // DUT output
-wire signed [31:0] p_val_o;
+// wire signed [31:0] p_val_o;
 
- wire signed [5:0] scale_valA;
- wire [N-5:0] mantissaA;
+//  wire signed [5:0] scale_valA;
+//  wire [N-5:0] mantissaA;
 
- wire signed [5:0] scale_valB;
- wire [N-5:0] mantissaB;
+//  wire signed [5:0] scale_valB;
+//  wire [N-5:0] mantissaB;
+wire sign_bit_o;
+wire [3:0] expA_o;
+wire signed [7:0] kA_o;
+wire [63:0] product_o;
 
 // Instantiate DUT
 posit_top #(
@@ -27,11 +31,15 @@ posit_top #(
 ) dut (
     .posit_valA_i(posit_valA_i),
     .posit_valB_i(posit_valB_i),
-    .p_val_o(p_val_o),
-    .scale_valA(scale_valA),
-    .mantissaA(mantissaA),
-    .scale_valB(scale_valB),
-    .mantissaB(mantissaB)
+    .sign_bit_o(sign_bit_o),
+    .expA_o(expA_o),
+    .kA_o(kA_o),
+    .product_o(product_o)
+    // .p_val_o(p_val_o),
+    // .scale_valA(scale_valA),
+    // .mantissaA(mantissaA),
+    // .scale_valB(scale_valB),
+    // .mantissaB(mantissaB)
 );
 
 // -------------------- Task --------------------
@@ -41,8 +49,9 @@ begin
     posit_valB_i = b;
     #10;
     
-    $display("TIME=%0t | A=%b | B=%b | OUTPUT=%0d | scale_A=%b | Man_A=%b | scale_B=%b | Man_B=%b" ,
-              $time, a, b, p_val_o, scale_valA, mantissaA,scale_valB, mantissaB);
+    $display("Finish");
+    // $display("TIME=%0t | A=%b | B=%b | OUTPUT=%0d | scale_A=%b | Man_A=%b | scale_B=%b | Man_B=%b" ,
+    //           $time, a, b, p_val_o, scale_valA, mantissaA,scale_valB, mantissaB);
 end
 endtask
 
@@ -55,13 +64,8 @@ initial begin
     $dumpvars(0, posit_top_tb);
 
     // ---------------- Basic Cases ----------------
-    apply_test(8'b1111_1111, 8'b1111_1111);
-    //  apply_test(8'b1110_1110, 8'b1000_1001); // 40 * 40
-    //  apply_test(8'b1111_1111, 8'b1111_1110); // 40 * 40
-//    apply_test(8'b00000000, 8'b00000000); // 0 * 0
-//    apply_test(8'b00000000, 8'b01000000); // 0 * x
-//    apply_test(8'b01000000, 8'b01000000); // 1 * 1
-//    apply_test(8'b01000000, 8'b00100000); // 1 * 0.5 (example)
+    apply_test( 8'b0001_0010, 8'b0111_0111);
+//    apply_test(8'b0111_0111, 8'b0001_0101 );
 
     // ---------------- Random Cases ----------------
 //    repeat (10) begin

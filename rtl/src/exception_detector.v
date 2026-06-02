@@ -26,7 +26,7 @@ wire dec_sign_bit;
 posit_decoder #(
     .N(N),
     .ES(ES)
-) decoder_inst (
+) decoder_i (
     .posit_val_i(posit_val_i),
     .sign_bit_o(dec_sign_bit),
     .scale_val_o(dec_scale),
@@ -42,7 +42,7 @@ assign nar_flag_o = (posit_val_i == {1'b1, {(N-1){1'b0}}});
 // ---------- mux to handle exception ----------------
 always @(*) begin
     if(zero_flag_o)begin
-        sign_bit_o = dec_sign_bit;//change to '0
+        sign_bit_o = 1'b0;
         scale_val_o = 0;
         regime_o = 0;
         exponent_o = 0;
