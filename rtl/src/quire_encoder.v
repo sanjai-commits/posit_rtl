@@ -8,12 +8,7 @@ module quire_encoder#(
     input  signed [(16*N_CRT)-1:0]     quire_acc_i,
     input                              quire_nar_i,
     input                              quire_zero_i,
-    output reg [N-1:0]                 posit_val_o,
-    //output      [N-1-5:0]                 fracA,
-    output signed [9:0]                 kA_e_o,
-    output        [9:0]                 expA_e_o,
-    output        [31:0]                regime_e_o//,
-    // output        [31:0]                fracA32_o
+    output      [N-1:0]                posit_val_o
 );
 
 localparam QUIRE_BIAS  = (8*N_CRT) - 16; //why 16?
@@ -38,14 +33,21 @@ reg                            bitsMore;
 //----------------Posit variables---------------------------
 wire signed [9:0]             shifted_amt;
 wire signed [9:0]             kA;        //size should be adjusted latter
-// wire [9:0]                    expA;
+reg [N-1:0]                   expA;
+reg [N-1:0]                   expA_8;
+reg [N-1:0]                   expA_used;
 reg [9:0]                     regA;
 reg                           regSA;
 
 reg [7:0]                     regime;     //both sign and regime binded 6 or 7 bits
-reg [N-1-5:0]                 fracA;//3 bits
-// reg [31:0]                    fracA32;//temp 32 bits for verification
-reg [5:0]                     frac_shift;
+reg [2:0]                     fracA;
+reg [7:0]                     fracA_8;
+reg signed [5:0]              frac_keep_bits;
+reg signed [5:0]              frac_shift;
+
+reg signed [1:0]              expA_shift;
+reg [N-1:0]                   posit_temp;
+reg                           increment;   
 
 //------handling nar and zero case explicitly---------------
 
@@ -83,85 +85,91 @@ assign sticky_bit_flag = |(quire_acc_w & mask);
 assign shifted_amt = ((16*N_CRT)-1) - zero_count_w;
 
 //for shift_amt positive value 
-assign kA          =  (shifted_amt >=0) ? (shifted_amt - QUIRE_BIAS) >> 2 
-                                        : ((-shifted_amt) - QUIRE_BIAS) >> 2;
+assign kA          =  (shifted_amt >=0) ? (shifted_amt - QUIRE_BIAS) >>> 2 
+                                        : ((-shifted_amt) - QUIRE_BIAS) >>> 2;
 
 //--------------------Exponent bit-------------------------------------
-assign expA_e_o    = (shifted_amt >=0) ? (shifted_amt - QUIRE_BIAS) - (kA << 2)
-                                    : ((-shifted_amt) - QUIRE_BIAS) - (kA << 2);
 
-assign kA_e_o   = kA;
+always @(*) begin
+    expA    = (shifted_amt >=0) ? (shifted_amt - QUIRE_BIAS) - (kA << 2)
+                                    : ((-shifted_amt) - QUIRE_BIAS) - (kA << 2);   
+end
+
 //--------------------Regime construction-----------------------------------
 always@(*)begin
     if(kA < 0)begin  //-ve number 
         regA   = -kA;
-        regSA  = 0;//say runs of zeros
+        regSA  = 0;
         regime = 8'b0100_0000 >> regA;
     end
     else begin  //+ve number 
         regA = kA+1;
-        regSA = 1;//say runs of ones
+        regSA = 1;
         regime = 8'b0111_1111 - (8'b0111_1111 >> regA);
     end
 end//verified
 
-// always@(*)begin
-//     if(regA > N-2)begin //maxpos and minpos 7,8...
-//         posit_val_o = regSA ? 8'b01111111 : 8'b00000001;
-//     end
-//     else begin //0,1,2,3,4,5,6
+always@(*)begin
+    //default values
+        posit_temp  = 0;
+        expA_8      = 0;
+        fracA_8     = 0;
+        bitNPlusOne = 0;
+        bitsMore    = 0;
+        frac_shift  = 0;
+        fracA       = 0;
+        expA_used   = 0;
+        increment   = 0;
+        frac64_w    = 0;
+        expA_shift  = 0;
+        frac_keep_bits = 0;
 
-//         //removing hidden bit
-//         frac64_w = frac64A_w & {1'b0, {(FRAC_WIDTH-1){1'b1}}};
+    if(regA > 6)begin //maxpos and minpos 7,8... 
+        posit_temp = regSA ? 8'b01111111 : 8'b00000001;
+    end
+    else begin //0,1,2,3,4,5,6
+        //removing hidden bit 0,xxxx
+        frac64_w        = frac64A_w & {1'b0, {(FRAC_WIDTH-1){1'b1}}};
+        frac_keep_bits  = N - regA - ES - 2;
+        expA_shift  = N - regA - 4;
 
-//         frac_shift = regA + 10'd59;//35 
-//         //2 es bit, 1 sign bit and 1 r terminating bit , 64-4-1
-//         //should be changed to same dimension of the regA
+        if(regA <= (N-4))begin //have fraction bits frac_keep_bits >= 0
+            frac_shift  = (FRAC_WIDTH-1) - frac_keep_bits;
+            fracA       = (frac64_w >> frac_shift) & ((1<<(N-5))-1);
+            bitNPlusOne = (frac_keep_bits>0) ? frac64_w[frac_shift-1] : frac64_w[63];
+            bitsMore    =  (frac_shift>=2) ? |(frac64_w & ((64'd1 << (frac_shift-1)) - 1)) : 1'b0; 
+            expA_8       = expA << expA_shift;
+            fracA_8      = {5'd0,fracA};
+        end
+        else begin 
+            //No exponent
+            if(regA == (N-2))begin
+                bitNPlusOne = (expA & 8'd2);
+                bitsMore = (expA & 8'd1);
+                expA_8 = 0;
+            end
+            //One exponet
+            else if (regA == (N-3)) begin
+                bitNPlusOne = (expA & 8'd1);
+                expA_used   = expA & 8'd2;
+                expA_8      = expA_used << expA_shift;
+            end
 
-//         fracA = frac64_w >> frac_shift;
+            bitsMore = (frac64_w>0) ? 1'b1 : 1'b0;
+        end
+    end
 
-//         if(regA < 8)begin //0,1,2,3,4,5,6
-//             if(regA <= 4) begin // regA <= (N-4)
-//                 // C: bitNPlusOne = (frac64A >> (shift + 31 - x)) & 0x1;
-//                 // For N=8: regA + 35 + 31 - 8 = regA + 58
-//                 bitNPlusOne = (frac64_w >> (regA + 10'd58)) & 1'b1;
-                
-//                 // C: if ((frac64A << (33 - shift + x)) != 0) bitsMore = 1;
-//                 // For N=8: 33 - (regA + 35) + 8 = 41 - 35 - regA = 6 - regA
-//                 // Left shifting by (6 - regA) drops the top bits, allowing us to check if any lower bits are 1.
-//                 bitsMore = (frac64_w << (6'd6 - regA)) != 64'd0;
-//             end
-//             else begin
-//                 if(regA == 6) begin // regA == (N-2)
-//                     // C: bitNPlusOne = expA & 0x2; (MSB of es=2)
-//                     bitNPlusOne = expA[1];
-//                     // C: bitsMore = (expA & 0x1); (LSB of es=2)
-//                     bitsMore = expA[0];
-//                     expA = 0;
-//                 end
-//                 else if(regA == 5) begin // regA == (N-3)
-//                     // C: bitNPlusOne = expA & 0x1; (LSB of es=2)
-//                     bitNPlusOne = expA[0];
-//                     // C: expA &= 0x2; (Clears the LSB)
-//                     expA[0] = 1'b0; 
-//                 end
-                
-//                 // C: if (frac64A > 0)
-//                 if(frac64_w > 0) begin
-//                     fracA = 0;
-//                     bitsMore = 1'b1;
-//                 end
-//             end
-//         end
-//         else begin //8,9,10
-            
-//         end
-//     end
-// end
+    //Packing 8 bit posit
+    posit_temp = regime | expA_8 | fracA_8;
 
-// assign regime_e_o = quire_nar_i ? {8'h78, 24'd0} : {regime, 24'd0};
-regime = regSA ? ~(8'b0111_1111 >> regA) : (8'h40 >> regA);
+    //Using of guard and sticky bits for rounding 
+    increment = bitNPlusOne && (posit_temp[0] || bitsMore);
+    posit_temp = posit_temp + increment;
+end
+
 //--------------------Posit representation-----------------------------
-
+assign posit_val_o = sign_bit_w ? -posit_temp
+                                :  posit_temp;
 
 endmodule 
+
