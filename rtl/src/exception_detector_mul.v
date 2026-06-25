@@ -9,10 +9,8 @@ module exception_detector_mul#(
     input       [N-1:0] posit_val_b_i,
     input               sign_bit_a_i,
     input               sign_bit_b_i,
-    input signed  [5:0] scale_val_a_i,
     input signed  [5:0] regime_a_i,
     input         [1:0] exponent_a_i,
-    input signed  [5:0] scale_val_b_i,
     input signed  [5:0] regime_b_i,
     input         [1:0] exponent_b_i,
     input         [MANT_WIDTH-1:0]  mantissa_a_i,
@@ -21,7 +19,10 @@ module exception_detector_mul#(
     output reg                      sign_bit_o,
     output reg     [3:0]            expA_o,
     output reg signed [7:0]         kA_o,
-    output reg [FRAC_WIDTH-1:0]     product_o
+    output reg [FRAC_WIDTH-1:0]     product_o,
+    output                          zero_flag_o,
+    output                          nar_flag_o
+
 );
 
 //--------------------Wire/Reg declaration------------------------
@@ -39,10 +40,8 @@ posit_multiplier #(
 ) posit_multiplier_i (
     .sign_bit_a_i(sign_bit_a_i),
     .sign_bit_b_i(sign_bit_b_i),
-    .scale_val_a_i(scale_val_a_i),
     .regime_a_i(regime_a_i),
     .exponent_a_i(exponent_a_i),
-    .scale_val_b_i(scale_val_b_i),
     .regime_b_i(regime_b_i),
     .exponent_b_i(exponent_b_i),
     .mantissa_a_i(mantissa_a_i),

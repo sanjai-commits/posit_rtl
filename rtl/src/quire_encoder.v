@@ -15,7 +15,9 @@ localparam QUIRE_BIAS  = (8*N_CRT) - 16; //why 16?
 
 //--------------wire/Reg declartion-------------------------
 wire                           sign_bit_w;
-reg [9:0]                      zero_count_w;
+wire                           all_zero_w;
+wire [$clog2(Q_DIM)-1 : 0]     zeros_w;
+wire [$clog2(Q_DIM)-1 : 0]     zero_count_w;
 wire [3:0]                     regime_bits_w;
 wire [ES-1:0]                  exponent_bits_w;
 wire [FRAC_WIDTH-1:0]          frac64A_w;//[N-6:0]   
@@ -42,7 +44,7 @@ reg                           regSA;
 reg [7:0]                     regime;     //both sign and regime binded 6 or 7 bits
 reg [2:0]                     fracA;
 reg [7:0]                     fracA_8;
-reg [63:0]                    sticky_bit_mask;
+reg [FRAC_WIDTH-1:0]                    sticky_bit_mask;
 reg signed [5:0]              frac_keep_bits;
 reg signed [5:0]              frac_shift;
 
@@ -56,21 +58,17 @@ assign sign_bit_w = quire_acc_i[Q_DIM-1];
 assign quire_acc_w = sign_bit_w ? (-quire_acc_i) : quire_acc_i;
 
 //--------------------frac bits----------------------------
-integer i;
-always @(*) begin
-    zero_count_w = 0;
-    non_zero_flag = 0;
-    for (i = Q_DIM-1; i >= 0; i=i-1)begin
-        if((!quire_acc_w[i]) && (!non_zero_flag))begin
-            zero_count_w = zero_count_w + 1;
-        end
-        else begin
-            non_zero_flag = 1;
-        end
-    end
-end
+leading_zero_counter #(
+    .WIDTH(Q_DIM),
+    .OUT_W( $clog2(Q_DIM))
+)leading_zero_counter_i(
+        .data_i(quire_acc_w),
+        .count_o(zeros_w),
+        .all_zero_o(all_zero_w)
+);
 
-assign frac64A_w = quire_acc_w >>> (Q_DIM - FRAC_WIDTH - zero_count_w);// >>> or >>
+assign zero_count_w = all_zero_w ? Q_DIM : zeros_w;
+assign frac64A_w    = quire_acc_w >>> (Q_DIM - FRAC_WIDTH - zero_count_w);// >>> or >>
 
 //--------------------sticky bits detection----------------------------
 //the mask shoulde be 1,FFFFFFFF which 11 bits shifted and remaining bits
@@ -142,7 +140,7 @@ always@(*)begin
             bitNPlusOne     = (frac_keep_bits > 0) ? 
                                 frac64_w[FRAC_WIDTH - frac_keep_bits - 2] : 
                                 frac64_w[FRAC_WIDTH - 2];
-            sticky_bit_mask = (1 << (FRAC_WIDTH - frac_keep_bits - 2))-1;
+            sticky_bit_mask = (64'd1 << (FRAC_WIDTH - frac_keep_bits - 2))-1;
             bitsMore        = |(frac64_w & sticky_bit_mask) ;
             expA_8          = expA << expA_shift;
             fracA_8         = {5'd0, fracA};

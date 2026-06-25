@@ -19,7 +19,7 @@ always @(*) begin
             7'b1110???: run_count_o = 3'd3;
             7'b110????: run_count_o = 3'd2;
             7'b10?????: run_count_o = 3'd1;
-            default:   run_count_o = 3'd1;
+            default:   run_count_o = 3'd0;
         endcase
     end
     else begin
@@ -32,7 +32,7 @@ always @(*) begin
             7'b0001???: run_count_o = 3'd3;
             7'b001????: run_count_o = 3'd2;
             7'b01?????: run_count_o = 3'd1;
-            default:   run_count_o = 3'd1;
+            default:   run_count_o = 3'd0;
         endcase
     end
 end

@@ -1,135 +1,57 @@
-`timescale 1ns/1ps
-`include "POSIT_CONSTANT.vh"
-
 module posit_mac_quire #(
-    parameter           N  = 8,
-    parameter           N_CRT = 32,
-    parameter           ES = 2,
-    parameter           MANT_WIDTH = 4,
-    parameter           FRAC_WIDTH = 64
+    parameter N          = 8,
+    parameter N_CRT      = 32,
+    parameter ES         = 2,
+    parameter MANT_WIDTH = 4,
+    parameter FRAC_WIDTH = 64,
+    parameter Q_DIM      = 16*N_CRT
 )(
-    input               clk,
-    input               rst_n,
-    input  [N-1:0]      posit_valA_i,
-    input  [N-1:0]      posit_valB_i,
-    output [511:0]      quire_acc_o,
-    output [N-1:0]      posit_val_o
+    input              clk,
+    input              rst_n,
+    input  [N-1:0]     posit_valA_i,
+    input  [N-1:0]     posit_valB_i,
+
+    output reg [N-1:0] posit_val_o
 );
 
+    //---------------- Input Registers ----------------
+    reg [N-1:0] posit_valA_r;
+    reg [N-1:0] posit_valB_r;
 
-wire              zero_flagA_w;
-wire              nar_flagA_w;
-wire              zero_flagB_w;
-wire              nar_flagB_w;
-wire              sign_bitA;
-wire              sign_bitB;
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            posit_valA_r <= 8'd0;
+            posit_valB_r <= 8'd0;
+        end
+        else begin
+            posit_valA_r <= posit_valA_i;
+            posit_valB_r <= posit_valB_i;
+        end
+    end
 
-wire              sign_bit_w;
-wire [3:0]        expA_w;
-wire signed [7:0] kA_w;
-wire [63:0]       product_w;
+    //---------------- Core ----------------
+    wire [N-1:0] posit_val_w;
 
-wire signed [5:0] scale_valA;
-wire [N-5:0]      mantissaA;
-wire signed [5:0] scale_valB;
-wire [N-5:0]      mantissaB;
+    posit_mac_quire_top #(
+        .N(N),
+        .N_CRT(N_CRT),
+        .ES(ES),
+        .MANT_WIDTH(MANT_WIDTH),
+        .FRAC_WIDTH(FRAC_WIDTH)
+    ) u_core (
+        .clk(clk),
+        .rst_n(rst_n),
+        .posit_valA_i(posit_valA_r),
+        .posit_valB_i(posit_valB_r),
+        .posit_val_o(posit_val_w)
+    );
 
-wire signed [5:0] regime_a_w;
-wire        [1:0] exponent_a_w;
-
-wire signed [5:0] regime_b_w;
-wire        [1:0] exponent_b_w;
-
-wire              quire_nar_w;
-wire              quire_zero_w;
-
-// ----- Exception Detector and Decoder------
-exception_detector#(
-    .N(N),
-    .ES(ES)
-) expection_detector_iA(
-    .posit_val_i(posit_valA_i),
-    .sign_bit_o(sign_bitA),
-    .scale_val_o(scale_valA),
-    .regime_o(regime_a_w),
-    .exponent_o(exponent_a_w),
-    .mantissa_o(mantissaA),
-    .zero_flag_o(zero_flagA_w),
-    .nar_flag_o(nar_flagA_w)
-);
-
-exception_detector#(
-    .N(N),
-    .ES(ES)
-) expection_detector_iB(
-    .posit_val_i(posit_valB_i),
-    .sign_bit_o(sign_bitB),
-    .scale_val_o(scale_valB),
-    .regime_o(regime_b_w),
-    .exponent_o(exponent_b_w),
-    .mantissa_o(mantissaB),
-    .zero_flag_o(zero_flagB_w),
-    .nar_flag_o(nar_flagB_w)
-);
-
-// ---------------- Multiplier ----------------
-exception_detector_mul #(
-    .N(N),
-    .ES(ES),
-    .MANT_WIDTH(MANT_WIDTH)
-)exception_detector_mul_i(
-    .posit_val_a_i(posit_valA_i),
-    .posit_val_b_i(posit_valB_i),
-    .sign_bit_a_i(sign_bitA),
-    .sign_bit_b_i(sign_bitB),
-    .scale_val_a_i(scale_valA),
-    .scale_val_b_i(scale_valB),
-    .regime_a_i(regime_a_w),
-    .exponent_a_i(exponent_a_w),
-    .regime_b_i(regime_b_w),
-    .exponent_b_i(exponent_b_w),
-    .mantissa_a_i(mantissaA),
-    .mantissa_b_i(mantissaB),
-    .sign_bit_o(sign_bit_w),
-    .expA_o(expA_w),
-    .kA_o(kA_w),
-    .product_o(product_w)
-);
-
-//-------------Quire Accumulator-----------
-posit_quire_accumulator #(
-    .N(N),
-    .ES(ES),
-    .MANT_W(MANT_WIDTH),
-    .FRAC_WIDTH(FRAC_WIDTH)
-)posit_quire_accumulator_i(
-    .clk(clk),
-    .rst_n(rst_n),
-    .sign_bit_i(sign_bit_w),
-    .product_i(product_w),
-    .expA_i(expA_w),
-    .kA_i(kA_w),
-    .nar_flag_i(nar_flagA_w || nar_flagB_w),
-    .zero_flag_i(zero_flagA_w || zero_flagB_w),
-    .quire_nar_o(quire_nar_w),
-    .quire_zero_o(quire_zero_w),
-    .q_i(0),
-    .quire_acc_o(quire_acc_o)
-    // .carry_acc_o(carry_acc_o)
-);
-
-//-----------------Encoder-----------------
-quire_encoder #(
-    .N(N),
-    .ES(ES),
-    .N_CRT(N_CRT),
-    .FRAC_WIDTH(FRAC_WIDTH),
-    .Q_DIM(16*N_CRT)
-) quire_encoder_i (
-    .quire_acc_i(quire_acc_o),
-    .quire_nar_i(quire_nar_w),
-    .quire_zero_i(quire_zero_w),
-    .posit_val_o(posit_val_o)
-);
+    //---------------- Output Register ----------------
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n)
+            posit_val_o <= 8'd0;
+        else
+            posit_val_o <= posit_val_w;
+    end
 
 endmodule

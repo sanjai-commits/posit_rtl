@@ -1,6 +1,5 @@
 `timescale 1ns/1ps
 `include "POSIT_CONSTANT.vh"
-`include "leading_bit_detector.v"
 
 //Decoder converts the posit format to scale and fraction part
 module posit_decoder #(
@@ -9,7 +8,7 @@ module posit_decoder #(
 )(
     input           [N-1:0]posit_val_i,
     output          sign_bit_o,
-    output signed   [5:0] scale_val_o,
+    // output signed   [5:0] scale_val_o,
     output signed   [5:0] regime_o,
     output          [1:0] exponent_o,
     output   reg    [N-5:0]mantissa_o
@@ -85,7 +84,7 @@ always @(*) begin
     end
 end
 
-assign scale_val_o = range + exponent;
+// assign scale_val_o = range + exponent;
 assign regime_o = regime;
 assign exponent_o = exponent;
 

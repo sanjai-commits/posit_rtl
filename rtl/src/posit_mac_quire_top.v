@@ -1,20 +1,29 @@
 `timescale 1ns/1ps
 `include "POSIT_CONSTANT.vh"
 
-module posit_top #(
+module posit_mac_quire_top #(
     parameter           N  = 8,
+    parameter           N_CRT = 32,
     parameter           ES = 2,
-    parameter           MANT_WIDTH = 4
+    parameter           MANT_WIDTH = 4,
+    parameter           FRAC_WIDTH = 64,
+    parameter           Q_DIM      = 16*N_CRT
 )(
-    input               clk,
-    input               rst_n;
-    input  [N-1:0]      posit_valA_i,
-    input  [N-1:0]      posit_valB_i,
-    output [(16*N)-1:0] quire_acc_o
-    // output signed [31:0] p_val_o,
+    input                   clk,
+    input                   rst_n,
+    input  [N-1:0]          posit_valA_i,
+    input  [N-1:0]          posit_valB_i,
+
+    // output [Q_DIM-1:0]      quire_acc_o,
+    // output                  carry_acc_o,
+    output [N-1:0]          posit_val_o
 );
+//temp
+wire [Q_DIM-1:0]      quire_acc_o;
+wire                  carry_acc_o;
 
-
+wire              zero_flag_w;
+wire              nar_flag_w;
 wire              zero_flagA_w;
 wire              nar_flagA_w;
 wire              zero_flagB_w;
@@ -27,9 +36,7 @@ wire [3:0]        expA_w;
 wire signed [7:0] kA_w;
 wire [63:0]       product_w;
 
-wire signed [5:0] scale_valA;
 wire [N-5:0]      mantissaA;
-wire signed [5:0] scale_valB;
 wire [N-5:0]      mantissaB;
 
 wire signed [5:0] regime_a_w;
@@ -38,9 +45,8 @@ wire        [1:0] exponent_a_w;
 wire signed [5:0] regime_b_w;
 wire        [1:0] exponent_b_w;
 
-// wire sign_bit_mul;
-// wire signed [8:0] scale_val_mul;
-// wire [N-5:0] mantissa_mul;
+wire              quire_nar_w;
+wire              quire_zero_w;
 
 // ----- Exception Detector and Decoder------
 exception_detector#(
@@ -49,7 +55,6 @@ exception_detector#(
 ) expection_detector_iA(
     .posit_val_i(posit_valA_i),
     .sign_bit_o(sign_bitA),
-    .scale_val_o(scale_valA),
     .regime_o(regime_a_w),
     .exponent_o(exponent_a_w),
     .mantissa_o(mantissaA),
@@ -63,7 +68,6 @@ exception_detector#(
 ) expection_detector_iB(
     .posit_val_i(posit_valB_i),
     .sign_bit_o(sign_bitB),
-    .scale_val_o(scale_valB),
     .regime_o(regime_b_w),
     .exponent_o(exponent_b_w),
     .mantissa_o(mantissaB),
@@ -81,8 +85,6 @@ exception_detector_mul #(
     .posit_val_b_i(posit_valB_i),
     .sign_bit_a_i(sign_bitA),
     .sign_bit_b_i(sign_bitB),
-    .scale_val_a_i(scale_valA),
-    .scale_val_b_i(scale_valB),
     .regime_a_i(regime_a_w),
     .exponent_a_i(exponent_a_w),
     .regime_b_i(regime_b_w),
@@ -92,17 +94,17 @@ exception_detector_mul #(
     .sign_bit_o(sign_bit_w),
     .expA_o(expA_w),
     .kA_o(kA_w),
-    .product_o(product_w)
-    // .sign_bit_o(sign_bit_mul),
-    // .scale_val_o(scale_val_mul),
-    // .mantissa_o(mantissa_mul)
+    .product_o(product_w),
+    .zero_flag_o(zero_flag_w),
+    .nar_flag_o(nar_flag_w)
 );
 
 //-------------Quire Accumulator-----------
 posit_quire_accumulator #(
     .N(N),
     .ES(ES),
-    .MANT_W(MANT_W)
+    .MANT_W(MANT_WIDTH),
+    .FRAC_WIDTH(FRAC_WIDTH)
 )posit_quire_accumulator_i(
     .clk(clk),
     .rst_n(rst_n),
@@ -110,20 +112,27 @@ posit_quire_accumulator #(
     .product_i(product_w),
     .expA_i(expA_w),
     .kA_i(kA_w),
-    .quire_acc_o(quire_acc_o)
+    .nar_flag_i(nar_flag_w),
+    .zero_flag_i(zero_flag_w),
+    .quire_nar_o(quire_nar_w),
+    .quire_zero_o(quire_zero_w),
+    .q_i({Q_DIM{1'b0}}),
+    .quire_acc_o(quire_acc_o),
+    .carry_acc_o(carry_acc_o)
 );
 
-// ---------------- Scaler ----------------
-// posit_scaler #(
-//     .N(N),
-//     .ES(ES)
-// ) posit_scaler_i (
-//     .sign_bit_i  (sign_bit_mul),
-//     .scale_val_i (scale_val_mul),
-//     .mantissa_i  (mantissa_mul),
-//     .zero_flag_i (zero_flagA_w || zero_flagB_w),
-//     .nar_flag_i  (nar_flagA_w || nar_flagB_w),
-//     .p_val_o     (p_val_o)
-// );
+//-----------------Encoder-----------------
+quire_encoder #(
+    .N(N),
+    .ES(ES),
+    .N_CRT(N_CRT),
+    .FRAC_WIDTH(FRAC_WIDTH),
+    .Q_DIM(16*N_CRT)
+) quire_encoder_i (
+    .quire_acc_i(quire_acc_o),
+    .quire_nar_i(quire_nar_w),
+    .quire_zero_i(quire_zero_w),
+    .posit_val_o(posit_val_o)
+);
 
 endmodule
