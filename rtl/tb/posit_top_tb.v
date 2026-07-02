@@ -1,84 +1,102 @@
 `timescale 1ns/1ps
 
-module posit_top_tb;
+module tb_posit_top;
 
 parameter N  = 8;
 parameter ES = 2;
 parameter MANT_WIDTH = 4;
 
-// DUT inputs
-reg  [N-1:0] posit_valA_i;
-reg  [N-1:0] posit_valB_i;
+reg             clk;
+reg             rst_n;
+reg  [N-1:0]    posit_valA_i;
+reg  [N-1:0]    posit_valB_i;
 
-// DUT output
-// wire signed [31:0] p_val_o;
+// wire signed [9:0] kA_e_o;
+// wire        [9:0] expA_e_o;
+// wire        [511:0] quire_acc_o;
+wire        [N-1:0]  posit_val_o;
 
-//  wire signed [5:0] scale_valA;
-//  wire [N-5:0] mantissaA;
+// DUT
+posit_mac_quire #(
+        .N(N),
+        .ES(ES),
+        .MANT_WIDTH(MANT_WIDTH)
+    ) dut (
+        .clk          (clk),
+        .rst_n        (rst_n),
+        .posit_valA_i (posit_valA_i),
+        .posit_valB_i (posit_valB_i),
+        // .kA_e_o  (kA_e_o),
+        // .expA_e_o(expA_e_o),
+        // .quire_acc_o(quire_acc_o),
+        .posit_val_o(posit_val_o)
+    );
 
-//  wire signed [5:0] scale_valB;
-//  wire [N-5:0] mantissaB;
-wire sign_bit_o;
-wire [3:0] expA_o;
-wire signed [7:0] kA_o;
-wire [63:0] product_o;
 
-// Instantiate DUT
-posit_top #(
-    .N(N),
-    .ES(ES),
-    .MANT_WIDTH(MANT_WIDTH)
-) dut (
-    .posit_valA_i(posit_valA_i),
-    .posit_valB_i(posit_valB_i),
-    .sign_bit_o(sign_bit_o),
-    .expA_o(expA_o),
-    .kA_o(kA_o),
-    .product_o(product_o)
-    // .p_val_o(p_val_o),
-    // .scale_valA(scale_valA),
-    // .mantissaA(mantissaA),
-    // .scale_valB(scale_valB),
-    // .mantissaB(mantissaB)
-);
-
-// -------------------- Task --------------------
-task apply_test(input [N-1:0] a, input [N-1:0] b);
-begin
-    posit_valA_i = a;
-    posit_valB_i = b;
-    #10;
-    
-    $display("Finish");
-    // $display("TIME=%0t | A=%b | B=%b | OUTPUT=%0d | scale_A=%b | Man_A=%b | scale_B=%b | Man_B=%b" ,
-    //           $time, a, b, p_val_o, scale_valA, mantissaA,scale_valB, mantissaB);
-end
-endtask
-
-// -------------------- Initial Block --------------------
+// Clock generation
 initial begin
-    $display("------ POSIT MULTIPLIER TEST ------");
+    clk = 0;
+    forever #5 clk = ~clk;    // 100 MHz
+end
 
-    // Dump waves (for GTKWave / Vivado)
-    $dumpfile("posit_tb.vcd");
-    $dumpvars(0, posit_top_tb);
+// Stimulus
+initial begin
 
-    // ---------------- Basic Cases ----------------
-    apply_test( 8'b0001_0010, 8'b0111_0111);
-//    apply_test(8'b0111_0111, 8'b0001_0101 );
+    // Initialize
+    rst_n        = 0;
+    posit_valA_i = 0;
+    posit_valB_i = 0;
 
-    // ---------------- Random Cases ----------------
-//    repeat (10) begin
-//        apply_test($random, $random);
-//    end
+    // Hold reset
+    #20;
+    rst_n = 1;
+    
+    @(posedge clk);
 
-    // ---------------- Edge Cases ----------------
-//    apply_test(8'b10000000, 8'b01000000); // NaR * 1
-//    apply_test(8'b01111111, 8'b01111111); // max * max
-//    apply_test(8'b11111111, 8'b11111111); // negative extreme
+   posit_valA_i = 8'b1000_0000;
+   posit_valB_i = 8'b0000_0001;
+    
+   @(posedge clk);
+   posit_valA_i = 8'b1000_0001;
+   posit_valB_i = 8'b0000_0001;
+    
+   @(posedge clk);
+   posit_valA_i = 8'b1000_0010;
+   posit_valB_i = 8'b0000_0001;
+    
+//    @(posedge clk);
+//    posit_valA_i = 8'b00101001;
+//    posit_valB_i = 8'b00010101;
+    
+//    //
+//    @(posedge clk);
+//    posit_valA_i = 8'b00101001;
+//    posit_valB_i = 8'b00010110;
+    
+//    @(posedge clk);
+//    posit_valA_i = 8'b00101010;
+//    posit_valB_i = 8'b00010100;
+    
+//    @(posedge clk);
+//    posit_valA_i = 8'b00101010;
+//    posit_valB_i = 8'b00010101;
+    
+//    @(posedge clk);
+//    posit_valA_i = 8'b00101010;
+//    posit_valB_i = 8'b00010110;
+    
+    
+    @(posedge clk);
+    $display("--------------------------------");
+    $display("A         = 0x%0h", posit_valA_i);
+    $display("B         = 0x%0h", posit_valB_i);
 
-    $display("------ TEST COMPLETE ------");
+    $display("--------------------------------");
+
+
+    #50;
     $finish;
+
 end
 
 endmodule

@@ -7,7 +7,7 @@ module quire_encoder#(
 )(
     input  signed [(16*N_CRT)-1:0]     quire_acc_i,
     input                              quire_nar_i,
-    input                              quire_zero_i,
+    // input                              quire_zero_i,
     output      [N-1:0]                posit_val_o
 );
 
@@ -25,6 +25,7 @@ reg [FRAC_WIDTH-1:0]           frac64_w;//[N-6:0]
 
 wire signed [Q_DIM-1:0]        quire_acc_w;
 wire [Q_DIM-1:0]               mask;
+wire                           quire_zero_flag;
 
 reg                            non_zero_flag;
 wire                           sticky_bit_flag;
@@ -67,8 +68,9 @@ leading_zero_counter #(
         .all_zero_o(all_zero_w)
 );
 
-assign zero_count_w = all_zero_w ? Q_DIM : zeros_w;
-assign frac64A_w    = quire_acc_w >>> (Q_DIM - FRAC_WIDTH - zero_count_w);// >>> or >>
+assign zero_count_w    = all_zero_w ? Q_DIM : zeros_w;
+assign quire_zero_flag = all_zero_w;
+assign frac64A_w       = quire_acc_w >>> (Q_DIM - FRAC_WIDTH - zero_count_w);// >>> or >>
 
 //--------------------sticky bits detection----------------------------
 //the mask shoulde be 1,FFFFFFFF which 11 bits shifted and remaining bits
@@ -80,8 +82,10 @@ assign sticky_bit_flag = |(quire_acc_w & mask);
 assign shifted_amt = ((16*N_CRT)-1) - zero_count_w;
 
 //for shift_amt positive value 
-assign kA          =  (shifted_amt >=0) ? (shifted_amt - QUIRE_BIAS) >>> 2 
-                                        : ((-shifted_amt) - QUIRE_BIAS) >>> 2;
+// assign kA          =  (shifted_amt >=0) ? (shifted_amt - QUIRE_BIAS) >>> 2 
+//                                         : ((-shifted_amt) - QUIRE_BIAS) >>> 2;
+assign kA          =  (shifted_amt >=0) ? (shifted_amt - QUIRE_BIAS) >> 2 
+                                        : ((-shifted_amt) - QUIRE_BIAS) >> 2;
 
 //--------------------Exponent bit-----------------------------------------
 always @(*) begin
@@ -122,7 +126,7 @@ always@(*)begin
     if (quire_nar_i) begin
        posit_temp = 8'h80;
     end
-    else if(quire_zero_i)begin
+    else if(quire_zero_flag)begin
         posit_temp = 8'h00;
     end
     else if(regA > 6)begin //maxpos and minpos 7,8... 

@@ -32,7 +32,7 @@ module posit_mac_quire #(
     //---------------- Core ----------------
     wire [N-1:0] posit_val_w;
 
-    posit_mac_quire_top #(
+    posit_mac_quire_core #(
         .N(N),
         .N_CRT(N_CRT),
         .ES(ES),

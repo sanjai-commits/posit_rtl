@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 `include "POSIT_CONSTANT.vh"
 
-module posit_mac_quire_top #(
+module posit_mac_quire_core #(
     parameter           N  = 8,
     parameter           N_CRT = 32,
     parameter           ES = 2,
@@ -46,7 +46,7 @@ wire signed [5:0] regime_b_w;
 wire        [1:0] exponent_b_w;
 
 wire              quire_nar_w;
-wire              quire_zero_w;
+// wire              quire_zero_w;
 
 // ----- Exception Detector and Decoder------
 exception_detector#(
@@ -112,11 +112,11 @@ posit_quire_accumulator #(
     .product_i(product_w),
     .expA_i(expA_w),
     .kA_i(kA_w),
-    .nar_flag_i(nar_flag_w),
+    .nar_flag_i(nar_flag_w || quire_nar_w),
     .zero_flag_i(zero_flag_w),
     .quire_nar_o(quire_nar_w),
-    .quire_zero_o(quire_zero_w),
-    .q_i({Q_DIM{1'b0}}),
+    // .quire_zero_o(quire_zero_w),
+    .q_i(quire_acc_o),
     .quire_acc_o(quire_acc_o),
     .carry_acc_o(carry_acc_o)
 );
@@ -131,7 +131,7 @@ quire_encoder #(
 ) quire_encoder_i (
     .quire_acc_i(quire_acc_o),
     .quire_nar_i(quire_nar_w),
-    .quire_zero_i(quire_zero_w),
+    // .quire_zero_i(quire_zero_w),
     .posit_val_o(posit_val_o)
 );
 

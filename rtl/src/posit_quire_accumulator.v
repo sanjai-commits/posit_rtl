@@ -17,7 +17,7 @@ module posit_quire_accumulator #(
     input      [Q_DIM-1:0]      q_i,
     
     output reg              quire_nar_o,
-    output                  quire_zero_o,
+    // output                  quire_zero_o,
     output reg [Q_DIM-1:0]  quire_acc_o,
     output reg              carry_acc_o
 );
@@ -29,9 +29,9 @@ localparam QUIRE_BIAS  = (8*N_CRT) - 16;
 wire signed [11:0]          extended_kA;
 wire signed [11:0]          scale_val;
 wire signed [11:0]          shift_amount;
-wire [Q_DIM-1:0]       aligned_magnitude;//dimesion should be reduced
-wire [Q_DIM-1:0]       product_ext;
-wire [Q_DIM-1:0]       aligned_product;//dimesion should be reduced
+wire [Q_DIM-1:0]            aligned_magnitude;//dimesion should be reduced
+wire [Q_DIM-1:0]            product_ext;
+wire [Q_DIM-1:0]            aligned_product;//dimesion should be reduced
 
 //----------------------- Scale ---------------------------------------
 assign extended_kA = kA_i;
@@ -61,8 +61,13 @@ always @(posedge clk or negedge rst_n) begin
         quire_nar_o <= 1'b1;
         carry_acc_o <= 1'b0;
     end
+    else if (zero_flag_i) begin
+        quire_acc_o                <= q_i;
+        carry_acc_o                <= 1'b0;
+        quire_nar_o                <= 1'b0;
+    end
     else  begin
-        quire_nar_o <= 1'b0;
+        quire_nar_o                <= 1'b0;
         {carry_acc_o, quire_acc_o} <=  {1'b0, q_i} + {1'b0, aligned_product};
         
         // quire_acc_o <= 0 + aligned_product;
@@ -70,6 +75,6 @@ always @(posedge clk or negedge rst_n) begin
     end
 end
 
-assign quire_zero_o = zero_flag_i;
+// assign quire_zero_o = zero_flag_i;
     
 endmodule
