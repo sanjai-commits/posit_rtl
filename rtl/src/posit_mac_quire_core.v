@@ -6,7 +6,7 @@ module posit_mac_quire_core #(
     parameter           N_CRT = 32,
     parameter           ES = 2,
     parameter           MANT_WIDTH = 4,
-    parameter           FRAC_WIDTH = 64,
+    parameter           FRAC_WIDTH = 8,
     parameter           Q_DIM      = 16*N_CRT
 )(
     input                   clk,
@@ -19,34 +19,33 @@ module posit_mac_quire_core #(
     output [N-1:0]          posit_val_o
 );
 //temp
-wire [Q_DIM-1:0]      quire_acc_o;
-wire                  carry_acc_o;
+wire [Q_DIM-1:0]            quire_acc_o;
+wire                        carry_acc_o;
 
-wire              zero_flag_w;
-wire              nar_flag_w;
-wire              zero_flagA_w;
-wire              nar_flagA_w;
-wire              zero_flagB_w;
-wire              nar_flagB_w;
-wire              sign_bitA;
-wire              sign_bitB;
+wire                        zero_flag_w;
+wire                        nar_flag_w;
+wire                        zero_flagA_w;
+wire                        nar_flagA_w;
+wire                        zero_flagB_w;
+wire                        nar_flagB_w;
+wire                        sign_bitA;
+wire                        sign_bitB;
 
-wire              sign_bit_w;
-wire [3:0]        expA_w;
-wire signed [7:0] kA_w;
-wire [63:0]       product_w;
+wire                        sign_bit_w;
+wire [3:0]                  expA_w;
+wire signed [7:0]           kA_w;
+wire [FRAC_WIDTH-1:0]       product_w;
 
-wire [N-5:0]      mantissaA;
-wire [N-5:0]      mantissaB;
+wire [N-5:0]                mantissaA;
+wire [N-5:0]                mantissaB;
 
-wire signed [5:0] regime_a_w;
-wire        [1:0] exponent_a_w;
+wire signed [5:0]           regime_a_w;
+wire        [1:0]           exponent_a_w;
 
-wire signed [5:0] regime_b_w;
-wire        [1:0] exponent_b_w;
+wire signed [5:0]           regime_b_w;
+wire        [1:0]           exponent_b_w;
 
-wire              quire_nar_w;
-// wire              quire_zero_w;
+wire                        quire_nar_w;
 
 // ----- Exception Detector and Decoder------
 exception_detector#(
@@ -117,7 +116,7 @@ posit_quire_accumulator #(
     .quire_nar_o(quire_nar_w),
     // .quire_zero_o(quire_zero_w),
     .q_i(quire_acc_o),
-    .quire_acc_o(quire_acc_o),
+    .quire_acc_ext_o(quire_acc_o),
     .carry_acc_o(carry_acc_o)
 );
 

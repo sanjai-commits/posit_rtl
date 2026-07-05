@@ -53,7 +53,7 @@ initial begin
     
     @(posedge clk);
 
-   posit_valA_i = 8'b1000_0000;
+   posit_valA_i = 8'b0000_0001;
    posit_valB_i = 8'b0000_0001;
     
    @(posedge clk);

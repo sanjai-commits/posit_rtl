@@ -3,7 +3,7 @@ module posit_mac_quire #(
     parameter N_CRT      = 32,
     parameter ES         = 2,
     parameter MANT_WIDTH = 4,
-    parameter FRAC_WIDTH = 64,
+    parameter FRAC_WIDTH = 8,
     parameter Q_DIM      = 16*N_CRT
 )(
     input              clk,

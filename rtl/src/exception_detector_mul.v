@@ -3,21 +3,21 @@ module exception_detector_mul#(
     parameter       N  = 8,
     parameter       ES = 2,
     parameter       MANT_WIDTH = 4,
-    parameter       FRAC_WIDTH = 64
+    parameter       FRAC_WIDTH = 8
 )(
-    input       [N-1:0] posit_val_a_i,
-    input       [N-1:0] posit_val_b_i,
-    input               sign_bit_a_i,
-    input               sign_bit_b_i,
-    input signed  [5:0] regime_a_i,
-    input         [1:0] exponent_a_i,
-    input signed  [5:0] regime_b_i,
-    input         [1:0] exponent_b_i,
+    input       [N-1:0]             posit_val_a_i,
+    input       [N-1:0]             posit_val_b_i,
+    input                           sign_bit_a_i,
+    input                           sign_bit_b_i,
+    input signed  [5:0]             regime_a_i,
+    input         [1:0]             exponent_a_i,
+    input signed  [5:0]             regime_b_i,
+    input         [1:0]             exponent_b_i,
     input         [MANT_WIDTH-1:0]  mantissa_a_i,
     input         [MANT_WIDTH-1:0]  mantissa_b_i,
 
     output reg                      sign_bit_o,
-    output reg     [3:0]            expA_o,
+    output reg        [3:0]         expA_o,
     output reg signed [7:0]         kA_o,
     output reg [FRAC_WIDTH-1:0]     product_o,
     output                          zero_flag_o,
@@ -26,9 +26,9 @@ module exception_detector_mul#(
 );
 
 //--------------------Wire/Reg declaration------------------------
-wire sign_bit_w;
-wire [3:0] expA_w;
-wire [7:0] kA_w;
+wire                  sign_bit_w;
+wire [3:0]            expA_w;
+wire [7:0]            kA_w;
 wire [FRAC_WIDTH-1:0] product_w;
 
 //-------------------Posit Multiplier instantiation----------------
