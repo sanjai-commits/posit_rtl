@@ -2,8 +2,8 @@ module quire_encoder#(
     parameter N          = 8,
     parameter N_CRT      = 32,
     parameter ES         = 2,
-    parameter FRAC_WIDTH = 64,
-    parameter Q_DIM      = 16*N_CRT
+    parameter FRAC_WIDTH = 8,
+    parameter Q_DIM      = 16*N
 )(
     input  signed [(16*N_CRT)-1:0]     quire_acc_i,
     input                              quire_nar_i,
