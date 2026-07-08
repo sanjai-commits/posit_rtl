@@ -3,20 +3,21 @@
 
 module posit_mac_quire_core #(
     parameter           N  = 8,
-    parameter           N_CRT = 32,
     parameter           ES = 2,
     parameter           MANT_WIDTH = 4,
     parameter           FRAC_WIDTH = 8,
-    parameter           Q_DIM      = 16*N_CRT
+    parameter           Q_DIM      = 16*N
 )(
     input                   clk,
     input                   rst_n,
     input  [N-1:0]          posit_valA_i,
     input  [N-1:0]          posit_valB_i,
+    // output [N-1:0]          posit_val_o
 
-    // output [Q_DIM-1:0]      quire_acc_o,
-    // output                  carry_acc_o,
-    output [N-1:0]          posit_val_o
+    output          signed [9:0]        kA_e_o, 
+    output          [N-1:0]             expA_e_o, 
+    output          [31:0]              regime_e_o,
+    output          [63:0]              frac64A_o
 );
 //temp
 wire [Q_DIM-1:0]            quire_acc_o;
@@ -103,7 +104,8 @@ posit_quire_accumulator #(
     .N(N),
     .ES(ES),
     .MANT_W(MANT_WIDTH),
-    .FRAC_WIDTH(FRAC_WIDTH)
+    .FRAC_WIDTH(FRAC_WIDTH),
+    .Q_DIM(Q_DIM)
 )posit_quire_accumulator_i(
     .clk(clk),
     .rst_n(rst_n),
@@ -116,22 +118,23 @@ posit_quire_accumulator #(
     .quire_nar_o(quire_nar_w),
     // .quire_zero_o(quire_zero_w),
     .q_i(quire_acc_o),
-    .quire_acc_ext_o(quire_acc_o),
+    // .q_i(0),
+    .quire_acc_o(quire_acc_o),
     .carry_acc_o(carry_acc_o)
 );
 
 //-----------------Encoder-----------------
 quire_encoder #(
     .N(N),
-    .ES(ES),
-    .N_CRT(N_CRT),
-    .FRAC_WIDTH(FRAC_WIDTH),
-    .Q_DIM(16*N_CRT)
+    .ES(ES)//,
+    //.Q_DIM(Q_DIM)
 ) quire_encoder_i (
     .quire_acc_i(quire_acc_o),
     .quire_nar_i(quire_nar_w),
-    // .quire_zero_i(quire_zero_w),
-    .posit_val_o(posit_val_o)
+    .kA_e_o(kA_e_o),
+    .expA_e_o(expA_e_o),
+    .regime_e_o(regime_e_o),
+    .frac64A_o(frac64A_o)
 );
 
 endmodule
