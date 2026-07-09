@@ -5,7 +5,7 @@ module posit_mac_quire_core #(
     parameter           N  = 8,
     parameter           ES = 2,
     parameter           MANT_WIDTH = 4,
-    parameter           FRAC_WIDTH = 8,
+    parameter           FRAC_WIDTH = 64,
     parameter           Q_DIM      = 16*N
 )(
     input                   clk,
@@ -14,10 +14,10 @@ module posit_mac_quire_core #(
     input  [N-1:0]          posit_valB_i,
     // output [N-1:0]          posit_val_o
 
-    output          signed [9:0]        kA_e_o, 
-    output          [N-1:0]             expA_e_o, 
-    output          [31:0]              regime_e_o,
-    output          [63:0]              frac64A_o
+    output signed [31:0]        kA_e_o, 
+    output [31:0]               expA_e_o, 
+    output [31:0]               regime_e_o,
+    output [63:0]               frac64A_o //change to frac8A_o
 );
 //temp
 wire [Q_DIM-1:0]            quire_acc_o;
@@ -79,7 +79,8 @@ exception_detector#(
 exception_detector_mul #(
     .N(N),
     .ES(ES),
-    .MANT_WIDTH(MANT_WIDTH)
+    .MANT_WIDTH(MANT_WIDTH),
+    .FRAC_WIDTH(FRAC_WIDTH)
 )exception_detector_mul_i(
     .posit_val_a_i(posit_valA_i),
     .posit_val_b_i(posit_valB_i),
@@ -126,8 +127,9 @@ posit_quire_accumulator #(
 //-----------------Encoder-----------------
 quire_encoder #(
     .N(N),
-    .ES(ES)//,
-    //.Q_DIM(Q_DIM)
+    .ES(ES),
+    .FRAC_WIDTH(FRAC_WIDTH),
+    .Q_DIM(Q_DIM)
 ) quire_encoder_i (
     .quire_acc_i(quire_acc_o),
     .quire_nar_i(quire_nar_w),

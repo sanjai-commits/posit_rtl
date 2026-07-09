@@ -11,10 +11,10 @@ module posit_mac_quire #(
     input  [N-1:0]     posit_valB_i,
 
     // output reg [N-1:0] posit_val_o
-    output      reg  signed [9:0]        kA_e_o, 
-    output      reg    [N-1:0]           expA_e_o, 
-    output      reg  [31:0]              regime_e_o,
-    output      reg  [63:0]              frac64A_o
+    output reg signed [31:0]        kA_e_o, 
+    output reg [31:0]               expA_e_o, 
+    output reg [31:0]               regime_e_o,
+    output reg [63:0]               frac64A_o //change to frac8A_o
 );
 
     //---------------- Input Registers ----------------
@@ -34,10 +34,10 @@ module posit_mac_quire #(
 
     //---------------- Core ----------------
     // wire [N-1:0] posit_val_w;
-    wire signed [9:0] kA_e_w;
-    wire [N-1:0] expA_e_w;
+    wire signed [31:0] kA_e_w;
+    wire [31:0] expA_e_w;
     wire [31:0] regime_e_w;
-    wire [63:0 ]frac64A_w;
+    wire [63:0] frac64A_w;
 
     posit_mac_quire_core #(
         .N(N),
