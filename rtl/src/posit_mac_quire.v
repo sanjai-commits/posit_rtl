@@ -10,7 +10,7 @@ module posit_mac_quire #(
     input  [N-1:0]     posit_valA_i,
     input  [N-1:0]     posit_valB_i,
 
-    output reg [511:0]  quire_acc_o
+    output reg signed [511:0]  quire_acc_o
     // output reg [N-1:0] posit_val_o
     // output      reg  signed [9:0]        kA_e_o, 
     // output      reg    [N-1:0]           expA_e_o, 
@@ -34,7 +34,7 @@ module posit_mac_quire #(
     end
 
     //---------------- Core ----------------
-    wire [511:0] quire_acc_w;
+    wire signed [511:0] quire_acc_w;
     // wire [N-1:0] posit_val_w;
     // wire signed [9:0] kA_e_w;
     // wire [N-1:0] expA_e_w;

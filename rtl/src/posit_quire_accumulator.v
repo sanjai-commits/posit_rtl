@@ -6,19 +6,19 @@ module posit_quire_accumulator #(
     parameter Q_DIM      = 16*N,
     parameter Q_DIM_ext  = 512
 ) (
-    input                   clk,
-    input                   rst_n,
-    input                   sign_bit_i,
-    input [7:0]             product_i,
-    input [3:0]             expA_i,
-    input signed [7:0]      kA_i,
-    input                   nar_flag_i,
-    input                   zero_flag_i,
-    input       [511:0]     q_i,
+    input                       clk,
+    input                       rst_n,
+    input                       sign_bit_i,
+    input [7:0]                 product_i,
+    input [3:0]                 expA_i,
+    input signed [7:0]          kA_i,
+    input                       nar_flag_i,
+    input                       zero_flag_i,
+    input signed [511:0]        q_i,
     
-    output reg  [511:0]     quire_acc_o,
-    output reg              quire_nar_o,
-    output reg              carry_acc_o 
+    output reg signed[511:0]   quire_acc_o,
+    output reg                  quire_nar_o,
+    output reg                  carry_acc_o 
 );
 //temp for verification
 
