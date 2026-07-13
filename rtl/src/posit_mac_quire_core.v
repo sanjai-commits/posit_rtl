@@ -126,8 +126,8 @@ posit_quire_accumulator #(
 //-----------------Encoder-----------------
 quire_encoder #(
     .N(N),
-    .ES(ES)//,
-    //.Q_DIM(Q_DIM)
+    .ES(ES),
+    .Q_DIM(Q_DIM)
 ) quire_encoder_i (
     .quire_acc_i(quire_acc_o),
     .quire_nar_i(quire_nar_w),

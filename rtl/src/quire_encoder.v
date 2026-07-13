@@ -2,7 +2,7 @@ module quire_encoder#(
     parameter N          = 8,
     parameter ES         = 2,
     parameter FRAC_WIDTH = 64,
-    parameter Q_DIM      = 128
+    parameter Q_DIM      = 16*N
 )(
     input signed [Q_DIM-1:0]    quire_acc_i,
     input                       quire_nar_i,
@@ -72,8 +72,8 @@ assign frac64A_w = normalized_w[(Q_DIM-1) -: FRAC_WIDTH];
 //----------------regime extraction------------------------
 assign shifted_amt     = (Q_DIM-1) - zero_count_w;
 
-assign kA          =  (shifted_amt >=0) ? (shifted_amt - QUIRE_BIAS) >> 2 
-                                        : ((-shifted_amt) - QUIRE_BIAS) >> 2;
+assign kA          =  (shifted_amt >=0) ? (shifted_amt - QUIRE_BIAS) >> ES 
+                                        : ((-shifted_amt) - QUIRE_BIAS) >> ES;
 
 always@(*)begin
     if(kA < 0)begin  //-ve number 
@@ -89,8 +89,8 @@ always@(*)begin
 end
 //---------------exponent extraction ----------------------
 always @(*) begin
-    expA    = (shifted_amt >=0) ? (shifted_amt - QUIRE_BIAS) - (kA << 2)
-                                    : ((-shifted_amt) - QUIRE_BIAS) - (kA << 2);   
+    expA    = (shifted_amt >=0) ? (shifted_amt - QUIRE_BIAS) - (kA << ES)
+                                    : ((-shifted_amt) - QUIRE_BIAS) - (kA << ES);   
 end
 
 //---------------sticky bit extraction---------------------

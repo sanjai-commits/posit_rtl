@@ -14,9 +14,9 @@ module posit_quire_accumulator #(
     input signed [7:0]          kA_i,
     input                       nar_flag_i,
     input                       zero_flag_i,
-    input signed [127:0]        q_i,
+    input signed [Q_DIM-1:0]        q_i,
     
-    output reg signed[127:0]   quire_acc_o,
+    output reg signed[Q_DIM-1:0]   quire_acc_o,
     output reg                  quire_nar_o,
     output reg                  carry_acc_o 
 );

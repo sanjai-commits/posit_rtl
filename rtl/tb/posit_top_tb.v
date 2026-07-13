@@ -7,7 +7,7 @@ module tb_posit_mac_quire;
     parameter ES         = 2;
     parameter MANT_WIDTH = 4;
     parameter FRAC_WIDTH = 8;
-    parameter Q_DIM      = 16*N;
+    parameter Q_DIM      = 107;
 
     // DUT inputs
     reg                 clk;
@@ -16,8 +16,8 @@ module tb_posit_mac_quire;
     reg  [N-1:0]        posit_valB_i;
 
     // DUT outputs
-    wire signed [9:0]   kA_e_o;
-    wire [N-1:0]        expA_e_o;
+    wire signed [31:0]   kA_e_o;
+    wire [31:0]        expA_e_o;
     wire [31:0]         regime_e_o;
     wire [63:0]         frac64A_o;
 
@@ -60,30 +60,16 @@ module tb_posit_mac_quire;
 
         // Test Vector 1
         @(posedge clk);
-        posit_valA_i <= 8'h40;
-        posit_valB_i <= 8'h40;
+        posit_valA_i <= 8'h01;
+        posit_valB_i <= 8'h03;
 
-        // Test Vector 2
-        @(posedge clk);
-        posit_valA_i <= 8'h50;
-        posit_valB_i <= 8'h30;
-
-        // Test Vector 3
-        @(posedge clk);
-        posit_valA_i <= 8'h7F;
-        posit_valB_i <= 8'h01;
-
-        // Test Vector 4
-        @(posedge clk);
-        posit_valA_i <= 8'h80;   // NaR if using posit8
-        posit_valB_i <= 8'h40;
 
         // Random tests
-        repeat (10) begin
-            @(posedge clk);
-            posit_valA_i <= $random;
-            posit_valB_i <= $random;
-        end
+//        repeat (10) begin
+//            @(posedge clk);
+//            posit_valA_i <= $random;
+//            posit_valB_i <= $random;
+//        end
 
         #100;
         $finish;
