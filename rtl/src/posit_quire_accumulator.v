@@ -14,9 +14,9 @@ module posit_quire_accumulator #(
     input signed [7:0]          kA_i,
     input                       nar_flag_i,
     input                       zero_flag_i,
-    input signed [511:0]        q_i,
+    input signed [127:0]        q_i,
     
-    output reg signed[511:0]   quire_acc_o,
+    output reg signed[127:0]   quire_acc_o,
     output reg                  quire_nar_o,
     output reg                  carry_acc_o 
 );
@@ -55,12 +55,12 @@ assign aligned_product = sign_bit_i ? (~aligned_magnitude + 1'b1)
                                                          
 always @(posedge clk or negedge rst_n) begin
     if(!rst_n)begin
-        quire_acc_o <= {(Q_DIM_ext){1'b0}};
+        quire_acc_o <= {(Q_DIM){1'b0}};
         carry_acc_o     <= 1'b0;
         quire_nar_o     <= 1'b0;
     end
     else if(nar_flag_i)begin
-        quire_acc_o <= {64'h8000_0000_0000_0000, {(Q_DIM_ext-64){1'b0}}};
+        quire_acc_o <= {64'h8000_0000_0000_0000, {(Q_DIM-64){1'b0}}};
         carry_acc_o     <= 1'b0;
         quire_nar_o     <= 1'b1;
     end
@@ -70,7 +70,7 @@ always @(posedge clk or negedge rst_n) begin
         quire_nar_o                   <= 1'b0;
     end
     else  begin
-        {carry_acc_o,quire_acc_o}     <=  {1'b0, q_i} + {1'b0, {192{aligned_product[Q_DIM-1]}}, aligned_product, 192'd0};
+        {carry_acc_o,quire_acc_o}     <=  {1'b0, q_i} + {1'b0, aligned_product};
         quire_nar_o                   <= 1'b0;
     end
 end

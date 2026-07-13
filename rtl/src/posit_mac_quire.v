@@ -10,12 +10,12 @@ module posit_mac_quire #(
     input  [N-1:0]     posit_valA_i,
     input  [N-1:0]     posit_valB_i,
 
-    output reg signed [511:0]  quire_acc_o
+    // output reg signed [511:0]  quire_acc_o
     // output reg [N-1:0] posit_val_o
-    // output      reg  signed [9:0]        kA_e_o, 
-    // output      reg    [N-1:0]           expA_e_o, 
-    // output      reg  [31:0]              regime_e_o,
-    // output      reg  [63:0]              frac64A_o
+    output      reg    signed [31:0]      kA_e_o, 
+    output      reg  [31:0]               expA_e_o, 
+    output      reg  [31:0]               regime_e_o,
+    output      reg  [63:0]               frac64A_o
 );
 
     //---------------- Input Registers ----------------
@@ -34,12 +34,12 @@ module posit_mac_quire #(
     end
 
     //---------------- Core ----------------
-    wire signed [511:0] quire_acc_w;
+    // wire signed [511:0] quire_acc_w;
     // wire [N-1:0] posit_val_w;
-    // wire signed [9:0] kA_e_w;
-    // wire [N-1:0] expA_e_w;
-    // wire [31:0] regime_e_w;
-    // wire [63:0 ]frac64A_w;
+    wire          signed [31:0]        kA_e_w; 
+    wire          [31:0]               expA_e_w; 
+    wire          [31:0]               regime_e_w;
+    wire          [63:0]               frac64A_w;
 
     posit_mac_quire_core #(
         .N(N),
@@ -51,31 +51,31 @@ module posit_mac_quire #(
         .rst_n(rst_n),
         .posit_valA_i(posit_valA_r),
         .posit_valB_i(posit_valB_r),
-        .quire_acc_o(quire_acc_w)
+        // .quire_acc_o(quire_acc_w)
         // .posit_val_o(posit_val_w)
-        // .kA_e_o(kA_e_w),
-        // .expA_e_o(expA_e_w),
-        // .regime_e_o(regime_e_w),
-        // .frac64A_o(frac64A_w)
+        .kA_e_o(kA_e_w),
+        .expA_e_o(expA_e_w),
+        .regime_e_o(regime_e_w),
+        .frac64A_o(frac64A_w)
     );
 
     //---------------- Output Register ----------------
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            quire_acc_o <= 512'd0;
+            // quire_acc_o <= 512'd0;
             // posit_val_o <= 8'd0;
-            // kA_e_o      <= 0;
-            // expA_e_o    <= 0;
-            // regime_e_o  <= 0;
-            // frac64A_o   <= 0;
+            kA_e_o      <= 0;
+            expA_e_o    <= 0;
+            regime_e_o  <= 0;
+            frac64A_o   <= 0;
         end
         else begin
-            quire_acc_o <= quire_acc_w;
+            // quire_acc_o <= quire_acc_w;
             // posit_val_o <= posit_val_w;
-            // kA_e_o  <= kA_e_w;
-            // expA_e_o <= expA_e_w;
-            // regime_e_o <= regime_e_w;
-            // frac64A_o <= frac64A_w;
+            kA_e_o      <= kA_e_w;
+            expA_e_o    <= expA_e_w;
+            regime_e_o  <= regime_e_w;
+            frac64A_o   <= frac64A_w;
         end
     end
 
