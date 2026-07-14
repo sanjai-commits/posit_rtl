@@ -12,16 +12,11 @@ module posit_mac_quire_core #(
     input                                rst_n,
     input  [N-1:0]                       posit_valA_i,
     input  [N-1:0]                       posit_valB_i,
-    // output [N-1:0]                    posit_val_o
-    // output signed [511:0]             quire_acc_o
-    output          signed [31:0]        kA_e_o, 
-    output          [31:0]               expA_e_o, 
-    output          [31:0]               regime_e_o,
-    output          [63:0]               frac64A_o
+    output [N-1:0]                       posit_val_o
 );
-//temp
-wire [127:0]                quire_acc_o;
-wire                        carry_acc_o;
+
+wire [Q_DIM-1:0]            quire_acc_w;
+wire                        carry_acc_w;
 
 wire                        zero_flag_w;
 wire                        nar_flag_w;
@@ -116,11 +111,9 @@ posit_quire_accumulator #(
     .nar_flag_i(nar_flag_w || quire_nar_w),
     .zero_flag_i(zero_flag_w),
     .quire_nar_o(quire_nar_w),
-    // .quire_zero_o(quire_zero_w),
-    .q_i(quire_acc_o),
-    // .q_i(0),
-    .quire_acc_o(quire_acc_o),
-    .carry_acc_o(carry_acc_o)
+    .q_i(quire_acc_w),
+    .quire_acc_o(quire_acc_w),
+    .carry_acc_o(carry_acc_w)
 );
 
 //-----------------Encoder-----------------
@@ -129,13 +122,9 @@ quire_encoder #(
     .ES(ES),
     .Q_DIM(Q_DIM)
 ) quire_encoder_i (
-    .quire_acc_i(quire_acc_o),
+    .quire_acc_i(quire_acc_w),
     .quire_nar_i(quire_nar_w),
-    .kA_e_o(kA_e_o),
-    .expA_e_o(expA_e_o),
-    .regime_e_o(regime_e_o),
-    .frac64A_o(frac64A_o)
+    .posit_val_o(posit_val_o)
 );
 
 endmodule
-// Updated verification setup for optimised quire acc2

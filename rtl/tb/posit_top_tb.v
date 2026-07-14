@@ -2,96 +2,124 @@
 
 module tb_posit_mac_quire;
 
-    // Parameters
-    parameter N          = 8;
-    parameter ES         = 2;
-    parameter MANT_WIDTH = 4;
-    parameter FRAC_WIDTH = 8;
-    parameter Q_DIM      = 107;
+localparam N          = 8;
+localparam ES         = 2;
+localparam MANT_WIDTH = 4;
+localparam FRAC_WIDTH = 8;
+localparam Q_DIM      = 107;
 
-    // DUT inputs
-    reg                 clk;
-    reg                 rst_n;
-    reg  [N-1:0]        posit_valA_i;
-    reg  [N-1:0]        posit_valB_i;
+reg             clk;
+reg             rst_n;
+reg  [N-1:0]    posit_valA_i;
+reg  [N-1:0]    posit_valB_i;
 
-    // DUT outputs
-    wire signed [31:0]   kA_e_o;
-    wire [31:0]        expA_e_o;
-    wire [31:0]         regime_e_o;
-    wire [63:0]         frac64A_o;
+wire [N-1:0]    posit_val_o;
 
-    // Instantiate DUT
-    posit_mac_quire #(
-        .N(N),
-        .ES(ES),
-        .MANT_WIDTH(MANT_WIDTH),
-        .FRAC_WIDTH(FRAC_WIDTH),
-        .Q_DIM(Q_DIM)
-    ) dut (
-        .clk(clk),
-        .rst_n(rst_n),
-        .posit_valA_i(posit_valA_i),
-        .posit_valB_i(posit_valB_i),
+posit_mac_quire #(
+    .N(N),
+    .ES(ES),
+    .MANT_WIDTH(MANT_WIDTH),
+    .FRAC_WIDTH(FRAC_WIDTH),
+    .Q_DIM(Q_DIM)
+) dut (
+    .clk(clk),
+    .rst_n(rst_n),
+    .posit_valA_i(posit_valA_i),
+    .posit_valB_i(posit_valB_i),
+    .posit_val_o(posit_val_o)
+);
 
-        .kA_e_o(kA_e_o),
-        .expA_e_o(expA_e_o),
-        .regime_e_o(regime_e_o),
-        .frac64A_o(frac64A_o)
-    );
+//-----------------------------------------------------
+// Clock generation
+//-----------------------------------------------------
+initial begin
+    clk = 1'b0;
+    forever #5 clk = ~clk;
+end
 
-    //---------------- Clock Generation ----------------
-    initial begin
-        clk = 0;
-        forever #5 clk = ~clk;   // 100 MHz
-    end
+//-----------------------------------------------------
+// Monitor
+//-----------------------------------------------------
+initial begin
+    $display("Time\tA\tB\tOUT");
+    $monitor("%0t\t%h\t%h\t%h",
+              $time,
+              posit_valA_i,
+              posit_valB_i,
+              posit_val_o);
+end
 
-    //---------------- Stimulus ----------------
-    initial begin
+//-----------------------------------------------------
+// Stimulus
+//-----------------------------------------------------
+initial begin
 
-        // Initialize
-        rst_n        = 0;
-        posit_valA_i = 0;
-        posit_valB_i = 0;
+    rst_n = 0;
+    posit_valA_i = 0;
+    posit_valB_i = 0;
 
-        // Reset
-        #20;
-        rst_n = 1;
+    repeat(5) @(posedge clk);
+    rst_n = 1;
 
-        // Test Vector 1
+    //-------------------------------------------------
+    // Basic test vectors
+    //-------------------------------------------------
+
+    // +1 × +1
+    @(posedge clk);
+    posit_valA_i <= 8'h40;
+    posit_valB_i <= 8'h40;
+
+    // +1 × +2
+    @(posedge clk);
+    posit_valA_i <= 8'h40;
+    posit_valB_i <= 8'h50;
+
+    // +2 × +2
+    @(posedge clk);
+    posit_valA_i <= 8'h50;
+    posit_valB_i <= 8'h50;
+
+    // -1 × +1
+    @(posedge clk);
+    posit_valA_i <= 8'hC0;
+    posit_valB_i <= 8'h40;
+
+    // -1 × -1
+    @(posedge clk);
+    posit_valA_i <= 8'hC0;
+    posit_valB_i <= 8'hC0;
+
+    // maxpos
+    @(posedge clk);
+    posit_valA_i <= 8'h7F;
+    posit_valB_i <= 8'h40;
+
+    // minpos
+    @(posedge clk);
+    posit_valA_i <= 8'h01;
+    posit_valB_i <= 8'h40;
+
+    //-------------------------------------------------
+    // Random tests
+    //-------------------------------------------------
+    repeat(50) begin
         @(posedge clk);
-        posit_valA_i <= 8'h01;
-        posit_valB_i <= 8'h03;
-
-
-        // Random tests
-//        repeat (10) begin
-//            @(posedge clk);
-//            posit_valA_i <= $random;
-//            posit_valB_i <= $random;
-//        end
-
-        #100;
-        $finish;
+        posit_valA_i <= $random;
+        posit_valB_i <= $random;
     end
 
-    //---------------- Monitor ----------------
-    initial begin
-        $display("Time\tA\tB\tkA_e\texpA\tregime\t\tfrac64");
-        $monitor("%0t\t%h\t%h\t%0d\t%h\t%h\t%h",
-                 $time,
-                 posit_valA_i,
-                 posit_valB_i,
-                 kA_e_o,
-                 expA_e_o,
-                 regime_e_o,
-                 frac64A_o);
-    end
+    repeat(20) @(posedge clk);
 
-    //---------------- Wave Dump ----------------
-    initial begin
-        $dumpfile("tb_posit_mac_quire.vcd");
-        $dumpvars(0, tb_posit_mac_quire);
-    end
+    $finish;
+end
+
+//-----------------------------------------------------
+// Optional waveform dump
+//-----------------------------------------------------
+initial begin
+    $dumpfile("tb_posit_mac_quire.vcd");
+    $dumpvars(0, tb_posit_mac_quire);
+end
 
 endmodule
