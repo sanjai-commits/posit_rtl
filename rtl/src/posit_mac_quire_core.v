@@ -20,10 +20,6 @@ wire                        carry_acc_w;
 
 wire                        zero_flag_w;
 wire                        nar_flag_w;
-wire                        zero_flagA_w;
-wire                        nar_flagA_w;
-wire                        zero_flagB_w;
-wire                        nar_flagB_w;
 wire                        sign_bitA;
 wire                        sign_bitB;
 
@@ -44,30 +40,26 @@ wire        [1:0]           exponent_b_w;
 wire                        quire_nar_w;
 
 // ----- Exception Detector and Decoder------
-exception_detector#(
+posit_decoder #(
     .N(N),
     .ES(ES)
-) expection_detector_iA(
+) decoder_Ai (
     .posit_val_i(posit_valA_i),
     .sign_bit_o(sign_bitA),
     .regime_o(regime_a_w),
     .exponent_o(exponent_a_w),
-    .mantissa_o(mantissaA),
-    .zero_flag_o(zero_flagA_w),
-    .nar_flag_o(nar_flagA_w)
+    .mantissa_o(mantissaA)
 );
 
-exception_detector#(
+posit_decoder #(
     .N(N),
     .ES(ES)
-) expection_detector_iB(
+) decoder_Bi (
     .posit_val_i(posit_valB_i),
     .sign_bit_o(sign_bitB),
     .regime_o(regime_b_w),
     .exponent_o(exponent_b_w),
-    .mantissa_o(mantissaB),
-    .zero_flag_o(zero_flagB_w),
-    .nar_flag_o(nar_flagB_w)
+    .mantissa_o(mantissaB)
 );
 
 // ---------------- Multiplier ----------------
