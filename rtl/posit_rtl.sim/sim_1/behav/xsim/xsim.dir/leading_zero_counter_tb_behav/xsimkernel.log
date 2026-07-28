@@ -1,0 +1,7 @@
+Running: xsim.dir/leading_zero_counter_tb_behav/xsimk.exe -simmode gui -wdb leading_zero_counter_tb_behav.wdb -simrunnum 0 -socket 58697
+Design successfully loaded
+Design Loading Memory Usage: 29888 KB (Peak: 29888 KB)
+Design Loading CPU Usage: 921 ms
+Simulation completed
+Simulation Memory Usage: 31012 KB (Peak: 31012 KB)
+Simulation CPU Usage: 1156 ms

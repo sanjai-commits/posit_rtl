@@ -1,0 +1,306 @@
+
+*** Running vivado
+    with args -log posit_mac_quire.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source posit_mac_quire.tcl
+
+
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Thu Jun 25 16:37:19 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source posit_mac_quire.tcl -notrace
+Command: synth_design -top posit_mac_quire -part xc7z010iclg225-1L
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z010i'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z010i'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 29628
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 816.145 ; gain = 476.422
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'posit_mac_quire' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_mac_quire.v:1]
+INFO: [Synth 8-6157] synthesizing module 'posit_mac_quire_top' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_mac_quire_top.v:4]
+	Parameter N bound to: 8 - type: integer 
+	Parameter N_CRT bound to: 32 - type: integer 
+	Parameter ES bound to: 2 - type: integer 
+	Parameter MANT_WIDTH bound to: 4 - type: integer 
+	Parameter FRAC_WIDTH bound to: 64 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'exception_detector' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/exception_detector.v:4]
+	Parameter N bound to: 8 - type: integer 
+	Parameter ES bound to: 2 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'posit_decoder' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_decoder.v:5]
+	Parameter N bound to: 8 - type: integer 
+	Parameter ES bound to: 2 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'leading_bit_detector' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_bit_detector.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'leading_bit_detector' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_bit_detector.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'posit_decoder' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_decoder.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'exception_detector' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/exception_detector.v:4]
+INFO: [Synth 8-6157] synthesizing module 'exception_detector_mul' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/exception_detector_mul.v:2]
+	Parameter N bound to: 8 - type: integer 
+	Parameter ES bound to: 2 - type: integer 
+	Parameter MANT_WIDTH bound to: 4 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'posit_multiplier' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_multiplier.v:3]
+	Parameter N bound to: 8 - type: integer 
+	Parameter ES bound to: 2 - type: integer 
+	Parameter MANT_WIDTH bound to: 4 - type: integer 
+	Parameter FRAC_WIDTH bound to: 64 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'posit_multiplier' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_multiplier.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'exception_detector_mul' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/exception_detector_mul.v:2]
+INFO: [Synth 8-6157] synthesizing module 'posit_quire_accumulator' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_quire_accumulator.v:1]
+	Parameter N bound to: 8 - type: integer 
+	Parameter ES bound to: 2 - type: integer 
+	Parameter MANT_W bound to: 4 - type: integer 
+	Parameter FRAC_WIDTH bound to: 64 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'posit_quire_accumulator' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_quire_accumulator.v:1]
+INFO: [Synth 8-6157] synthesizing module 'quire_encoder' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/quire_encoder.v:1]
+	Parameter N bound to: 8 - type: integer 
+	Parameter N_CRT bound to: 32 - type: integer 
+	Parameter ES bound to: 2 - type: integer 
+	Parameter FRAC_WIDTH bound to: 64 - type: integer 
+	Parameter Q_DIM bound to: 512 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'leading_zero_counter' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+	Parameter WIDTH bound to: 512 - type: integer 
+	Parameter OUT_W bound to: 9 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'leading_zero_counter__parameterized0' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+	Parameter WIDTH bound to: 256 - type: integer 
+	Parameter OUT_W bound to: 8 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'leading_zero_counter__parameterized1' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+	Parameter WIDTH bound to: 128 - type: integer 
+	Parameter OUT_W bound to: 7 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'leading_zero_counter__parameterized2' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+	Parameter WIDTH bound to: 64 - type: integer 
+	Parameter OUT_W bound to: 6 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'leading_zero_counter__parameterized3' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+	Parameter WIDTH bound to: 32 - type: integer 
+	Parameter OUT_W bound to: 5 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'leading_zero_counter__parameterized4' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+	Parameter WIDTH bound to: 16 - type: integer 
+	Parameter OUT_W bound to: 4 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'leading_zero_counter__parameterized5' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+	Parameter WIDTH bound to: 8 - type: integer 
+	Parameter OUT_W bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'leading_zero_counter__parameterized6' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+	Parameter WIDTH bound to: 4 - type: integer 
+	Parameter OUT_W bound to: 2 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'lzd_4bit' [C:/Project work/Posit_implementation/SoftPosit/rtl/src/lzd_4bit.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'lzd_4bit' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/lzd_4bit.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'leading_zero_counter__parameterized6' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'leading_zero_counter__parameterized5' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'leading_zero_counter__parameterized4' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'leading_zero_counter__parameterized3' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'leading_zero_counter__parameterized2' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'leading_zero_counter__parameterized1' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'leading_zero_counter__parameterized0' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'leading_zero_counter' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'quire_encoder' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/quire_encoder.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'posit_mac_quire_top' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_mac_quire_top.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'posit_mac_quire' (0#1) [C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_mac_quire.v:1]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 928.004 ; gain = 588.281
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 928.004 ; gain = 588.281
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z010iclg225-1L
+INFO: [Device 21-403] Loading part xc7z010iclg225-1L
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 928.004 ; gain = 588.281
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 928.004 ; gain = 588.281
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input  513 Bit       Adders := 1     
+	   2 Input  512 Bit       Adders := 2     
+	   2 Input   64 Bit       Adders := 1     
+	   3 Input   32 Bit       Adders := 2     
+	   2 Input   32 Bit       Adders := 5     
+	   3 Input   12 Bit       Adders := 1     
+	   2 Input   10 Bit       Adders := 2     
+	   2 Input    8 Bit       Adders := 4     
+	   4 Input    8 Bit       Adders := 1     
+	   3 Input    8 Bit       Adders := 1     
+	   2 Input    6 Bit       Adders := 1     
+	   2 Input    4 Bit       Adders := 11    
+	   2 Input    3 Bit       Adders := 3     
+	   2 Input    2 Bit       Adders := 4     
++---XORs : 
+	   2 Input      1 Bit         XORs := 1     
++---Registers : 
+	              512 Bit    Registers := 1     
+	                8 Bit    Registers := 3     
+	                1 Bit    Registers := 2     
++---Muxes : 
+	   2 Input  512 Bit        Muxes := 3     
+	   2 Input   64 Bit        Muxes := 2     
+	   2 Input   10 Bit        Muxes := 1     
+	   2 Input    9 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 12    
+	   2 Input    7 Bit        Muxes := 5     
+	   2 Input    6 Bit        Muxes := 12    
+	   2 Input    5 Bit        Muxes := 16    
+	   2 Input    4 Bit        Muxes := 43    
+	   2 Input    3 Bit        Muxes := 67    
+	   2 Input    2 Bit        Muxes := 12    
+	   3 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 9     
+	   3 Input    1 Bit        Muxes := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 80 (col length:40)
+BRAMs: 120 (col length: RAMB18 40 RAMB36 20)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:30 ; elapsed = 00:00:32 . Memory (MB): peak = 1398.363 ; gain = 1058.641
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:30 ; elapsed = 00:00:33 . Memory (MB): peak = 1398.363 ; gain = 1058.641
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:31 ; elapsed = 00:00:34 . Memory (MB): peak = 1398.363 ; gain = 1058.641
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:35 ; elapsed = 00:00:37 . Memory (MB): peak = 1398.363 ; gain = 1058.641
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:35 ; elapsed = 00:00:37 . Memory (MB): peak = 1398.363 ; gain = 1058.641
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:35 ; elapsed = 00:00:38 . Memory (MB): peak = 1398.363 ; gain = 1058.641
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:35 ; elapsed = 00:00:38 . Memory (MB): peak = 1398.363 ; gain = 1058.641
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:35 ; elapsed = 00:00:38 . Memory (MB): peak = 1398.363 ; gain = 1058.641
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:35 ; elapsed = 00:00:38 . Memory (MB): peak = 1398.363 ; gain = 1058.641
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |BUFG   |     1|
+|2     |CARRY4 |   284|
+|3     |LUT1   |   545|
+|4     |LUT2   |    74|
+|5     |LUT3   |   292|
+|6     |LUT4   |   833|
+|7     |LUT5   |   930|
+|8     |LUT6   |  1516|
+|9     |MUXF7  |    67|
+|10    |MUXF8  |    17|
+|11    |FDCE   |   544|
+|12    |IBUF   |    18|
+|13    |OBUF   |     8|
++------+-------+------+
+
+Report Instance Areas: 
++------+------------------------------+------------------------+------+
+|      |Instance                      |Module                  |Cells |
++------+------------------------------+------------------------+------+
+|1     |top                           |                        |  5129|
+|2     |  u_core                      |posit_mac_quire_top     |  5078|
+|3     |    exception_detector_mul_i  |exception_detector_mul  |  1702|
+|4     |      posit_multiplier_i      |posit_multiplier        |  1702|
+|5     |    posit_quire_accumulator_i |posit_quire_accumulator |  3238|
+|6     |    quire_encoder_i           |quire_encoder           |   130|
++------+------------------------------+------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:35 ; elapsed = 00:00:38 . Memory (MB): peak = 1398.363 ; gain = 1058.641
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:35 ; elapsed = 00:00:38 . Memory (MB): peak = 1398.363 ; gain = 1058.641
+Synthesis Optimization Complete : Time (s): cpu = 00:00:35 ; elapsed = 00:00:38 . Memory (MB): peak = 1398.363 ; gain = 1058.641
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.058 . Memory (MB): peak = 1398.363 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 368 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1488.859 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: baa395e5
+INFO: [Common 17-83] Releasing license: Synthesis
+48 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:37 ; elapsed = 00:00:41 . Memory (MB): peak = 1488.859 ; gain = 1153.074
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.010 . Memory (MB): peak = 1488.859 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Project work/Posit_implementation/SoftPosit/rtl/posit_rtl.runs/synth_1/posit_mac_quire.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file posit_mac_quire_utilization_synth.rpt -pb posit_mac_quire_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Thu Jun 25 16:38:08 2026...

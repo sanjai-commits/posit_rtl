@@ -1,0 +1,288 @@
+$date
+   Tue Jun  2 16:40:34 2026
+$end
+
+$version
+  2024.2.0
+  $dumpfile ("posit_tb.vcd") 
+$end
+
+$timescale
+  1ps
+$end
+
+$scope module posit_top_tb $end
+$var reg 8 ! posit_valA_i [7:0] $end
+$var reg 8 " posit_valB_i [7:0] $end
+$var wire 1 # sign_bit_o $end
+$var wire 4 $ expA_o [3:0] $end
+$var wire 8 % kA_o [7:0] $end
+$var wire 64 & product_o [63:0] $end
+$scope module dut $end
+$var wire 8 ' posit_valA_i [7:0] $end
+$var wire 8 ( posit_valB_i [7:0] $end
+$var wire 6 ) scale_valA [5:0] $end
+$var wire 4 * mantissaA [3:0] $end
+$var wire 6 + scale_valB [5:0] $end
+$var wire 4 , mantissaB [3:0] $end
+$var wire 1 # sign_bit_o $end
+$var wire 4 $ expA_o [3:0] $end
+$var wire 8 % kA_o [7:0] $end
+$var wire 64 & product_o [63:0] $end
+$var wire 1 - zero_flagA_w $end
+$var wire 1 . nar_flagA_w $end
+$var wire 1 / zero_flagB_w $end
+$var wire 1 0 nar_flagB_w $end
+$var wire 1 1 sign_bitA $end
+$var wire 1 2 sign_bitB $end
+$var wire 6 3 regime_a_w [5:0] $end
+$var wire 2 4 exponent_a_w [1:0] $end
+$var wire 6 5 regime_b_w [5:0] $end
+$var wire 2 6 exponent_b_w [1:0] $end
+$scope module expection_detector_iA $end
+$var wire 8 ' posit_val_i [7:0] $end
+$var reg 1 7 sign_bit_o $end
+$var reg 6 8 scale_val_o [5:0] $end
+$var reg 6 9 regime_o [5:0] $end
+$var reg 2 : exponent_o [1:0] $end
+$var reg 4 ; mantissa_o [3:0] $end
+$var wire 1 - zero_flag_o $end
+$var wire 1 . nar_flag_o $end
+$var wire 6 < dec_scale [5:0] $end
+$var wire 6 = dec_regime [5:0] $end
+$var wire 2 > dec_exponent [1:0] $end
+$var wire 4 ? dec_mantissa [3:0] $end
+$var wire 1 @ dec_sign_bit $end
+$scope module decoder_i $end
+$var wire 8 ' posit_val_i [7:0] $end
+$var wire 1 @ sign_bit_o $end
+$var wire 6 < scale_val_o [5:0] $end
+$var wire 6 = regime_o [5:0] $end
+$var wire 2 > exponent_o [1:0] $end
+$var reg 4 A mantissa_o [3:0] $end
+$var wire 8 B posit_mag [7:0] $end
+$var wire 1 C regime_bit $end
+$var wire 3 D run_count [2:0] $end
+$var reg 4 E k [3:0] $end
+$var wire 6 F range [5:0] $end
+$var wire 6 G regime [5:0] $end
+$var wire 4 H count [3:0] $end
+$var reg 4 I count_rem [3:0] $end
+$var reg 2 J exponent [1:0] $end
+$var reg 2 K exponent_raw [1:0] $end
+$var wire 3 L fract_index [2:0] $end
+$var wire 4 M fract_index_raw [3:0] $end
+$var wire 8 N fract_mask [7:0] $end
+$var reg 3 O fract_bits [2:0] $end
+$var reg 3 P shifted_fract_bits [2:0] $end
+$var reg 2 Q shift_amt [1:0] $end
+$scope module inst_1 $end
+$var wire 7 R data_in_i [6:0] $end
+$var wire 1 C leading_bit_i $end
+$var reg 3 S run_count_o [2:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module expection_detector_iB $end
+$var wire 8 ( posit_val_i [7:0] $end
+$var reg 1 T sign_bit_o $end
+$var reg 6 U scale_val_o [5:0] $end
+$var reg 6 V regime_o [5:0] $end
+$var reg 2 W exponent_o [1:0] $end
+$var reg 4 X mantissa_o [3:0] $end
+$var wire 1 / zero_flag_o $end
+$var wire 1 0 nar_flag_o $end
+$var wire 6 Y dec_scale [5:0] $end
+$var wire 6 Z dec_regime [5:0] $end
+$var wire 2 [ dec_exponent [1:0] $end
+$var wire 4 \ dec_mantissa [3:0] $end
+$var wire 1 ] dec_sign_bit $end
+$scope module decoder_i $end
+$var wire 8 ( posit_val_i [7:0] $end
+$var wire 1 ] sign_bit_o $end
+$var wire 6 Y scale_val_o [5:0] $end
+$var wire 6 Z regime_o [5:0] $end
+$var wire 2 [ exponent_o [1:0] $end
+$var reg 4 ^ mantissa_o [3:0] $end
+$var wire 8 _ posit_mag [7:0] $end
+$var wire 1 ` regime_bit $end
+$var wire 3 a run_count [2:0] $end
+$var reg 4 b k [3:0] $end
+$var wire 6 c range [5:0] $end
+$var wire 6 d regime [5:0] $end
+$var wire 4 e count [3:0] $end
+$var reg 4 f count_rem [3:0] $end
+$var reg 2 g exponent [1:0] $end
+$var reg 2 h exponent_raw [1:0] $end
+$var wire 3 i fract_index [2:0] $end
+$var wire 4 j fract_index_raw [3:0] $end
+$var wire 8 k fract_mask [7:0] $end
+$var reg 3 l fract_bits [2:0] $end
+$var reg 3 m shifted_fract_bits [2:0] $end
+$var reg 2 n shift_amt [1:0] $end
+$scope module inst_1 $end
+$var wire 7 o data_in_i [6:0] $end
+$var wire 1 ` leading_bit_i $end
+$var reg 3 p run_count_o [2:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module exception_detector_mul_i $end
+$var wire 8 ' posit_val_a_i [7:0] $end
+$var wire 8 ( posit_val_b_i [7:0] $end
+$var wire 1 1 sign_bit_a_i $end
+$var wire 1 2 sign_bit_b_i $end
+$var wire 6 ) scale_val_a_i [5:0] $end
+$var wire 6 3 regime_a_i [5:0] $end
+$var wire 2 4 exponent_a_i [1:0] $end
+$var wire 6 + scale_val_b_i [5:0] $end
+$var wire 6 5 regime_b_i [5:0] $end
+$var wire 2 6 exponent_b_i [1:0] $end
+$var wire 4 * mantissa_a_i [3:0] $end
+$var wire 4 , mantissa_b_i [3:0] $end
+$var reg 1 q sign_bit_o $end
+$var reg 4 r expA_o [3:0] $end
+$var reg 8 s kA_o [7:0] $end
+$var reg 64 t product_o [63:0] $end
+$var wire 1 u sign_bit_w $end
+$var wire 4 v expA_w [3:0] $end
+$var wire 8 w kA_w [7:0] $end
+$var wire 64 x product_w [63:0] $end
+$var wire 1 y zero_flag_o $end
+$var wire 1 z nar_flag_o $end
+$scope module posit_multiplier_i $end
+$var wire 1 1 sign_bit_a_i $end
+$var wire 1 2 sign_bit_b_i $end
+$var wire 6 ) scale_val_a_i [5:0] $end
+$var wire 6 3 regime_a_i [5:0] $end
+$var wire 2 4 exponent_a_i [1:0] $end
+$var wire 6 + scale_val_b_i [5:0] $end
+$var wire 6 5 regime_b_i [5:0] $end
+$var wire 2 6 exponent_b_i [1:0] $end
+$var wire 4 * mantissa_a_i [3:0] $end
+$var wire 4 , mantissa_b_i [3:0] $end
+$var wire 1 u sign_bit_o $end
+$var wire 4 v expA_o [3:0] $end
+$var wire 8 w kA_o [7:0] $end
+$var wire 64 x product_o [63:0] $end
+$var reg 8 { frac64Z [7:0] $end
+$var reg 4 | expA [3:0] $end
+$var reg 8 } kA [7:0] $end
+$var reg 8 ~ frac_product [7:0] $end
+$var wire 9 !! scale_sum [8:0] $end
+$var reg 9 "! regA [8:0] $end
+$var reg 1 #! regSA $end
+$var reg 6 $! regime [5:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope task apply_test $end
+$var reg 8 %! a [7:0] $end
+$var reg 8 &! b [7:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+
+#0
+$dumpvars
+b10010 !
+bz !!
+b1110111 "
+bx "!
+0#
+x#!
+b0 $
+bx $!
+b1 %
+b10010 %!
+b1001000000000000000000000000000000000000000000000000000000000000 &
+b1110111 &!
+b10010 '
+b1110111 (
+b111000 )
+b1100 *
+b1011 +
+b1100 ,
+0-
+0.
+0/
+00
+01
+02
+b111110 3
+b0 4
+b10 5
+b11 6
+07
+b111000 8
+b111110 9
+b0 :
+b1100 ;
+b111000 <
+b111110 =
+b0 >
+b1100 ?
+0@
+b1100 A
+b10010 B
+0C
+b10 D
+b1110 E
+b111000 F
+b111110 G
+b100 H
+b10 I
+b0 J
+bx K
+b1 L
+b1 M
+b11 N
+b10 O
+b100 P
+b1 Q
+b10010 R
+b10 S
+0T
+b1011 U
+b10 V
+b11 W
+b1100 X
+b1011 Y
+b10 Z
+b11 [
+b1100 \
+0]
+b1100 ^
+b1110111 _
+1`
+b11 a
+b10 b
+b1000 c
+b10 d
+b11 e
+b1 f
+b11 g
+bx h
+b0 i
+b0 j
+b1 k
+b1 l
+b100 m
+b10 n
+b1110111 o
+b11 p
+0q
+b0 r
+b1 s
+b1001000000000000000000000000000000000000000000000000000000000000 t
+0u
+b0 v
+b1 w
+b1001000000000000000000000000000000000000000000000000000000000000 x
+0y
+0z
+b10010000 {
+b0 |
+b1 }
+b10010000 ~
+$end

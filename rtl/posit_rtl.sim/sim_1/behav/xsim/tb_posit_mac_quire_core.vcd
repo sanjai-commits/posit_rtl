@@ -1,0 +1,10107 @@
+$date
+   Tue Jul  7 19:42:26 2026
+$end
+
+$version
+  2024.2.0
+  $dumpfile ("tb_posit_mac_quire_core.vcd") 
+$end
+
+$timescale
+  1ps
+$end
+
+$scope module tb_posit_mac_quire_core $end
+$var reg 1 ! clk $end
+$var reg 1 " rst_n $end
+$var reg 8 # posit_valA_i [7:0] $end
+$var reg 8 $ posit_valB_i [7:0] $end
+$var wire 8 % posit_val_o [7:0] $end
+$scope module dut $end
+$var wire 1 & clk $end
+$var wire 1 ' rst_n $end
+$var wire 8 ( posit_valA_i [7:0] $end
+$var wire 8 ) posit_valB_i [7:0] $end
+$var wire 8 % posit_val_o [7:0] $end
+$var wire 512 * quire_acc_o [511:0] $end
+$var wire 1 + carry_acc_o $end
+$var wire 1 , zero_flag_w $end
+$var wire 1 - nar_flag_w $end
+$var wire 1 . zero_flagA_w $end
+$var wire 1 / nar_flagA_w $end
+$var wire 1 0 zero_flagB_w $end
+$var wire 1 1 nar_flagB_w $end
+$var wire 1 2 sign_bitA $end
+$var wire 1 3 sign_bitB $end
+$var wire 1 4 sign_bit_w $end
+$var wire 4 5 expA_w [3:0] $end
+$var wire 8 6 kA_w [7:0] $end
+$var wire 8 7 product_w [7:0] $end
+$var wire 4 8 mantissaA [3:0] $end
+$var wire 4 9 mantissaB [3:0] $end
+$var wire 6 : regime_a_w [5:0] $end
+$var wire 2 ; exponent_a_w [1:0] $end
+$var wire 6 < regime_b_w [5:0] $end
+$var wire 2 = exponent_b_w [1:0] $end
+$var wire 1 > quire_nar_w $end
+$scope module expection_detector_iA $end
+$var wire 8 ( posit_val_i [7:0] $end
+$var reg 1 ? sign_bit_o $end
+$var reg 6 @ regime_o [5:0] $end
+$var reg 2 A exponent_o [1:0] $end
+$var reg 4 B mantissa_o [3:0] $end
+$var wire 1 . zero_flag_o $end
+$var wire 1 / nar_flag_o $end
+$var wire 6 C dec_regime [5:0] $end
+$var wire 2 D dec_exponent [1:0] $end
+$var wire 4 E dec_mantissa [3:0] $end
+$var wire 1 F dec_sign_bit $end
+$scope module decoder_i $end
+$var wire 8 ( posit_val_i [7:0] $end
+$var wire 1 F sign_bit_o $end
+$var wire 6 C regime_o [5:0] $end
+$var wire 2 D exponent_o [1:0] $end
+$var reg 4 G mantissa_o [3:0] $end
+$var wire 8 H posit_mag [7:0] $end
+$var wire 1 I regime_bit $end
+$var wire 3 J run_count [2:0] $end
+$var reg 4 K k [3:0] $end
+$var wire 6 L range [5:0] $end
+$var wire 6 M regime [5:0] $end
+$var wire 4 N count [3:0] $end
+$var reg 4 O count_rem [3:0] $end
+$var reg 2 P exponent [1:0] $end
+$var reg 2 Q exponent_raw [1:0] $end
+$var wire 3 R fract_index [2:0] $end
+$var wire 4 S fract_index_raw [3:0] $end
+$var wire 8 T fract_mask [7:0] $end
+$var reg 3 U fract_bits [2:0] $end
+$var reg 3 V shifted_fract_bits [2:0] $end
+$var reg 2 W shift_amt [1:0] $end
+$scope module inst_1 $end
+$var wire 7 X data_in_i [6:0] $end
+$var wire 1 I leading_bit_i $end
+$var reg 3 Y run_count_o [2:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module expection_detector_iB $end
+$var wire 8 ) posit_val_i [7:0] $end
+$var reg 1 Z sign_bit_o $end
+$var reg 6 [ regime_o [5:0] $end
+$var reg 2 \ exponent_o [1:0] $end
+$var reg 4 ] mantissa_o [3:0] $end
+$var wire 1 0 zero_flag_o $end
+$var wire 1 1 nar_flag_o $end
+$var wire 6 ^ dec_regime [5:0] $end
+$var wire 2 _ dec_exponent [1:0] $end
+$var wire 4 ` dec_mantissa [3:0] $end
+$var wire 1 a dec_sign_bit $end
+$scope module decoder_i $end
+$var wire 8 ) posit_val_i [7:0] $end
+$var wire 1 a sign_bit_o $end
+$var wire 6 ^ regime_o [5:0] $end
+$var wire 2 _ exponent_o [1:0] $end
+$var reg 4 b mantissa_o [3:0] $end
+$var wire 8 c posit_mag [7:0] $end
+$var wire 1 d regime_bit $end
+$var wire 3 e run_count [2:0] $end
+$var reg 4 f k [3:0] $end
+$var wire 6 g range [5:0] $end
+$var wire 6 h regime [5:0] $end
+$var wire 4 i count [3:0] $end
+$var reg 4 j count_rem [3:0] $end
+$var reg 2 k exponent [1:0] $end
+$var reg 2 l exponent_raw [1:0] $end
+$var wire 3 m fract_index [2:0] $end
+$var wire 4 n fract_index_raw [3:0] $end
+$var wire 8 o fract_mask [7:0] $end
+$var reg 3 p fract_bits [2:0] $end
+$var reg 3 q shifted_fract_bits [2:0] $end
+$var reg 2 r shift_amt [1:0] $end
+$scope module inst_1 $end
+$var wire 7 s data_in_i [6:0] $end
+$var wire 1 d leading_bit_i $end
+$var reg 3 t run_count_o [2:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module exception_detector_mul_i $end
+$var wire 8 ( posit_val_a_i [7:0] $end
+$var wire 8 ) posit_val_b_i [7:0] $end
+$var wire 1 2 sign_bit_a_i $end
+$var wire 1 3 sign_bit_b_i $end
+$var wire 6 : regime_a_i [5:0] $end
+$var wire 2 ; exponent_a_i [1:0] $end
+$var wire 6 < regime_b_i [5:0] $end
+$var wire 2 = exponent_b_i [1:0] $end
+$var wire 4 8 mantissa_a_i [3:0] $end
+$var wire 4 9 mantissa_b_i [3:0] $end
+$var reg 1 u sign_bit_o $end
+$var reg 4 v expA_o [3:0] $end
+$var reg 8 w kA_o [7:0] $end
+$var reg 8 x product_o [7:0] $end
+$var wire 1 , zero_flag_o $end
+$var wire 1 - nar_flag_o $end
+$var wire 1 y sign_bit_w $end
+$var wire 4 z expA_w [3:0] $end
+$var wire 8 { kA_w [7:0] $end
+$var wire 8 | product_w [7:0] $end
+$scope module posit_multiplier_i $end
+$var wire 1 2 sign_bit_a_i $end
+$var wire 1 3 sign_bit_b_i $end
+$var wire 6 : regime_a_i [5:0] $end
+$var wire 2 ; exponent_a_i [1:0] $end
+$var wire 6 < regime_b_i [5:0] $end
+$var wire 2 = exponent_b_i [1:0] $end
+$var wire 4 8 mantissa_a_i [3:0] $end
+$var wire 4 9 mantissa_b_i [3:0] $end
+$var wire 1 y sign_bit_o $end
+$var wire 4 z expA_o [3:0] $end
+$var wire 8 { kA_o [7:0] $end
+$var wire 8 | product_o [7:0] $end
+$var reg 8 } frac64Z [7:0] $end
+$var reg 4 ~ expA [3:0] $end
+$var reg 8 !! kA [7:0] $end
+$var reg 8 "! frac_product [7:0] $end
+$upscope $end
+$upscope $end
+$scope module posit_quire_accumulator_i $end
+$var wire 1 & clk $end
+$var wire 1 ' rst_n $end
+$var wire 1 4 sign_bit_i $end
+$var wire 8 7 product_i [7:0] $end
+$var wire 4 5 expA_i [3:0] $end
+$var wire 8 6 kA_i [7:0] $end
+$var wire 1 #! nar_flag_i $end
+$var wire 1 , zero_flag_i $end
+$var wire 512 * q_i [511:0] $end
+$var reg 512 $! quire_acc_ext_o [511:0] $end
+$var reg 1 %! quire_nar_o $end
+$var reg 1 &! carry_acc_o $end
+$var wire 10 '! extended_kA [9:0] $end
+$var wire 7 (! scale_val [6:0] $end
+$var wire 8 )! shift_amount [7:0] $end
+$var reg 128 *! aligned_magnitude [127:0] $end
+$var wire 128 +! aligned_product [127:0] $end
+$upscope $end
+$scope module quire_encoder_i $end
+$var wire 512 * quire_acc_i [511:0] $end
+$var wire 1 > quire_nar_i $end
+$var wire 8 % posit_val_o [7:0] $end
+$var wire 1 ,! sign_bit_w $end
+$var wire 1 -! all_zero_w $end
+$var wire 9 .! zeros_w [8:0] $end
+$var wire 9 /! zero_count_w [8:0] $end
+$var wire 4 0! regime_bits_w [3:0] $end
+$var wire 2 1! exponent_bits_w [1:0] $end
+$var wire 8 2! frac64A_w [7:0] $end
+$var reg 8 3! frac64_w [7:0] $end
+$var wire 512 4! quire_acc_w [511:0] $end
+$var wire 512 5! mask [511:0] $end
+$var wire 1 6! quire_zero_flag $end
+$var reg 1 7! non_zero_flag $end
+$var wire 1 8! sticky_bit_flag $end
+$var reg 1 9! bitNPlusOne $end
+$var reg 1 :! bitsMore $end
+$var wire 10 ;! shifted_amt [9:0] $end
+$var wire 10 <! kA [9:0] $end
+$var reg 8 =! expA [7:0] $end
+$var reg 8 >! expA_8 [7:0] $end
+$var reg 8 ?! expA_used [7:0] $end
+$var reg 10 @! regA [9:0] $end
+$var reg 1 A! regSA $end
+$var reg 8 B! regime [7:0] $end
+$var reg 3 C! fracA [2:0] $end
+$var reg 8 D! fracA_8 [7:0] $end
+$var reg 8 E! sticky_bit_mask [7:0] $end
+$var reg 6 F! frac_keep_bits [5:0] $end
+$var reg 6 G! frac_shift [5:0] $end
+$var reg 2 H! expA_shift [1:0] $end
+$var reg 8 I! posit_temp [7:0] $end
+$var reg 1 J! increment $end
+$scope module leading_zero_counter_i $end
+$var wire 512 4! data_i [511:0] $end
+$var wire 9 .! count_o [8:0] $end
+$var wire 1 -! all_zero_o $end
+$var wire 8 K! \gen_recursion.upper_count  [7:0] $end
+$var wire 8 L! \gen_recursion.lower_count  [7:0] $end
+$var wire 1 M! \gen_recursion.upper_zero  $end
+$var wire 1 N! \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 256 O! data_i [511:256] $end
+$var wire 8 K! count_o [7:0] $end
+$var wire 1 M! all_zero_o $end
+$var wire 7 P! \gen_recursion.upper_count  [6:0] $end
+$var wire 7 Q! \gen_recursion.lower_count  [6:0] $end
+$var wire 1 R! \gen_recursion.upper_zero  $end
+$var wire 1 S! \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 128 T! data_i [511:384] $end
+$var wire 7 P! count_o [6:0] $end
+$var wire 1 R! all_zero_o $end
+$var wire 6 U! \gen_recursion.upper_count  [5:0] $end
+$var wire 6 V! \gen_recursion.lower_count  [5:0] $end
+$var wire 1 W! \gen_recursion.upper_zero  $end
+$var wire 1 X! \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 64 Y! data_i [511:448] $end
+$var wire 6 U! count_o [5:0] $end
+$var wire 1 W! all_zero_o $end
+$var wire 5 Z! \gen_recursion.upper_count  [4:0] $end
+$var wire 5 [! \gen_recursion.lower_count  [4:0] $end
+$var wire 1 \! \gen_recursion.upper_zero  $end
+$var wire 1 ]! \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 32 ^! data_i [511:480] $end
+$var wire 5 Z! count_o [4:0] $end
+$var wire 1 \! all_zero_o $end
+$var wire 4 _! \gen_recursion.upper_count  [3:0] $end
+$var wire 4 `! \gen_recursion.lower_count  [3:0] $end
+$var wire 1 a! \gen_recursion.upper_zero  $end
+$var wire 1 b! \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 c! data_i [511:496] $end
+$var wire 4 _! count_o [3:0] $end
+$var wire 1 a! all_zero_o $end
+$var wire 3 d! \gen_recursion.upper_count  [2:0] $end
+$var wire 3 e! \gen_recursion.lower_count  [2:0] $end
+$var wire 1 f! \gen_recursion.upper_zero  $end
+$var wire 1 g! \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 h! data_i [511:504] $end
+$var wire 3 d! count_o [2:0] $end
+$var wire 1 f! all_zero_o $end
+$var wire 2 i! \gen_recursion.upper_count  [1:0] $end
+$var wire 2 j! \gen_recursion.lower_count  [1:0] $end
+$var wire 1 k! \gen_recursion.upper_zero  $end
+$var wire 1 l! \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 m! data_i [511:508] $end
+$var wire 2 i! count_o [1:0] $end
+$var wire 1 k! all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 m! data_i [511:508] $end
+$var wire 2 i! count_o [1:0] $end
+$var wire 1 k! all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 n! data_i [507:504] $end
+$var wire 2 j! count_o [1:0] $end
+$var wire 1 l! all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 n! data_i [507:504] $end
+$var wire 2 j! count_o [1:0] $end
+$var wire 1 l! all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 o! data_i [503:496] $end
+$var wire 3 e! count_o [2:0] $end
+$var wire 1 g! all_zero_o $end
+$var wire 2 p! \gen_recursion.upper_count  [1:0] $end
+$var wire 2 q! \gen_recursion.lower_count  [1:0] $end
+$var wire 1 r! \gen_recursion.upper_zero  $end
+$var wire 1 s! \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 t! data_i [503:500] $end
+$var wire 2 p! count_o [1:0] $end
+$var wire 1 r! all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 t! data_i [503:500] $end
+$var wire 2 p! count_o [1:0] $end
+$var wire 1 r! all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 u! data_i [499:496] $end
+$var wire 2 q! count_o [1:0] $end
+$var wire 1 s! all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 u! data_i [499:496] $end
+$var wire 2 q! count_o [1:0] $end
+$var wire 1 s! all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 v! data_i [495:480] $end
+$var wire 4 `! count_o [3:0] $end
+$var wire 1 b! all_zero_o $end
+$var wire 3 w! \gen_recursion.upper_count  [2:0] $end
+$var wire 3 x! \gen_recursion.lower_count  [2:0] $end
+$var wire 1 y! \gen_recursion.upper_zero  $end
+$var wire 1 z! \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 {! data_i [495:488] $end
+$var wire 3 w! count_o [2:0] $end
+$var wire 1 y! all_zero_o $end
+$var wire 2 |! \gen_recursion.upper_count  [1:0] $end
+$var wire 2 }! \gen_recursion.lower_count  [1:0] $end
+$var wire 1 ~! \gen_recursion.upper_zero  $end
+$var wire 1 !" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 "" data_i [495:492] $end
+$var wire 2 |! count_o [1:0] $end
+$var wire 1 ~! all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 "" data_i [495:492] $end
+$var wire 2 |! count_o [1:0] $end
+$var wire 1 ~! all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 #" data_i [491:488] $end
+$var wire 2 }! count_o [1:0] $end
+$var wire 1 !" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 #" data_i [491:488] $end
+$var wire 2 }! count_o [1:0] $end
+$var wire 1 !" all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 $" data_i [487:480] $end
+$var wire 3 x! count_o [2:0] $end
+$var wire 1 z! all_zero_o $end
+$var wire 2 %" \gen_recursion.upper_count  [1:0] $end
+$var wire 2 &" \gen_recursion.lower_count  [1:0] $end
+$var wire 1 '" \gen_recursion.upper_zero  $end
+$var wire 1 (" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 )" data_i [487:484] $end
+$var wire 2 %" count_o [1:0] $end
+$var wire 1 '" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 )" data_i [487:484] $end
+$var wire 2 %" count_o [1:0] $end
+$var wire 1 '" all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 *" data_i [483:480] $end
+$var wire 2 &" count_o [1:0] $end
+$var wire 1 (" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 *" data_i [483:480] $end
+$var wire 2 &" count_o [1:0] $end
+$var wire 1 (" all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 32 +" data_i [479:448] $end
+$var wire 5 [! count_o [4:0] $end
+$var wire 1 ]! all_zero_o $end
+$var wire 4 ," \gen_recursion.upper_count  [3:0] $end
+$var wire 4 -" \gen_recursion.lower_count  [3:0] $end
+$var wire 1 ." \gen_recursion.upper_zero  $end
+$var wire 1 /" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 0" data_i [479:464] $end
+$var wire 4 ," count_o [3:0] $end
+$var wire 1 ." all_zero_o $end
+$var wire 3 1" \gen_recursion.upper_count  [2:0] $end
+$var wire 3 2" \gen_recursion.lower_count  [2:0] $end
+$var wire 1 3" \gen_recursion.upper_zero  $end
+$var wire 1 4" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 5" data_i [479:472] $end
+$var wire 3 1" count_o [2:0] $end
+$var wire 1 3" all_zero_o $end
+$var wire 2 6" \gen_recursion.upper_count  [1:0] $end
+$var wire 2 7" \gen_recursion.lower_count  [1:0] $end
+$var wire 1 8" \gen_recursion.upper_zero  $end
+$var wire 1 9" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 :" data_i [479:476] $end
+$var wire 2 6" count_o [1:0] $end
+$var wire 1 8" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 :" data_i [479:476] $end
+$var wire 2 6" count_o [1:0] $end
+$var wire 1 8" all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 ;" data_i [475:472] $end
+$var wire 2 7" count_o [1:0] $end
+$var wire 1 9" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 ;" data_i [475:472] $end
+$var wire 2 7" count_o [1:0] $end
+$var wire 1 9" all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 <" data_i [471:464] $end
+$var wire 3 2" count_o [2:0] $end
+$var wire 1 4" all_zero_o $end
+$var wire 2 =" \gen_recursion.upper_count  [1:0] $end
+$var wire 2 >" \gen_recursion.lower_count  [1:0] $end
+$var wire 1 ?" \gen_recursion.upper_zero  $end
+$var wire 1 @" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 A" data_i [471:468] $end
+$var wire 2 =" count_o [1:0] $end
+$var wire 1 ?" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 A" data_i [471:468] $end
+$var wire 2 =" count_o [1:0] $end
+$var wire 1 ?" all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 B" data_i [467:464] $end
+$var wire 2 >" count_o [1:0] $end
+$var wire 1 @" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 B" data_i [467:464] $end
+$var wire 2 >" count_o [1:0] $end
+$var wire 1 @" all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 C" data_i [463:448] $end
+$var wire 4 -" count_o [3:0] $end
+$var wire 1 /" all_zero_o $end
+$var wire 3 D" \gen_recursion.upper_count  [2:0] $end
+$var wire 3 E" \gen_recursion.lower_count  [2:0] $end
+$var wire 1 F" \gen_recursion.upper_zero  $end
+$var wire 1 G" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 H" data_i [463:456] $end
+$var wire 3 D" count_o [2:0] $end
+$var wire 1 F" all_zero_o $end
+$var wire 2 I" \gen_recursion.upper_count  [1:0] $end
+$var wire 2 J" \gen_recursion.lower_count  [1:0] $end
+$var wire 1 K" \gen_recursion.upper_zero  $end
+$var wire 1 L" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 M" data_i [463:460] $end
+$var wire 2 I" count_o [1:0] $end
+$var wire 1 K" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 M" data_i [463:460] $end
+$var wire 2 I" count_o [1:0] $end
+$var wire 1 K" all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 N" data_i [459:456] $end
+$var wire 2 J" count_o [1:0] $end
+$var wire 1 L" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 N" data_i [459:456] $end
+$var wire 2 J" count_o [1:0] $end
+$var wire 1 L" all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 O" data_i [455:448] $end
+$var wire 3 E" count_o [2:0] $end
+$var wire 1 G" all_zero_o $end
+$var wire 2 P" \gen_recursion.upper_count  [1:0] $end
+$var wire 2 Q" \gen_recursion.lower_count  [1:0] $end
+$var wire 1 R" \gen_recursion.upper_zero  $end
+$var wire 1 S" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 T" data_i [455:452] $end
+$var wire 2 P" count_o [1:0] $end
+$var wire 1 R" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 T" data_i [455:452] $end
+$var wire 2 P" count_o [1:0] $end
+$var wire 1 R" all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 U" data_i [451:448] $end
+$var wire 2 Q" count_o [1:0] $end
+$var wire 1 S" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 U" data_i [451:448] $end
+$var wire 2 Q" count_o [1:0] $end
+$var wire 1 S" all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 64 V" data_i [447:384] $end
+$var wire 6 V! count_o [5:0] $end
+$var wire 1 X! all_zero_o $end
+$var wire 5 W" \gen_recursion.upper_count  [4:0] $end
+$var wire 5 X" \gen_recursion.lower_count  [4:0] $end
+$var wire 1 Y" \gen_recursion.upper_zero  $end
+$var wire 1 Z" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 32 [" data_i [447:416] $end
+$var wire 5 W" count_o [4:0] $end
+$var wire 1 Y" all_zero_o $end
+$var wire 4 \" \gen_recursion.upper_count  [3:0] $end
+$var wire 4 ]" \gen_recursion.lower_count  [3:0] $end
+$var wire 1 ^" \gen_recursion.upper_zero  $end
+$var wire 1 _" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 `" data_i [447:432] $end
+$var wire 4 \" count_o [3:0] $end
+$var wire 1 ^" all_zero_o $end
+$var wire 3 a" \gen_recursion.upper_count  [2:0] $end
+$var wire 3 b" \gen_recursion.lower_count  [2:0] $end
+$var wire 1 c" \gen_recursion.upper_zero  $end
+$var wire 1 d" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 e" data_i [447:440] $end
+$var wire 3 a" count_o [2:0] $end
+$var wire 1 c" all_zero_o $end
+$var wire 2 f" \gen_recursion.upper_count  [1:0] $end
+$var wire 2 g" \gen_recursion.lower_count  [1:0] $end
+$var wire 1 h" \gen_recursion.upper_zero  $end
+$var wire 1 i" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 j" data_i [447:444] $end
+$var wire 2 f" count_o [1:0] $end
+$var wire 1 h" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 j" data_i [447:444] $end
+$var wire 2 f" count_o [1:0] $end
+$var wire 1 h" all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 k" data_i [443:440] $end
+$var wire 2 g" count_o [1:0] $end
+$var wire 1 i" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 k" data_i [443:440] $end
+$var wire 2 g" count_o [1:0] $end
+$var wire 1 i" all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 l" data_i [439:432] $end
+$var wire 3 b" count_o [2:0] $end
+$var wire 1 d" all_zero_o $end
+$var wire 2 m" \gen_recursion.upper_count  [1:0] $end
+$var wire 2 n" \gen_recursion.lower_count  [1:0] $end
+$var wire 1 o" \gen_recursion.upper_zero  $end
+$var wire 1 p" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 q" data_i [439:436] $end
+$var wire 2 m" count_o [1:0] $end
+$var wire 1 o" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 q" data_i [439:436] $end
+$var wire 2 m" count_o [1:0] $end
+$var wire 1 o" all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 r" data_i [435:432] $end
+$var wire 2 n" count_o [1:0] $end
+$var wire 1 p" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 r" data_i [435:432] $end
+$var wire 2 n" count_o [1:0] $end
+$var wire 1 p" all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 s" data_i [431:416] $end
+$var wire 4 ]" count_o [3:0] $end
+$var wire 1 _" all_zero_o $end
+$var wire 3 t" \gen_recursion.upper_count  [2:0] $end
+$var wire 3 u" \gen_recursion.lower_count  [2:0] $end
+$var wire 1 v" \gen_recursion.upper_zero  $end
+$var wire 1 w" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 x" data_i [431:424] $end
+$var wire 3 t" count_o [2:0] $end
+$var wire 1 v" all_zero_o $end
+$var wire 2 y" \gen_recursion.upper_count  [1:0] $end
+$var wire 2 z" \gen_recursion.lower_count  [1:0] $end
+$var wire 1 {" \gen_recursion.upper_zero  $end
+$var wire 1 |" \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 }" data_i [431:428] $end
+$var wire 2 y" count_o [1:0] $end
+$var wire 1 {" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 }" data_i [431:428] $end
+$var wire 2 y" count_o [1:0] $end
+$var wire 1 {" all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 ~" data_i [427:424] $end
+$var wire 2 z" count_o [1:0] $end
+$var wire 1 |" all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 ~" data_i [427:424] $end
+$var wire 2 z" count_o [1:0] $end
+$var wire 1 |" all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 !# data_i [423:416] $end
+$var wire 3 u" count_o [2:0] $end
+$var wire 1 w" all_zero_o $end
+$var wire 2 "# \gen_recursion.upper_count  [1:0] $end
+$var wire 2 ## \gen_recursion.lower_count  [1:0] $end
+$var wire 1 $# \gen_recursion.upper_zero  $end
+$var wire 1 %# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 &# data_i [423:420] $end
+$var wire 2 "# count_o [1:0] $end
+$var wire 1 $# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 &# data_i [423:420] $end
+$var wire 2 "# count_o [1:0] $end
+$var wire 1 $# all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 '# data_i [419:416] $end
+$var wire 2 ## count_o [1:0] $end
+$var wire 1 %# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 '# data_i [419:416] $end
+$var wire 2 ## count_o [1:0] $end
+$var wire 1 %# all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 32 (# data_i [415:384] $end
+$var wire 5 X" count_o [4:0] $end
+$var wire 1 Z" all_zero_o $end
+$var wire 4 )# \gen_recursion.upper_count  [3:0] $end
+$var wire 4 *# \gen_recursion.lower_count  [3:0] $end
+$var wire 1 +# \gen_recursion.upper_zero  $end
+$var wire 1 ,# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 -# data_i [415:400] $end
+$var wire 4 )# count_o [3:0] $end
+$var wire 1 +# all_zero_o $end
+$var wire 3 .# \gen_recursion.upper_count  [2:0] $end
+$var wire 3 /# \gen_recursion.lower_count  [2:0] $end
+$var wire 1 0# \gen_recursion.upper_zero  $end
+$var wire 1 1# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 2# data_i [415:408] $end
+$var wire 3 .# count_o [2:0] $end
+$var wire 1 0# all_zero_o $end
+$var wire 2 3# \gen_recursion.upper_count  [1:0] $end
+$var wire 2 4# \gen_recursion.lower_count  [1:0] $end
+$var wire 1 5# \gen_recursion.upper_zero  $end
+$var wire 1 6# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 7# data_i [415:412] $end
+$var wire 2 3# count_o [1:0] $end
+$var wire 1 5# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 7# data_i [415:412] $end
+$var wire 2 3# count_o [1:0] $end
+$var wire 1 5# all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 8# data_i [411:408] $end
+$var wire 2 4# count_o [1:0] $end
+$var wire 1 6# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 8# data_i [411:408] $end
+$var wire 2 4# count_o [1:0] $end
+$var wire 1 6# all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 9# data_i [407:400] $end
+$var wire 3 /# count_o [2:0] $end
+$var wire 1 1# all_zero_o $end
+$var wire 2 :# \gen_recursion.upper_count  [1:0] $end
+$var wire 2 ;# \gen_recursion.lower_count  [1:0] $end
+$var wire 1 <# \gen_recursion.upper_zero  $end
+$var wire 1 =# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 ># data_i [407:404] $end
+$var wire 2 :# count_o [1:0] $end
+$var wire 1 <# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 ># data_i [407:404] $end
+$var wire 2 :# count_o [1:0] $end
+$var wire 1 <# all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 ?# data_i [403:400] $end
+$var wire 2 ;# count_o [1:0] $end
+$var wire 1 =# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 ?# data_i [403:400] $end
+$var wire 2 ;# count_o [1:0] $end
+$var wire 1 =# all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 @# data_i [399:384] $end
+$var wire 4 *# count_o [3:0] $end
+$var wire 1 ,# all_zero_o $end
+$var wire 3 A# \gen_recursion.upper_count  [2:0] $end
+$var wire 3 B# \gen_recursion.lower_count  [2:0] $end
+$var wire 1 C# \gen_recursion.upper_zero  $end
+$var wire 1 D# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 E# data_i [399:392] $end
+$var wire 3 A# count_o [2:0] $end
+$var wire 1 C# all_zero_o $end
+$var wire 2 F# \gen_recursion.upper_count  [1:0] $end
+$var wire 2 G# \gen_recursion.lower_count  [1:0] $end
+$var wire 1 H# \gen_recursion.upper_zero  $end
+$var wire 1 I# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 J# data_i [399:396] $end
+$var wire 2 F# count_o [1:0] $end
+$var wire 1 H# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 J# data_i [399:396] $end
+$var wire 2 F# count_o [1:0] $end
+$var wire 1 H# all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 K# data_i [395:392] $end
+$var wire 2 G# count_o [1:0] $end
+$var wire 1 I# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 K# data_i [395:392] $end
+$var wire 2 G# count_o [1:0] $end
+$var wire 1 I# all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 L# data_i [391:384] $end
+$var wire 3 B# count_o [2:0] $end
+$var wire 1 D# all_zero_o $end
+$var wire 2 M# \gen_recursion.upper_count  [1:0] $end
+$var wire 2 N# \gen_recursion.lower_count  [1:0] $end
+$var wire 1 O# \gen_recursion.upper_zero  $end
+$var wire 1 P# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 Q# data_i [391:388] $end
+$var wire 2 M# count_o [1:0] $end
+$var wire 1 O# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 Q# data_i [391:388] $end
+$var wire 2 M# count_o [1:0] $end
+$var wire 1 O# all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 R# data_i [387:384] $end
+$var wire 2 N# count_o [1:0] $end
+$var wire 1 P# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 R# data_i [387:384] $end
+$var wire 2 N# count_o [1:0] $end
+$var wire 1 P# all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 128 S# data_i [383:256] $end
+$var wire 7 Q! count_o [6:0] $end
+$var wire 1 S! all_zero_o $end
+$var wire 6 T# \gen_recursion.upper_count  [5:0] $end
+$var wire 6 U# \gen_recursion.lower_count  [5:0] $end
+$var wire 1 V# \gen_recursion.upper_zero  $end
+$var wire 1 W# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 64 X# data_i [383:320] $end
+$var wire 6 T# count_o [5:0] $end
+$var wire 1 V# all_zero_o $end
+$var wire 5 Y# \gen_recursion.upper_count  [4:0] $end
+$var wire 5 Z# \gen_recursion.lower_count  [4:0] $end
+$var wire 1 [# \gen_recursion.upper_zero  $end
+$var wire 1 \# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 32 ]# data_i [383:352] $end
+$var wire 5 Y# count_o [4:0] $end
+$var wire 1 [# all_zero_o $end
+$var wire 4 ^# \gen_recursion.upper_count  [3:0] $end
+$var wire 4 _# \gen_recursion.lower_count  [3:0] $end
+$var wire 1 `# \gen_recursion.upper_zero  $end
+$var wire 1 a# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 b# data_i [383:368] $end
+$var wire 4 ^# count_o [3:0] $end
+$var wire 1 `# all_zero_o $end
+$var wire 3 c# \gen_recursion.upper_count  [2:0] $end
+$var wire 3 d# \gen_recursion.lower_count  [2:0] $end
+$var wire 1 e# \gen_recursion.upper_zero  $end
+$var wire 1 f# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 g# data_i [383:376] $end
+$var wire 3 c# count_o [2:0] $end
+$var wire 1 e# all_zero_o $end
+$var wire 2 h# \gen_recursion.upper_count  [1:0] $end
+$var wire 2 i# \gen_recursion.lower_count  [1:0] $end
+$var wire 1 j# \gen_recursion.upper_zero  $end
+$var wire 1 k# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 l# data_i [383:380] $end
+$var wire 2 h# count_o [1:0] $end
+$var wire 1 j# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 l# data_i [383:380] $end
+$var wire 2 h# count_o [1:0] $end
+$var wire 1 j# all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 m# data_i [379:376] $end
+$var wire 2 i# count_o [1:0] $end
+$var wire 1 k# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 m# data_i [379:376] $end
+$var wire 2 i# count_o [1:0] $end
+$var wire 1 k# all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 n# data_i [375:368] $end
+$var wire 3 d# count_o [2:0] $end
+$var wire 1 f# all_zero_o $end
+$var wire 2 o# \gen_recursion.upper_count  [1:0] $end
+$var wire 2 p# \gen_recursion.lower_count  [1:0] $end
+$var wire 1 q# \gen_recursion.upper_zero  $end
+$var wire 1 r# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 s# data_i [375:372] $end
+$var wire 2 o# count_o [1:0] $end
+$var wire 1 q# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 s# data_i [375:372] $end
+$var wire 2 o# count_o [1:0] $end
+$var wire 1 q# all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 t# data_i [371:368] $end
+$var wire 2 p# count_o [1:0] $end
+$var wire 1 r# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 t# data_i [371:368] $end
+$var wire 2 p# count_o [1:0] $end
+$var wire 1 r# all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 u# data_i [367:352] $end
+$var wire 4 _# count_o [3:0] $end
+$var wire 1 a# all_zero_o $end
+$var wire 3 v# \gen_recursion.upper_count  [2:0] $end
+$var wire 3 w# \gen_recursion.lower_count  [2:0] $end
+$var wire 1 x# \gen_recursion.upper_zero  $end
+$var wire 1 y# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 z# data_i [367:360] $end
+$var wire 3 v# count_o [2:0] $end
+$var wire 1 x# all_zero_o $end
+$var wire 2 {# \gen_recursion.upper_count  [1:0] $end
+$var wire 2 |# \gen_recursion.lower_count  [1:0] $end
+$var wire 1 }# \gen_recursion.upper_zero  $end
+$var wire 1 ~# \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 !$ data_i [367:364] $end
+$var wire 2 {# count_o [1:0] $end
+$var wire 1 }# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 !$ data_i [367:364] $end
+$var wire 2 {# count_o [1:0] $end
+$var wire 1 }# all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 "$ data_i [363:360] $end
+$var wire 2 |# count_o [1:0] $end
+$var wire 1 ~# all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 "$ data_i [363:360] $end
+$var wire 2 |# count_o [1:0] $end
+$var wire 1 ~# all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 #$ data_i [359:352] $end
+$var wire 3 w# count_o [2:0] $end
+$var wire 1 y# all_zero_o $end
+$var wire 2 $$ \gen_recursion.upper_count  [1:0] $end
+$var wire 2 %$ \gen_recursion.lower_count  [1:0] $end
+$var wire 1 &$ \gen_recursion.upper_zero  $end
+$var wire 1 '$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 ($ data_i [359:356] $end
+$var wire 2 $$ count_o [1:0] $end
+$var wire 1 &$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 ($ data_i [359:356] $end
+$var wire 2 $$ count_o [1:0] $end
+$var wire 1 &$ all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 )$ data_i [355:352] $end
+$var wire 2 %$ count_o [1:0] $end
+$var wire 1 '$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 )$ data_i [355:352] $end
+$var wire 2 %$ count_o [1:0] $end
+$var wire 1 '$ all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 32 *$ data_i [351:320] $end
+$var wire 5 Z# count_o [4:0] $end
+$var wire 1 \# all_zero_o $end
+$var wire 4 +$ \gen_recursion.upper_count  [3:0] $end
+$var wire 4 ,$ \gen_recursion.lower_count  [3:0] $end
+$var wire 1 -$ \gen_recursion.upper_zero  $end
+$var wire 1 .$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 /$ data_i [351:336] $end
+$var wire 4 +$ count_o [3:0] $end
+$var wire 1 -$ all_zero_o $end
+$var wire 3 0$ \gen_recursion.upper_count  [2:0] $end
+$var wire 3 1$ \gen_recursion.lower_count  [2:0] $end
+$var wire 1 2$ \gen_recursion.upper_zero  $end
+$var wire 1 3$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 4$ data_i [351:344] $end
+$var wire 3 0$ count_o [2:0] $end
+$var wire 1 2$ all_zero_o $end
+$var wire 2 5$ \gen_recursion.upper_count  [1:0] $end
+$var wire 2 6$ \gen_recursion.lower_count  [1:0] $end
+$var wire 1 7$ \gen_recursion.upper_zero  $end
+$var wire 1 8$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 9$ data_i [351:348] $end
+$var wire 2 5$ count_o [1:0] $end
+$var wire 1 7$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 9$ data_i [351:348] $end
+$var wire 2 5$ count_o [1:0] $end
+$var wire 1 7$ all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 :$ data_i [347:344] $end
+$var wire 2 6$ count_o [1:0] $end
+$var wire 1 8$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 :$ data_i [347:344] $end
+$var wire 2 6$ count_o [1:0] $end
+$var wire 1 8$ all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 ;$ data_i [343:336] $end
+$var wire 3 1$ count_o [2:0] $end
+$var wire 1 3$ all_zero_o $end
+$var wire 2 <$ \gen_recursion.upper_count  [1:0] $end
+$var wire 2 =$ \gen_recursion.lower_count  [1:0] $end
+$var wire 1 >$ \gen_recursion.upper_zero  $end
+$var wire 1 ?$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 @$ data_i [343:340] $end
+$var wire 2 <$ count_o [1:0] $end
+$var wire 1 >$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 @$ data_i [343:340] $end
+$var wire 2 <$ count_o [1:0] $end
+$var wire 1 >$ all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 A$ data_i [339:336] $end
+$var wire 2 =$ count_o [1:0] $end
+$var wire 1 ?$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 A$ data_i [339:336] $end
+$var wire 2 =$ count_o [1:0] $end
+$var wire 1 ?$ all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 B$ data_i [335:320] $end
+$var wire 4 ,$ count_o [3:0] $end
+$var wire 1 .$ all_zero_o $end
+$var wire 3 C$ \gen_recursion.upper_count  [2:0] $end
+$var wire 3 D$ \gen_recursion.lower_count  [2:0] $end
+$var wire 1 E$ \gen_recursion.upper_zero  $end
+$var wire 1 F$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 G$ data_i [335:328] $end
+$var wire 3 C$ count_o [2:0] $end
+$var wire 1 E$ all_zero_o $end
+$var wire 2 H$ \gen_recursion.upper_count  [1:0] $end
+$var wire 2 I$ \gen_recursion.lower_count  [1:0] $end
+$var wire 1 J$ \gen_recursion.upper_zero  $end
+$var wire 1 K$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 L$ data_i [335:332] $end
+$var wire 2 H$ count_o [1:0] $end
+$var wire 1 J$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 L$ data_i [335:332] $end
+$var wire 2 H$ count_o [1:0] $end
+$var wire 1 J$ all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 M$ data_i [331:328] $end
+$var wire 2 I$ count_o [1:0] $end
+$var wire 1 K$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 M$ data_i [331:328] $end
+$var wire 2 I$ count_o [1:0] $end
+$var wire 1 K$ all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 N$ data_i [327:320] $end
+$var wire 3 D$ count_o [2:0] $end
+$var wire 1 F$ all_zero_o $end
+$var wire 2 O$ \gen_recursion.upper_count  [1:0] $end
+$var wire 2 P$ \gen_recursion.lower_count  [1:0] $end
+$var wire 1 Q$ \gen_recursion.upper_zero  $end
+$var wire 1 R$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 S$ data_i [327:324] $end
+$var wire 2 O$ count_o [1:0] $end
+$var wire 1 Q$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 S$ data_i [327:324] $end
+$var wire 2 O$ count_o [1:0] $end
+$var wire 1 Q$ all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 T$ data_i [323:320] $end
+$var wire 2 P$ count_o [1:0] $end
+$var wire 1 R$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 T$ data_i [323:320] $end
+$var wire 2 P$ count_o [1:0] $end
+$var wire 1 R$ all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 64 U$ data_i [319:256] $end
+$var wire 6 U# count_o [5:0] $end
+$var wire 1 W# all_zero_o $end
+$var wire 5 V$ \gen_recursion.upper_count  [4:0] $end
+$var wire 5 W$ \gen_recursion.lower_count  [4:0] $end
+$var wire 1 X$ \gen_recursion.upper_zero  $end
+$var wire 1 Y$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 32 Z$ data_i [319:288] $end
+$var wire 5 V$ count_o [4:0] $end
+$var wire 1 X$ all_zero_o $end
+$var wire 4 [$ \gen_recursion.upper_count  [3:0] $end
+$var wire 4 \$ \gen_recursion.lower_count  [3:0] $end
+$var wire 1 ]$ \gen_recursion.upper_zero  $end
+$var wire 1 ^$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 _$ data_i [319:304] $end
+$var wire 4 [$ count_o [3:0] $end
+$var wire 1 ]$ all_zero_o $end
+$var wire 3 `$ \gen_recursion.upper_count  [2:0] $end
+$var wire 3 a$ \gen_recursion.lower_count  [2:0] $end
+$var wire 1 b$ \gen_recursion.upper_zero  $end
+$var wire 1 c$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 d$ data_i [319:312] $end
+$var wire 3 `$ count_o [2:0] $end
+$var wire 1 b$ all_zero_o $end
+$var wire 2 e$ \gen_recursion.upper_count  [1:0] $end
+$var wire 2 f$ \gen_recursion.lower_count  [1:0] $end
+$var wire 1 g$ \gen_recursion.upper_zero  $end
+$var wire 1 h$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 i$ data_i [319:316] $end
+$var wire 2 e$ count_o [1:0] $end
+$var wire 1 g$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 i$ data_i [319:316] $end
+$var wire 2 e$ count_o [1:0] $end
+$var wire 1 g$ all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 j$ data_i [315:312] $end
+$var wire 2 f$ count_o [1:0] $end
+$var wire 1 h$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 j$ data_i [315:312] $end
+$var wire 2 f$ count_o [1:0] $end
+$var wire 1 h$ all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 k$ data_i [311:304] $end
+$var wire 3 a$ count_o [2:0] $end
+$var wire 1 c$ all_zero_o $end
+$var wire 2 l$ \gen_recursion.upper_count  [1:0] $end
+$var wire 2 m$ \gen_recursion.lower_count  [1:0] $end
+$var wire 1 n$ \gen_recursion.upper_zero  $end
+$var wire 1 o$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 p$ data_i [311:308] $end
+$var wire 2 l$ count_o [1:0] $end
+$var wire 1 n$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 p$ data_i [311:308] $end
+$var wire 2 l$ count_o [1:0] $end
+$var wire 1 n$ all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 q$ data_i [307:304] $end
+$var wire 2 m$ count_o [1:0] $end
+$var wire 1 o$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 q$ data_i [307:304] $end
+$var wire 2 m$ count_o [1:0] $end
+$var wire 1 o$ all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 r$ data_i [303:288] $end
+$var wire 4 \$ count_o [3:0] $end
+$var wire 1 ^$ all_zero_o $end
+$var wire 3 s$ \gen_recursion.upper_count  [2:0] $end
+$var wire 3 t$ \gen_recursion.lower_count  [2:0] $end
+$var wire 1 u$ \gen_recursion.upper_zero  $end
+$var wire 1 v$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 w$ data_i [303:296] $end
+$var wire 3 s$ count_o [2:0] $end
+$var wire 1 u$ all_zero_o $end
+$var wire 2 x$ \gen_recursion.upper_count  [1:0] $end
+$var wire 2 y$ \gen_recursion.lower_count  [1:0] $end
+$var wire 1 z$ \gen_recursion.upper_zero  $end
+$var wire 1 {$ \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 |$ data_i [303:300] $end
+$var wire 2 x$ count_o [1:0] $end
+$var wire 1 z$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 |$ data_i [303:300] $end
+$var wire 2 x$ count_o [1:0] $end
+$var wire 1 z$ all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 }$ data_i [299:296] $end
+$var wire 2 y$ count_o [1:0] $end
+$var wire 1 {$ all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 }$ data_i [299:296] $end
+$var wire 2 y$ count_o [1:0] $end
+$var wire 1 {$ all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 ~$ data_i [295:288] $end
+$var wire 3 t$ count_o [2:0] $end
+$var wire 1 v$ all_zero_o $end
+$var wire 2 !% \gen_recursion.upper_count  [1:0] $end
+$var wire 2 "% \gen_recursion.lower_count  [1:0] $end
+$var wire 1 #% \gen_recursion.upper_zero  $end
+$var wire 1 $% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 %% data_i [295:292] $end
+$var wire 2 !% count_o [1:0] $end
+$var wire 1 #% all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 %% data_i [295:292] $end
+$var wire 2 !% count_o [1:0] $end
+$var wire 1 #% all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 &% data_i [291:288] $end
+$var wire 2 "% count_o [1:0] $end
+$var wire 1 $% all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 &% data_i [291:288] $end
+$var wire 2 "% count_o [1:0] $end
+$var wire 1 $% all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 32 '% data_i [287:256] $end
+$var wire 5 W$ count_o [4:0] $end
+$var wire 1 Y$ all_zero_o $end
+$var wire 4 (% \gen_recursion.upper_count  [3:0] $end
+$var wire 4 )% \gen_recursion.lower_count  [3:0] $end
+$var wire 1 *% \gen_recursion.upper_zero  $end
+$var wire 1 +% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 ,% data_i [287:272] $end
+$var wire 4 (% count_o [3:0] $end
+$var wire 1 *% all_zero_o $end
+$var wire 3 -% \gen_recursion.upper_count  [2:0] $end
+$var wire 3 .% \gen_recursion.lower_count  [2:0] $end
+$var wire 1 /% \gen_recursion.upper_zero  $end
+$var wire 1 0% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 1% data_i [287:280] $end
+$var wire 3 -% count_o [2:0] $end
+$var wire 1 /% all_zero_o $end
+$var wire 2 2% \gen_recursion.upper_count  [1:0] $end
+$var wire 2 3% \gen_recursion.lower_count  [1:0] $end
+$var wire 1 4% \gen_recursion.upper_zero  $end
+$var wire 1 5% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 6% data_i [287:284] $end
+$var wire 2 2% count_o [1:0] $end
+$var wire 1 4% all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 6% data_i [287:284] $end
+$var wire 2 2% count_o [1:0] $end
+$var wire 1 4% all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 7% data_i [283:280] $end
+$var wire 2 3% count_o [1:0] $end
+$var wire 1 5% all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 7% data_i [283:280] $end
+$var wire 2 3% count_o [1:0] $end
+$var wire 1 5% all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 8% data_i [279:272] $end
+$var wire 3 .% count_o [2:0] $end
+$var wire 1 0% all_zero_o $end
+$var wire 2 9% \gen_recursion.upper_count  [1:0] $end
+$var wire 2 :% \gen_recursion.lower_count  [1:0] $end
+$var wire 1 ;% \gen_recursion.upper_zero  $end
+$var wire 1 <% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 =% data_i [279:276] $end
+$var wire 2 9% count_o [1:0] $end
+$var wire 1 ;% all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 =% data_i [279:276] $end
+$var wire 2 9% count_o [1:0] $end
+$var wire 1 ;% all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 >% data_i [275:272] $end
+$var wire 2 :% count_o [1:0] $end
+$var wire 1 <% all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 >% data_i [275:272] $end
+$var wire 2 :% count_o [1:0] $end
+$var wire 1 <% all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 ?% data_i [271:256] $end
+$var wire 4 )% count_o [3:0] $end
+$var wire 1 +% all_zero_o $end
+$var wire 3 @% \gen_recursion.upper_count  [2:0] $end
+$var wire 3 A% \gen_recursion.lower_count  [2:0] $end
+$var wire 1 B% \gen_recursion.upper_zero  $end
+$var wire 1 C% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 D% data_i [271:264] $end
+$var wire 3 @% count_o [2:0] $end
+$var wire 1 B% all_zero_o $end
+$var wire 2 E% \gen_recursion.upper_count  [1:0] $end
+$var wire 2 F% \gen_recursion.lower_count  [1:0] $end
+$var wire 1 G% \gen_recursion.upper_zero  $end
+$var wire 1 H% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 I% data_i [271:268] $end
+$var wire 2 E% count_o [1:0] $end
+$var wire 1 G% all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 I% data_i [271:268] $end
+$var wire 2 E% count_o [1:0] $end
+$var wire 1 G% all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 J% data_i [267:264] $end
+$var wire 2 F% count_o [1:0] $end
+$var wire 1 H% all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 J% data_i [267:264] $end
+$var wire 2 F% count_o [1:0] $end
+$var wire 1 H% all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 K% data_i [263:256] $end
+$var wire 3 A% count_o [2:0] $end
+$var wire 1 C% all_zero_o $end
+$var wire 2 L% \gen_recursion.upper_count  [1:0] $end
+$var wire 2 M% \gen_recursion.lower_count  [1:0] $end
+$var wire 1 N% \gen_recursion.upper_zero  $end
+$var wire 1 O% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 P% data_i [263:260] $end
+$var wire 2 L% count_o [1:0] $end
+$var wire 1 N% all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 P% data_i [263:260] $end
+$var wire 2 L% count_o [1:0] $end
+$var wire 1 N% all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 Q% data_i [259:256] $end
+$var wire 2 M% count_o [1:0] $end
+$var wire 1 O% all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 Q% data_i [259:256] $end
+$var wire 2 M% count_o [1:0] $end
+$var wire 1 O% all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 256 R% data_i [255:0] $end
+$var wire 8 L! count_o [7:0] $end
+$var wire 1 N! all_zero_o $end
+$var wire 7 S% \gen_recursion.upper_count  [6:0] $end
+$var wire 7 T% \gen_recursion.lower_count  [6:0] $end
+$var wire 1 U% \gen_recursion.upper_zero  $end
+$var wire 1 V% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 128 W% data_i [255:128] $end
+$var wire 7 S% count_o [6:0] $end
+$var wire 1 U% all_zero_o $end
+$var wire 6 X% \gen_recursion.upper_count  [5:0] $end
+$var wire 6 Y% \gen_recursion.lower_count  [5:0] $end
+$var wire 1 Z% \gen_recursion.upper_zero  $end
+$var wire 1 [% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 64 \% data_i [255:192] $end
+$var wire 6 X% count_o [5:0] $end
+$var wire 1 Z% all_zero_o $end
+$var wire 5 ]% \gen_recursion.upper_count  [4:0] $end
+$var wire 5 ^% \gen_recursion.lower_count  [4:0] $end
+$var wire 1 _% \gen_recursion.upper_zero  $end
+$var wire 1 `% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 32 a% data_i [255:224] $end
+$var wire 5 ]% count_o [4:0] $end
+$var wire 1 _% all_zero_o $end
+$var wire 4 b% \gen_recursion.upper_count  [3:0] $end
+$var wire 4 c% \gen_recursion.lower_count  [3:0] $end
+$var wire 1 d% \gen_recursion.upper_zero  $end
+$var wire 1 e% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 f% data_i [255:240] $end
+$var wire 4 b% count_o [3:0] $end
+$var wire 1 d% all_zero_o $end
+$var wire 3 g% \gen_recursion.upper_count  [2:0] $end
+$var wire 3 h% \gen_recursion.lower_count  [2:0] $end
+$var wire 1 i% \gen_recursion.upper_zero  $end
+$var wire 1 j% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 k% data_i [255:248] $end
+$var wire 3 g% count_o [2:0] $end
+$var wire 1 i% all_zero_o $end
+$var wire 2 l% \gen_recursion.upper_count  [1:0] $end
+$var wire 2 m% \gen_recursion.lower_count  [1:0] $end
+$var wire 1 n% \gen_recursion.upper_zero  $end
+$var wire 1 o% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 p% data_i [255:252] $end
+$var wire 2 l% count_o [1:0] $end
+$var wire 1 n% all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 p% data_i [255:252] $end
+$var wire 2 l% count_o [1:0] $end
+$var wire 1 n% all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 q% data_i [251:248] $end
+$var wire 2 m% count_o [1:0] $end
+$var wire 1 o% all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 q% data_i [251:248] $end
+$var wire 2 m% count_o [1:0] $end
+$var wire 1 o% all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 r% data_i [247:240] $end
+$var wire 3 h% count_o [2:0] $end
+$var wire 1 j% all_zero_o $end
+$var wire 2 s% \gen_recursion.upper_count  [1:0] $end
+$var wire 2 t% \gen_recursion.lower_count  [1:0] $end
+$var wire 1 u% \gen_recursion.upper_zero  $end
+$var wire 1 v% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 w% data_i [247:244] $end
+$var wire 2 s% count_o [1:0] $end
+$var wire 1 u% all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 w% data_i [247:244] $end
+$var wire 2 s% count_o [1:0] $end
+$var wire 1 u% all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 x% data_i [243:240] $end
+$var wire 2 t% count_o [1:0] $end
+$var wire 1 v% all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 x% data_i [243:240] $end
+$var wire 2 t% count_o [1:0] $end
+$var wire 1 v% all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 y% data_i [239:224] $end
+$var wire 4 c% count_o [3:0] $end
+$var wire 1 e% all_zero_o $end
+$var wire 3 z% \gen_recursion.upper_count  [2:0] $end
+$var wire 3 {% \gen_recursion.lower_count  [2:0] $end
+$var wire 1 |% \gen_recursion.upper_zero  $end
+$var wire 1 }% \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 ~% data_i [239:232] $end
+$var wire 3 z% count_o [2:0] $end
+$var wire 1 |% all_zero_o $end
+$var wire 2 !& \gen_recursion.upper_count  [1:0] $end
+$var wire 2 "& \gen_recursion.lower_count  [1:0] $end
+$var wire 1 #& \gen_recursion.upper_zero  $end
+$var wire 1 $& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 %& data_i [239:236] $end
+$var wire 2 !& count_o [1:0] $end
+$var wire 1 #& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 %& data_i [239:236] $end
+$var wire 2 !& count_o [1:0] $end
+$var wire 1 #& all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 && data_i [235:232] $end
+$var wire 2 "& count_o [1:0] $end
+$var wire 1 $& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 && data_i [235:232] $end
+$var wire 2 "& count_o [1:0] $end
+$var wire 1 $& all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 '& data_i [231:224] $end
+$var wire 3 {% count_o [2:0] $end
+$var wire 1 }% all_zero_o $end
+$var wire 2 (& \gen_recursion.upper_count  [1:0] $end
+$var wire 2 )& \gen_recursion.lower_count  [1:0] $end
+$var wire 1 *& \gen_recursion.upper_zero  $end
+$var wire 1 +& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 ,& data_i [231:228] $end
+$var wire 2 (& count_o [1:0] $end
+$var wire 1 *& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 ,& data_i [231:228] $end
+$var wire 2 (& count_o [1:0] $end
+$var wire 1 *& all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 -& data_i [227:224] $end
+$var wire 2 )& count_o [1:0] $end
+$var wire 1 +& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 -& data_i [227:224] $end
+$var wire 2 )& count_o [1:0] $end
+$var wire 1 +& all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 32 .& data_i [223:192] $end
+$var wire 5 ^% count_o [4:0] $end
+$var wire 1 `% all_zero_o $end
+$var wire 4 /& \gen_recursion.upper_count  [3:0] $end
+$var wire 4 0& \gen_recursion.lower_count  [3:0] $end
+$var wire 1 1& \gen_recursion.upper_zero  $end
+$var wire 1 2& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 3& data_i [223:208] $end
+$var wire 4 /& count_o [3:0] $end
+$var wire 1 1& all_zero_o $end
+$var wire 3 4& \gen_recursion.upper_count  [2:0] $end
+$var wire 3 5& \gen_recursion.lower_count  [2:0] $end
+$var wire 1 6& \gen_recursion.upper_zero  $end
+$var wire 1 7& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 8& data_i [223:216] $end
+$var wire 3 4& count_o [2:0] $end
+$var wire 1 6& all_zero_o $end
+$var wire 2 9& \gen_recursion.upper_count  [1:0] $end
+$var wire 2 :& \gen_recursion.lower_count  [1:0] $end
+$var wire 1 ;& \gen_recursion.upper_zero  $end
+$var wire 1 <& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 =& data_i [223:220] $end
+$var wire 2 9& count_o [1:0] $end
+$var wire 1 ;& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 =& data_i [223:220] $end
+$var wire 2 9& count_o [1:0] $end
+$var wire 1 ;& all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 >& data_i [219:216] $end
+$var wire 2 :& count_o [1:0] $end
+$var wire 1 <& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 >& data_i [219:216] $end
+$var wire 2 :& count_o [1:0] $end
+$var wire 1 <& all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 ?& data_i [215:208] $end
+$var wire 3 5& count_o [2:0] $end
+$var wire 1 7& all_zero_o $end
+$var wire 2 @& \gen_recursion.upper_count  [1:0] $end
+$var wire 2 A& \gen_recursion.lower_count  [1:0] $end
+$var wire 1 B& \gen_recursion.upper_zero  $end
+$var wire 1 C& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 D& data_i [215:212] $end
+$var wire 2 @& count_o [1:0] $end
+$var wire 1 B& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 D& data_i [215:212] $end
+$var wire 2 @& count_o [1:0] $end
+$var wire 1 B& all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 E& data_i [211:208] $end
+$var wire 2 A& count_o [1:0] $end
+$var wire 1 C& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 E& data_i [211:208] $end
+$var wire 2 A& count_o [1:0] $end
+$var wire 1 C& all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 F& data_i [207:192] $end
+$var wire 4 0& count_o [3:0] $end
+$var wire 1 2& all_zero_o $end
+$var wire 3 G& \gen_recursion.upper_count  [2:0] $end
+$var wire 3 H& \gen_recursion.lower_count  [2:0] $end
+$var wire 1 I& \gen_recursion.upper_zero  $end
+$var wire 1 J& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 K& data_i [207:200] $end
+$var wire 3 G& count_o [2:0] $end
+$var wire 1 I& all_zero_o $end
+$var wire 2 L& \gen_recursion.upper_count  [1:0] $end
+$var wire 2 M& \gen_recursion.lower_count  [1:0] $end
+$var wire 1 N& \gen_recursion.upper_zero  $end
+$var wire 1 O& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 P& data_i [207:204] $end
+$var wire 2 L& count_o [1:0] $end
+$var wire 1 N& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 P& data_i [207:204] $end
+$var wire 2 L& count_o [1:0] $end
+$var wire 1 N& all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 Q& data_i [203:200] $end
+$var wire 2 M& count_o [1:0] $end
+$var wire 1 O& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 Q& data_i [203:200] $end
+$var wire 2 M& count_o [1:0] $end
+$var wire 1 O& all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 R& data_i [199:192] $end
+$var wire 3 H& count_o [2:0] $end
+$var wire 1 J& all_zero_o $end
+$var wire 2 S& \gen_recursion.upper_count  [1:0] $end
+$var wire 2 T& \gen_recursion.lower_count  [1:0] $end
+$var wire 1 U& \gen_recursion.upper_zero  $end
+$var wire 1 V& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 W& data_i [199:196] $end
+$var wire 2 S& count_o [1:0] $end
+$var wire 1 U& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 W& data_i [199:196] $end
+$var wire 2 S& count_o [1:0] $end
+$var wire 1 U& all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 X& data_i [195:192] $end
+$var wire 2 T& count_o [1:0] $end
+$var wire 1 V& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 X& data_i [195:192] $end
+$var wire 2 T& count_o [1:0] $end
+$var wire 1 V& all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 64 Y& data_i [191:128] $end
+$var wire 6 Y% count_o [5:0] $end
+$var wire 1 [% all_zero_o $end
+$var wire 5 Z& \gen_recursion.upper_count  [4:0] $end
+$var wire 5 [& \gen_recursion.lower_count  [4:0] $end
+$var wire 1 \& \gen_recursion.upper_zero  $end
+$var wire 1 ]& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 32 ^& data_i [191:160] $end
+$var wire 5 Z& count_o [4:0] $end
+$var wire 1 \& all_zero_o $end
+$var wire 4 _& \gen_recursion.upper_count  [3:0] $end
+$var wire 4 `& \gen_recursion.lower_count  [3:0] $end
+$var wire 1 a& \gen_recursion.upper_zero  $end
+$var wire 1 b& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 c& data_i [191:176] $end
+$var wire 4 _& count_o [3:0] $end
+$var wire 1 a& all_zero_o $end
+$var wire 3 d& \gen_recursion.upper_count  [2:0] $end
+$var wire 3 e& \gen_recursion.lower_count  [2:0] $end
+$var wire 1 f& \gen_recursion.upper_zero  $end
+$var wire 1 g& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 h& data_i [191:184] $end
+$var wire 3 d& count_o [2:0] $end
+$var wire 1 f& all_zero_o $end
+$var wire 2 i& \gen_recursion.upper_count  [1:0] $end
+$var wire 2 j& \gen_recursion.lower_count  [1:0] $end
+$var wire 1 k& \gen_recursion.upper_zero  $end
+$var wire 1 l& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 m& data_i [191:188] $end
+$var wire 2 i& count_o [1:0] $end
+$var wire 1 k& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 m& data_i [191:188] $end
+$var wire 2 i& count_o [1:0] $end
+$var wire 1 k& all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 n& data_i [187:184] $end
+$var wire 2 j& count_o [1:0] $end
+$var wire 1 l& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 n& data_i [187:184] $end
+$var wire 2 j& count_o [1:0] $end
+$var wire 1 l& all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 o& data_i [183:176] $end
+$var wire 3 e& count_o [2:0] $end
+$var wire 1 g& all_zero_o $end
+$var wire 2 p& \gen_recursion.upper_count  [1:0] $end
+$var wire 2 q& \gen_recursion.lower_count  [1:0] $end
+$var wire 1 r& \gen_recursion.upper_zero  $end
+$var wire 1 s& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 t& data_i [183:180] $end
+$var wire 2 p& count_o [1:0] $end
+$var wire 1 r& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 t& data_i [183:180] $end
+$var wire 2 p& count_o [1:0] $end
+$var wire 1 r& all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 u& data_i [179:176] $end
+$var wire 2 q& count_o [1:0] $end
+$var wire 1 s& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 u& data_i [179:176] $end
+$var wire 2 q& count_o [1:0] $end
+$var wire 1 s& all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 v& data_i [175:160] $end
+$var wire 4 `& count_o [3:0] $end
+$var wire 1 b& all_zero_o $end
+$var wire 3 w& \gen_recursion.upper_count  [2:0] $end
+$var wire 3 x& \gen_recursion.lower_count  [2:0] $end
+$var wire 1 y& \gen_recursion.upper_zero  $end
+$var wire 1 z& \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 {& data_i [175:168] $end
+$var wire 3 w& count_o [2:0] $end
+$var wire 1 y& all_zero_o $end
+$var wire 2 |& \gen_recursion.upper_count  [1:0] $end
+$var wire 2 }& \gen_recursion.lower_count  [1:0] $end
+$var wire 1 ~& \gen_recursion.upper_zero  $end
+$var wire 1 !' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 "' data_i [175:172] $end
+$var wire 2 |& count_o [1:0] $end
+$var wire 1 ~& all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 "' data_i [175:172] $end
+$var wire 2 |& count_o [1:0] $end
+$var wire 1 ~& all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 #' data_i [171:168] $end
+$var wire 2 }& count_o [1:0] $end
+$var wire 1 !' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 #' data_i [171:168] $end
+$var wire 2 }& count_o [1:0] $end
+$var wire 1 !' all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 $' data_i [167:160] $end
+$var wire 3 x& count_o [2:0] $end
+$var wire 1 z& all_zero_o $end
+$var wire 2 %' \gen_recursion.upper_count  [1:0] $end
+$var wire 2 &' \gen_recursion.lower_count  [1:0] $end
+$var wire 1 '' \gen_recursion.upper_zero  $end
+$var wire 1 (' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 )' data_i [167:164] $end
+$var wire 2 %' count_o [1:0] $end
+$var wire 1 '' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 )' data_i [167:164] $end
+$var wire 2 %' count_o [1:0] $end
+$var wire 1 '' all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 *' data_i [163:160] $end
+$var wire 2 &' count_o [1:0] $end
+$var wire 1 (' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 *' data_i [163:160] $end
+$var wire 2 &' count_o [1:0] $end
+$var wire 1 (' all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 32 +' data_i [159:128] $end
+$var wire 5 [& count_o [4:0] $end
+$var wire 1 ]& all_zero_o $end
+$var wire 4 ,' \gen_recursion.upper_count  [3:0] $end
+$var wire 4 -' \gen_recursion.lower_count  [3:0] $end
+$var wire 1 .' \gen_recursion.upper_zero  $end
+$var wire 1 /' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 0' data_i [159:144] $end
+$var wire 4 ,' count_o [3:0] $end
+$var wire 1 .' all_zero_o $end
+$var wire 3 1' \gen_recursion.upper_count  [2:0] $end
+$var wire 3 2' \gen_recursion.lower_count  [2:0] $end
+$var wire 1 3' \gen_recursion.upper_zero  $end
+$var wire 1 4' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 5' data_i [159:152] $end
+$var wire 3 1' count_o [2:0] $end
+$var wire 1 3' all_zero_o $end
+$var wire 2 6' \gen_recursion.upper_count  [1:0] $end
+$var wire 2 7' \gen_recursion.lower_count  [1:0] $end
+$var wire 1 8' \gen_recursion.upper_zero  $end
+$var wire 1 9' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 :' data_i [159:156] $end
+$var wire 2 6' count_o [1:0] $end
+$var wire 1 8' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 :' data_i [159:156] $end
+$var wire 2 6' count_o [1:0] $end
+$var wire 1 8' all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 ;' data_i [155:152] $end
+$var wire 2 7' count_o [1:0] $end
+$var wire 1 9' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 ;' data_i [155:152] $end
+$var wire 2 7' count_o [1:0] $end
+$var wire 1 9' all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 <' data_i [151:144] $end
+$var wire 3 2' count_o [2:0] $end
+$var wire 1 4' all_zero_o $end
+$var wire 2 =' \gen_recursion.upper_count  [1:0] $end
+$var wire 2 >' \gen_recursion.lower_count  [1:0] $end
+$var wire 1 ?' \gen_recursion.upper_zero  $end
+$var wire 1 @' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 A' data_i [151:148] $end
+$var wire 2 =' count_o [1:0] $end
+$var wire 1 ?' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 A' data_i [151:148] $end
+$var wire 2 =' count_o [1:0] $end
+$var wire 1 ?' all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 B' data_i [147:144] $end
+$var wire 2 >' count_o [1:0] $end
+$var wire 1 @' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 B' data_i [147:144] $end
+$var wire 2 >' count_o [1:0] $end
+$var wire 1 @' all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 C' data_i [143:128] $end
+$var wire 4 -' count_o [3:0] $end
+$var wire 1 /' all_zero_o $end
+$var wire 3 D' \gen_recursion.upper_count  [2:0] $end
+$var wire 3 E' \gen_recursion.lower_count  [2:0] $end
+$var wire 1 F' \gen_recursion.upper_zero  $end
+$var wire 1 G' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 H' data_i [143:136] $end
+$var wire 3 D' count_o [2:0] $end
+$var wire 1 F' all_zero_o $end
+$var wire 2 I' \gen_recursion.upper_count  [1:0] $end
+$var wire 2 J' \gen_recursion.lower_count  [1:0] $end
+$var wire 1 K' \gen_recursion.upper_zero  $end
+$var wire 1 L' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 M' data_i [143:140] $end
+$var wire 2 I' count_o [1:0] $end
+$var wire 1 K' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 M' data_i [143:140] $end
+$var wire 2 I' count_o [1:0] $end
+$var wire 1 K' all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 N' data_i [139:136] $end
+$var wire 2 J' count_o [1:0] $end
+$var wire 1 L' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 N' data_i [139:136] $end
+$var wire 2 J' count_o [1:0] $end
+$var wire 1 L' all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 O' data_i [135:128] $end
+$var wire 3 E' count_o [2:0] $end
+$var wire 1 G' all_zero_o $end
+$var wire 2 P' \gen_recursion.upper_count  [1:0] $end
+$var wire 2 Q' \gen_recursion.lower_count  [1:0] $end
+$var wire 1 R' \gen_recursion.upper_zero  $end
+$var wire 1 S' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 T' data_i [135:132] $end
+$var wire 2 P' count_o [1:0] $end
+$var wire 1 R' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 T' data_i [135:132] $end
+$var wire 2 P' count_o [1:0] $end
+$var wire 1 R' all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 U' data_i [131:128] $end
+$var wire 2 Q' count_o [1:0] $end
+$var wire 1 S' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 U' data_i [131:128] $end
+$var wire 2 Q' count_o [1:0] $end
+$var wire 1 S' all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 128 V' data_i [127:0] $end
+$var wire 7 T% count_o [6:0] $end
+$var wire 1 V% all_zero_o $end
+$var wire 6 W' \gen_recursion.upper_count  [5:0] $end
+$var wire 6 X' \gen_recursion.lower_count  [5:0] $end
+$var wire 1 Y' \gen_recursion.upper_zero  $end
+$var wire 1 Z' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 64 [' data_i [127:64] $end
+$var wire 6 W' count_o [5:0] $end
+$var wire 1 Y' all_zero_o $end
+$var wire 5 \' \gen_recursion.upper_count  [4:0] $end
+$var wire 5 ]' \gen_recursion.lower_count  [4:0] $end
+$var wire 1 ^' \gen_recursion.upper_zero  $end
+$var wire 1 _' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 32 `' data_i [127:96] $end
+$var wire 5 \' count_o [4:0] $end
+$var wire 1 ^' all_zero_o $end
+$var wire 4 a' \gen_recursion.upper_count  [3:0] $end
+$var wire 4 b' \gen_recursion.lower_count  [3:0] $end
+$var wire 1 c' \gen_recursion.upper_zero  $end
+$var wire 1 d' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 e' data_i [127:112] $end
+$var wire 4 a' count_o [3:0] $end
+$var wire 1 c' all_zero_o $end
+$var wire 3 f' \gen_recursion.upper_count  [2:0] $end
+$var wire 3 g' \gen_recursion.lower_count  [2:0] $end
+$var wire 1 h' \gen_recursion.upper_zero  $end
+$var wire 1 i' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 j' data_i [127:120] $end
+$var wire 3 f' count_o [2:0] $end
+$var wire 1 h' all_zero_o $end
+$var wire 2 k' \gen_recursion.upper_count  [1:0] $end
+$var wire 2 l' \gen_recursion.lower_count  [1:0] $end
+$var wire 1 m' \gen_recursion.upper_zero  $end
+$var wire 1 n' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 o' data_i [127:124] $end
+$var wire 2 k' count_o [1:0] $end
+$var wire 1 m' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 o' data_i [127:124] $end
+$var wire 2 k' count_o [1:0] $end
+$var wire 1 m' all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 p' data_i [123:120] $end
+$var wire 2 l' count_o [1:0] $end
+$var wire 1 n' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 p' data_i [123:120] $end
+$var wire 2 l' count_o [1:0] $end
+$var wire 1 n' all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 q' data_i [119:112] $end
+$var wire 3 g' count_o [2:0] $end
+$var wire 1 i' all_zero_o $end
+$var wire 2 r' \gen_recursion.upper_count  [1:0] $end
+$var wire 2 s' \gen_recursion.lower_count  [1:0] $end
+$var wire 1 t' \gen_recursion.upper_zero  $end
+$var wire 1 u' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 v' data_i [119:116] $end
+$var wire 2 r' count_o [1:0] $end
+$var wire 1 t' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 v' data_i [119:116] $end
+$var wire 2 r' count_o [1:0] $end
+$var wire 1 t' all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 w' data_i [115:112] $end
+$var wire 2 s' count_o [1:0] $end
+$var wire 1 u' all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 w' data_i [115:112] $end
+$var wire 2 s' count_o [1:0] $end
+$var wire 1 u' all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 x' data_i [111:96] $end
+$var wire 4 b' count_o [3:0] $end
+$var wire 1 d' all_zero_o $end
+$var wire 3 y' \gen_recursion.upper_count  [2:0] $end
+$var wire 3 z' \gen_recursion.lower_count  [2:0] $end
+$var wire 1 {' \gen_recursion.upper_zero  $end
+$var wire 1 |' \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 }' data_i [111:104] $end
+$var wire 3 y' count_o [2:0] $end
+$var wire 1 {' all_zero_o $end
+$var wire 2 ~' \gen_recursion.upper_count  [1:0] $end
+$var wire 2 !( \gen_recursion.lower_count  [1:0] $end
+$var wire 1 "( \gen_recursion.upper_zero  $end
+$var wire 1 #( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 $( data_i [111:108] $end
+$var wire 2 ~' count_o [1:0] $end
+$var wire 1 "( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 $( data_i [111:108] $end
+$var wire 2 ~' count_o [1:0] $end
+$var wire 1 "( all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 %( data_i [107:104] $end
+$var wire 2 !( count_o [1:0] $end
+$var wire 1 #( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 %( data_i [107:104] $end
+$var wire 2 !( count_o [1:0] $end
+$var wire 1 #( all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 &( data_i [103:96] $end
+$var wire 3 z' count_o [2:0] $end
+$var wire 1 |' all_zero_o $end
+$var wire 2 '( \gen_recursion.upper_count  [1:0] $end
+$var wire 2 (( \gen_recursion.lower_count  [1:0] $end
+$var wire 1 )( \gen_recursion.upper_zero  $end
+$var wire 1 *( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 +( data_i [103:100] $end
+$var wire 2 '( count_o [1:0] $end
+$var wire 1 )( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 +( data_i [103:100] $end
+$var wire 2 '( count_o [1:0] $end
+$var wire 1 )( all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 ,( data_i [99:96] $end
+$var wire 2 (( count_o [1:0] $end
+$var wire 1 *( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 ,( data_i [99:96] $end
+$var wire 2 (( count_o [1:0] $end
+$var wire 1 *( all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 32 -( data_i [95:64] $end
+$var wire 5 ]' count_o [4:0] $end
+$var wire 1 _' all_zero_o $end
+$var wire 4 .( \gen_recursion.upper_count  [3:0] $end
+$var wire 4 /( \gen_recursion.lower_count  [3:0] $end
+$var wire 1 0( \gen_recursion.upper_zero  $end
+$var wire 1 1( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 2( data_i [95:80] $end
+$var wire 4 .( count_o [3:0] $end
+$var wire 1 0( all_zero_o $end
+$var wire 3 3( \gen_recursion.upper_count  [2:0] $end
+$var wire 3 4( \gen_recursion.lower_count  [2:0] $end
+$var wire 1 5( \gen_recursion.upper_zero  $end
+$var wire 1 6( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 7( data_i [95:88] $end
+$var wire 3 3( count_o [2:0] $end
+$var wire 1 5( all_zero_o $end
+$var wire 2 8( \gen_recursion.upper_count  [1:0] $end
+$var wire 2 9( \gen_recursion.lower_count  [1:0] $end
+$var wire 1 :( \gen_recursion.upper_zero  $end
+$var wire 1 ;( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 <( data_i [95:92] $end
+$var wire 2 8( count_o [1:0] $end
+$var wire 1 :( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 <( data_i [95:92] $end
+$var wire 2 8( count_o [1:0] $end
+$var wire 1 :( all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 =( data_i [91:88] $end
+$var wire 2 9( count_o [1:0] $end
+$var wire 1 ;( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 =( data_i [91:88] $end
+$var wire 2 9( count_o [1:0] $end
+$var wire 1 ;( all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 >( data_i [87:80] $end
+$var wire 3 4( count_o [2:0] $end
+$var wire 1 6( all_zero_o $end
+$var wire 2 ?( \gen_recursion.upper_count  [1:0] $end
+$var wire 2 @( \gen_recursion.lower_count  [1:0] $end
+$var wire 1 A( \gen_recursion.upper_zero  $end
+$var wire 1 B( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 C( data_i [87:84] $end
+$var wire 2 ?( count_o [1:0] $end
+$var wire 1 A( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 C( data_i [87:84] $end
+$var wire 2 ?( count_o [1:0] $end
+$var wire 1 A( all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 D( data_i [83:80] $end
+$var wire 2 @( count_o [1:0] $end
+$var wire 1 B( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 D( data_i [83:80] $end
+$var wire 2 @( count_o [1:0] $end
+$var wire 1 B( all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 E( data_i [79:64] $end
+$var wire 4 /( count_o [3:0] $end
+$var wire 1 1( all_zero_o $end
+$var wire 3 F( \gen_recursion.upper_count  [2:0] $end
+$var wire 3 G( \gen_recursion.lower_count  [2:0] $end
+$var wire 1 H( \gen_recursion.upper_zero  $end
+$var wire 1 I( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 J( data_i [79:72] $end
+$var wire 3 F( count_o [2:0] $end
+$var wire 1 H( all_zero_o $end
+$var wire 2 K( \gen_recursion.upper_count  [1:0] $end
+$var wire 2 L( \gen_recursion.lower_count  [1:0] $end
+$var wire 1 M( \gen_recursion.upper_zero  $end
+$var wire 1 N( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 O( data_i [79:76] $end
+$var wire 2 K( count_o [1:0] $end
+$var wire 1 M( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 O( data_i [79:76] $end
+$var wire 2 K( count_o [1:0] $end
+$var wire 1 M( all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 P( data_i [75:72] $end
+$var wire 2 L( count_o [1:0] $end
+$var wire 1 N( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 P( data_i [75:72] $end
+$var wire 2 L( count_o [1:0] $end
+$var wire 1 N( all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 Q( data_i [71:64] $end
+$var wire 3 G( count_o [2:0] $end
+$var wire 1 I( all_zero_o $end
+$var wire 2 R( \gen_recursion.upper_count  [1:0] $end
+$var wire 2 S( \gen_recursion.lower_count  [1:0] $end
+$var wire 1 T( \gen_recursion.upper_zero  $end
+$var wire 1 U( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 V( data_i [71:68] $end
+$var wire 2 R( count_o [1:0] $end
+$var wire 1 T( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 V( data_i [71:68] $end
+$var wire 2 R( count_o [1:0] $end
+$var wire 1 T( all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 W( data_i [67:64] $end
+$var wire 2 S( count_o [1:0] $end
+$var wire 1 U( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 W( data_i [67:64] $end
+$var wire 2 S( count_o [1:0] $end
+$var wire 1 U( all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 64 X( data_i [63:0] $end
+$var wire 6 X' count_o [5:0] $end
+$var wire 1 Z' all_zero_o $end
+$var wire 5 Y( \gen_recursion.upper_count  [4:0] $end
+$var wire 5 Z( \gen_recursion.lower_count  [4:0] $end
+$var wire 1 [( \gen_recursion.upper_zero  $end
+$var wire 1 \( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 32 ]( data_i [63:32] $end
+$var wire 5 Y( count_o [4:0] $end
+$var wire 1 [( all_zero_o $end
+$var wire 4 ^( \gen_recursion.upper_count  [3:0] $end
+$var wire 4 _( \gen_recursion.lower_count  [3:0] $end
+$var wire 1 `( \gen_recursion.upper_zero  $end
+$var wire 1 a( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 b( data_i [63:48] $end
+$var wire 4 ^( count_o [3:0] $end
+$var wire 1 `( all_zero_o $end
+$var wire 3 c( \gen_recursion.upper_count  [2:0] $end
+$var wire 3 d( \gen_recursion.lower_count  [2:0] $end
+$var wire 1 e( \gen_recursion.upper_zero  $end
+$var wire 1 f( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 g( data_i [63:56] $end
+$var wire 3 c( count_o [2:0] $end
+$var wire 1 e( all_zero_o $end
+$var wire 2 h( \gen_recursion.upper_count  [1:0] $end
+$var wire 2 i( \gen_recursion.lower_count  [1:0] $end
+$var wire 1 j( \gen_recursion.upper_zero  $end
+$var wire 1 k( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 l( data_i [63:60] $end
+$var wire 2 h( count_o [1:0] $end
+$var wire 1 j( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 l( data_i [63:60] $end
+$var wire 2 h( count_o [1:0] $end
+$var wire 1 j( all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 m( data_i [59:56] $end
+$var wire 2 i( count_o [1:0] $end
+$var wire 1 k( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 m( data_i [59:56] $end
+$var wire 2 i( count_o [1:0] $end
+$var wire 1 k( all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 n( data_i [55:48] $end
+$var wire 3 d( count_o [2:0] $end
+$var wire 1 f( all_zero_o $end
+$var wire 2 o( \gen_recursion.upper_count  [1:0] $end
+$var wire 2 p( \gen_recursion.lower_count  [1:0] $end
+$var wire 1 q( \gen_recursion.upper_zero  $end
+$var wire 1 r( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 s( data_i [55:52] $end
+$var wire 2 o( count_o [1:0] $end
+$var wire 1 q( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 s( data_i [55:52] $end
+$var wire 2 o( count_o [1:0] $end
+$var wire 1 q( all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 t( data_i [51:48] $end
+$var wire 2 p( count_o [1:0] $end
+$var wire 1 r( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 t( data_i [51:48] $end
+$var wire 2 p( count_o [1:0] $end
+$var wire 1 r( all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 u( data_i [47:32] $end
+$var wire 4 _( count_o [3:0] $end
+$var wire 1 a( all_zero_o $end
+$var wire 3 v( \gen_recursion.upper_count  [2:0] $end
+$var wire 3 w( \gen_recursion.lower_count  [2:0] $end
+$var wire 1 x( \gen_recursion.upper_zero  $end
+$var wire 1 y( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 z( data_i [47:40] $end
+$var wire 3 v( count_o [2:0] $end
+$var wire 1 x( all_zero_o $end
+$var wire 2 {( \gen_recursion.upper_count  [1:0] $end
+$var wire 2 |( \gen_recursion.lower_count  [1:0] $end
+$var wire 1 }( \gen_recursion.upper_zero  $end
+$var wire 1 ~( \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 !) data_i [47:44] $end
+$var wire 2 {( count_o [1:0] $end
+$var wire 1 }( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 !) data_i [47:44] $end
+$var wire 2 {( count_o [1:0] $end
+$var wire 1 }( all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 ") data_i [43:40] $end
+$var wire 2 |( count_o [1:0] $end
+$var wire 1 ~( all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 ") data_i [43:40] $end
+$var wire 2 |( count_o [1:0] $end
+$var wire 1 ~( all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 #) data_i [39:32] $end
+$var wire 3 w( count_o [2:0] $end
+$var wire 1 y( all_zero_o $end
+$var wire 2 $) \gen_recursion.upper_count  [1:0] $end
+$var wire 2 %) \gen_recursion.lower_count  [1:0] $end
+$var wire 1 &) \gen_recursion.upper_zero  $end
+$var wire 1 ') \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 () data_i [39:36] $end
+$var wire 2 $) count_o [1:0] $end
+$var wire 1 &) all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 () data_i [39:36] $end
+$var wire 2 $) count_o [1:0] $end
+$var wire 1 &) all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 )) data_i [35:32] $end
+$var wire 2 %) count_o [1:0] $end
+$var wire 1 ') all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 )) data_i [35:32] $end
+$var wire 2 %) count_o [1:0] $end
+$var wire 1 ') all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 32 *) data_i [31:0] $end
+$var wire 5 Z( count_o [4:0] $end
+$var wire 1 \( all_zero_o $end
+$var wire 4 +) \gen_recursion.upper_count  [3:0] $end
+$var wire 4 ,) \gen_recursion.lower_count  [3:0] $end
+$var wire 1 -) \gen_recursion.upper_zero  $end
+$var wire 1 .) \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 16 /) data_i [31:16] $end
+$var wire 4 +) count_o [3:0] $end
+$var wire 1 -) all_zero_o $end
+$var wire 3 0) \gen_recursion.upper_count  [2:0] $end
+$var wire 3 1) \gen_recursion.lower_count  [2:0] $end
+$var wire 1 2) \gen_recursion.upper_zero  $end
+$var wire 1 3) \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 4) data_i [31:24] $end
+$var wire 3 0) count_o [2:0] $end
+$var wire 1 2) all_zero_o $end
+$var wire 2 5) \gen_recursion.upper_count  [1:0] $end
+$var wire 2 6) \gen_recursion.lower_count  [1:0] $end
+$var wire 1 7) \gen_recursion.upper_zero  $end
+$var wire 1 8) \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 9) data_i [31:28] $end
+$var wire 2 5) count_o [1:0] $end
+$var wire 1 7) all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 9) data_i [31:28] $end
+$var wire 2 5) count_o [1:0] $end
+$var wire 1 7) all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 :) data_i [27:24] $end
+$var wire 2 6) count_o [1:0] $end
+$var wire 1 8) all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 :) data_i [27:24] $end
+$var wire 2 6) count_o [1:0] $end
+$var wire 1 8) all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 ;) data_i [23:16] $end
+$var wire 3 1) count_o [2:0] $end
+$var wire 1 3) all_zero_o $end
+$var wire 2 <) \gen_recursion.upper_count  [1:0] $end
+$var wire 2 =) \gen_recursion.lower_count  [1:0] $end
+$var wire 1 >) \gen_recursion.upper_zero  $end
+$var wire 1 ?) \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 @) data_i [23:20] $end
+$var wire 2 <) count_o [1:0] $end
+$var wire 1 >) all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 @) data_i [23:20] $end
+$var wire 2 <) count_o [1:0] $end
+$var wire 1 >) all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 A) data_i [19:16] $end
+$var wire 2 =) count_o [1:0] $end
+$var wire 1 ?) all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 A) data_i [19:16] $end
+$var wire 2 =) count_o [1:0] $end
+$var wire 1 ?) all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 16 B) data_i [15:0] $end
+$var wire 4 ,) count_o [3:0] $end
+$var wire 1 .) all_zero_o $end
+$var wire 3 C) \gen_recursion.upper_count  [2:0] $end
+$var wire 3 D) \gen_recursion.lower_count  [2:0] $end
+$var wire 1 E) \gen_recursion.upper_zero  $end
+$var wire 1 F) \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 8 G) data_i [15:8] $end
+$var wire 3 C) count_o [2:0] $end
+$var wire 1 E) all_zero_o $end
+$var wire 2 H) \gen_recursion.upper_count  [1:0] $end
+$var wire 2 I) \gen_recursion.lower_count  [1:0] $end
+$var wire 1 J) \gen_recursion.upper_zero  $end
+$var wire 1 K) \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 L) data_i [15:12] $end
+$var wire 2 H) count_o [1:0] $end
+$var wire 1 J) all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 L) data_i [15:12] $end
+$var wire 2 H) count_o [1:0] $end
+$var wire 1 J) all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 M) data_i [11:8] $end
+$var wire 2 I) count_o [1:0] $end
+$var wire 1 K) all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 M) data_i [11:8] $end
+$var wire 2 I) count_o [1:0] $end
+$var wire 1 K) all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 8 N) data_i [7:0] $end
+$var wire 3 D) count_o [2:0] $end
+$var wire 1 F) all_zero_o $end
+$var wire 2 O) \gen_recursion.upper_count  [1:0] $end
+$var wire 2 P) \gen_recursion.lower_count  [1:0] $end
+$var wire 1 Q) \gen_recursion.upper_zero  $end
+$var wire 1 R) \gen_recursion.lower_zero  $end
+$scope module gen_recursion.upper_half $end
+$var wire 4 S) data_i [7:4] $end
+$var wire 2 O) count_o [1:0] $end
+$var wire 1 Q) all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 S) data_i [7:4] $end
+$var wire 2 O) count_o [1:0] $end
+$var wire 1 Q) all_zero_o $end
+$upscope $end
+$upscope $end
+$scope module gen_recursion.lower_half $end
+$var wire 4 T) data_i [3:0] $end
+$var wire 2 P) count_o [1:0] $end
+$var wire 1 R) all_zero_o $end
+$scope module gen_base.base_cell $end
+$var wire 4 T) data_i [3:0] $end
+$var wire 2 P) count_o [1:0] $end
+$var wire 1 R) all_zero_o $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+
+#0
+$dumpvars
+0!
+b0 !!
+1!"
+b0 !#
+b0 !$
+b11 !%
+b11 !&
+1!'
+b11 !(
+b0 !)
+0"
+b0 "!
+b0 ""
+b11 "#
+b0 "$
+b11 "%
+b11 "&
+b0 "'
+1"(
+b0 ")
+b0 #
+0#!
+b0 #"
+b11 ##
+b0 #$
+1#%
+1#&
+b0 #'
+1#(
+b0 #)
+b0 $
+b0 $!
+b0 $"
+1$#
+b11 $$
+1$%
+1$&
+b0 $'
+b0 $(
+b11 $)
+b0 %
+0%!
+b11 %"
+1%#
+b11 %$
+b0 %%
+b0 %&
+b11 %'
+b0 %(
+b11 %)
+0&
+0&!
+b11 &"
+b0 &#
+1&$
+b0 &%
+b0 &&
+b11 &'
+b0 &(
+1&)
+0'
+b0 '!
+1'"
+b0 '#
+1'$
+b0 '%
+b0 '&
+1''
+b11 '(
+1')
+b0 (
+b0 (!
+1("
+b0 (#
+b0 ($
+b1111 (%
+b11 (&
+1('
+b11 ((
+b0 ()
+b0 )
+b101001 )!
+b0 )"
+b1111 )#
+b0 )$
+b1111 )%
+b11 )&
+b0 )'
+1)(
+b0 ))
+b0 *
+b0 *!
+b0 *"
+b1111 *#
+b0 *$
+1*%
+1*&
+b0 *'
+1*(
+b0 *)
+0+
+b0 +!
+b0 +"
+1+#
+b1111 +$
+1+%
+1+&
+b0 +'
+b0 +(
+b1111 +)
+1,
+0,!
+b1111 ,"
+1,#
+b1111 ,$
+b0 ,%
+b0 ,&
+b1111 ,'
+b0 ,(
+b1111 ,)
+0-
+1-!
+b1111 -"
+b0 -#
+1-$
+b111 -%
+b0 -&
+b1111 -'
+b0 -(
+1-)
+1.
+b111111111 .!
+1."
+b111 .#
+1.$
+b111 .%
+b0 .&
+1.'
+b1111 .(
+1.)
+0/
+b0 /!
+1/"
+b111 /#
+b0 /$
+1/%
+b1111 /&
+1/'
+b1111 /(
+b0 /)
+10
+bz 0!
+b0 0"
+10#
+b111 0$
+10%
+b1111 0&
+b0 0'
+10(
+b111 0)
+01
+bz 1!
+b111 1"
+11#
+b111 1$
+b0 1%
+11&
+b111 1'
+11(
+b111 1)
+02
+b0 2!
+b111 2"
+b0 2#
+12$
+b11 2%
+12&
+b111 2'
+b0 2(
+12)
+03
+b0 3!
+13"
+b11 3#
+13$
+b11 3%
+b0 3&
+13'
+b111 3(
+13)
+04
+b0 4!
+14"
+b11 4#
+b0 4$
+14%
+b111 4&
+14'
+b111 4(
+b0 4)
+b0 5
+b111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111 5!
+b0 5"
+15#
+b11 5$
+15%
+b111 5&
+b0 5'
+15(
+b11 5)
+b0 6
+16!
+b11 6"
+16#
+b11 6$
+b0 6%
+16&
+b11 6'
+16(
+b11 6)
+b0 7
+x7!
+b11 7"
+b0 7#
+17$
+b0 7%
+17&
+b11 7'
+b0 7(
+17)
+b0 8
+08!
+18"
+b0 8#
+18$
+b0 8%
+b0 8&
+18'
+b11 8(
+18)
+b0 9
+09!
+19"
+b0 9#
+b0 9$
+b11 9%
+b11 9&
+19'
+b11 9(
+b0 9)
+b0 :
+0:!
+b0 :"
+b11 :#
+b0 :$
+b11 :%
+b11 :&
+b0 :'
+1:(
+b0 :)
+b0 ;
+b111111111 ;!
+b0 ;"
+b11 ;#
+b0 ;$
+1;%
+1;&
+b0 ;'
+1;(
+b0 ;)
+b0 <
+b1000011 <!
+b0 <"
+1<#
+b11 <$
+1<%
+1<&
+b0 <'
+b0 <(
+b11 <)
+b0 =
+b11 =!
+b11 ="
+1=#
+b11 =$
+b0 =%
+b0 =&
+b11 ='
+b0 =(
+b11 =)
+0>
+b0 >!
+b11 >"
+b0 >#
+1>$
+b0 >%
+b0 >&
+b11 >'
+b0 >(
+1>)
+0?
+b0 ?!
+1?"
+b0 ?#
+1?$
+b0 ?%
+b0 ?&
+1?'
+b11 ?(
+1?)
+b0 @
+b1000100 @!
+1@"
+b0 @#
+b0 @$
+b111 @%
+b11 @&
+1@'
+b11 @(
+b0 @)
+b0 A
+1A!
+b0 A"
+b111 A#
+b0 A$
+b111 A%
+b11 A&
+b0 A'
+1A(
+b0 A)
+b0 B
+b1111111 B!
+b0 B"
+b111 B#
+b0 B$
+1B%
+1B&
+b0 B'
+1B(
+b0 B)
+b111001 C
+b0 C!
+b0 C"
+1C#
+b111 C$
+1C%
+1C&
+b0 C'
+b0 C(
+b111 C)
+b0 D
+b0 D!
+b111 D"
+1D#
+b111 D$
+b0 D%
+b0 D&
+b111 D'
+b0 D(
+b111 D)
+b1000 E
+b0 E!
+b111 E"
+b0 E#
+1E$
+b11 E%
+b0 E&
+b111 E'
+b0 E(
+1E)
+0F
+b0 F!
+1F"
+b11 F#
+1F$
+b11 F%
+b0 F&
+1F'
+b111 F(
+1F)
+b1000 G
+b0 G!
+1G"
+b11 G#
+b0 G$
+1G%
+b111 G&
+1G'
+b111 G(
+b0 G)
+b0 H
+b0 H!
+b0 H"
+1H#
+b11 H$
+1H%
+b111 H&
+b0 H'
+1H(
+b11 H)
+0I
+b0 I!
+b11 I"
+1I#
+b11 I$
+b0 I%
+1I&
+b11 I'
+1I(
+b11 I)
+b111 J
+0J!
+b11 J"
+b0 J#
+1J$
+b0 J%
+1J&
+b11 J'
+b0 J(
+1J)
+b1001 K
+b11111111 K!
+1K"
+b0 K#
+1K$
+b0 K%
+b0 K&
+1K'
+b11 K(
+1K)
+b100100 L
+b11111111 L!
+1L"
+b0 L#
+b0 L$
+b11 L%
+b11 L&
+1L'
+b11 L(
+b0 L)
+b111001 M
+1M!
+b0 M"
+b11 M#
+b0 M$
+b11 M%
+b11 M&
+b0 M'
+1M(
+b0 M)
+b0 N
+1N!
+b0 N"
+b11 N#
+b0 N$
+1N%
+1N&
+b0 N'
+1N(
+b0 N)
+b0 O
+b0 O!
+b0 O"
+1O#
+b11 O$
+1O%
+1O&
+b0 O'
+b0 O(
+b11 O)
+b0 P
+b1111111 P!
+b11 P"
+1P#
+b11 P$
+b0 P%
+b0 P&
+b11 P'
+b0 P(
+b11 P)
+bx Q
+b1111111 Q!
+b11 Q"
+b0 Q#
+1Q$
+b0 Q%
+b0 Q&
+b11 Q'
+b0 Q(
+1Q)
+b0 R
+1R!
+1R"
+b0 R#
+1R$
+b0 R%
+b0 R&
+1R'
+b11 R(
+1R)
+b1100 S
+1S!
+1S"
+b0 S#
+b0 S$
+b1111111 S%
+b11 S&
+1S'
+b11 S(
+b0 S)
+b1 T
+b0 T!
+b0 T"
+b111111 T#
+b0 T$
+b1111111 T%
+b11 T&
+b0 T'
+1T(
+b0 T)
+b0 U
+b111111 U!
+b0 U"
+b111111 U#
+b0 U$
+1U%
+1U&
+b0 U'
+1U(
+b0 V
+b111111 V!
+b0 V"
+1V#
+b11111 V$
+1V%
+1V&
+b0 V'
+b0 V(
+b0 W
+1W!
+b11111 W"
+1W#
+b11111 W$
+b0 W%
+b0 W&
+b111111 W'
+b0 W(
+b0 X
+1X!
+b11111 X"
+b0 X#
+1X$
+b111111 X%
+b0 X&
+b111111 X'
+b0 X(
+b111 Y
+b0 Y!
+1Y"
+b11111 Y#
+1Y$
+b111111 Y%
+b0 Y&
+1Y'
+b11111 Y(
+0Z
+b11111 Z!
+1Z"
+b11111 Z#
+b0 Z$
+1Z%
+b11111 Z&
+1Z'
+b11111 Z(
+b0 [
+b11111 [!
+b0 ["
+1[#
+b1111 [$
+1[%
+b11111 [&
+b0 ['
+1[(
+b0 \
+1\!
+b1111 \"
+1\#
+b1111 \$
+b0 \%
+1\&
+b11111 \'
+1\(
+b0 ]
+1]!
+b1111 ]"
+b0 ]#
+1]$
+b11111 ]%
+1]&
+b11111 ]'
+b0 ](
+b111001 ^
+b0 ^!
+1^"
+b1111 ^#
+1^$
+b11111 ^%
+b0 ^&
+1^'
+b1111 ^(
+b0 _
+b1111 _!
+1_"
+b1111 _#
+b0 _$
+1_%
+b1111 _&
+1_'
+b1111 _(
+b1000 `
+b1111 `!
+b0 `"
+1`#
+b111 `$
+1`%
+b1111 `&
+b0 `'
+1`(
+0a
+1a!
+b111 a"
+1a#
+b111 a$
+b0 a%
+1a&
+b1111 a'
+1a(
+b1000 b
+1b!
+b111 b"
+b0 b#
+1b$
+b1111 b%
+1b&
+b1111 b'
+b0 b(
+b0 c
+b0 c!
+1c"
+b111 c#
+1c$
+b1111 c%
+b0 c&
+1c'
+b111 c(
+0d
+b111 d!
+1d"
+b111 d#
+b0 d$
+1d%
+b111 d&
+1d'
+b111 d(
+b111 e
+b111 e!
+b0 e"
+1e#
+b11 e$
+1e%
+b111 e&
+b0 e'
+1e(
+b1001 f
+1f!
+b11 f"
+1f#
+b11 f$
+b0 f%
+1f&
+b111 f'
+1f(
+b100100 g
+1g!
+b11 g"
+b0 g#
+1g$
+b111 g%
+1g&
+b111 g'
+b0 g(
+b111001 h
+b0 h!
+1h"
+b11 h#
+1h$
+b111 h%
+b0 h&
+1h'
+b11 h(
+b0 i
+b11 i!
+1i"
+b11 i#
+b0 i$
+1i%
+b11 i&
+1i'
+b11 i(
+b0 j
+b11 j!
+b0 j"
+1j#
+b0 j$
+1j%
+b11 j&
+b0 j'
+1j(
+b0 k
+1k!
+b0 k"
+1k#
+b0 k$
+b0 k%
+1k&
+b11 k'
+1k(
+bx l
+1l!
+b0 l"
+b0 l#
+b11 l$
+b11 l%
+1l&
+b11 l'
+b0 l(
+b0 m
+b0 m!
+b11 m"
+b0 m#
+b11 m$
+b11 m%
+b0 m&
+1m'
+b0 m(
+b1100 n
+b0 n!
+b11 n"
+b0 n#
+1n$
+1n%
+b0 n&
+1n'
+b0 n(
+b1 o
+b0 o!
+1o"
+b11 o#
+1o$
+1o%
+b0 o&
+b0 o'
+b11 o(
+b0 p
+b11 p!
+1p"
+b11 p#
+b0 p$
+b0 p%
+b11 p&
+b0 p'
+b11 p(
+b0 q
+b11 q!
+b0 q"
+1q#
+b0 q$
+b0 q%
+b11 q&
+b0 q'
+1q(
+b0 r
+1r!
+b0 r"
+1r#
+b0 r$
+b0 r%
+1r&
+b11 r'
+1r(
+b0 s
+1s!
+b0 s"
+b0 s#
+b111 s$
+b11 s%
+1s&
+b11 s'
+b0 s(
+b111 t
+b0 t!
+b111 t"
+b0 t#
+b111 t$
+b11 t%
+b0 t&
+1t'
+b0 t(
+0u
+b0 u!
+b111 u"
+b0 u#
+1u$
+1u%
+b0 u&
+1u'
+b0 u(
+b0 v
+b0 v!
+1v"
+b111 v#
+1v$
+1v%
+b0 v&
+b0 v'
+b111 v(
+b0 w
+b111 w!
+1w"
+b111 w#
+b0 w$
+b0 w%
+b111 w&
+b0 w'
+b111 w(
+b0 x
+b111 x!
+b0 x"
+1x#
+b11 x$
+b0 x%
+b111 x&
+b0 x'
+1x(
+0y
+1y!
+b11 y"
+1y#
+b11 y$
+b0 y%
+1y&
+b111 y'
+1y(
+b0 z
+1z!
+b11 z"
+b0 z#
+1z$
+b111 z%
+1z&
+b111 z'
+b0 z(
+b0 {
+b0 {!
+1{"
+b11 {#
+1{$
+b111 {%
+b0 {&
+1{'
+b11 {(
+b0 |
+b11 |!
+1|"
+b11 |#
+b0 |$
+1|%
+b11 |&
+1|'
+b11 |(
+b0 }
+b11 }!
+b0 }"
+1}#
+b0 }$
+1}%
+b11 }&
+b0 }'
+1}(
+b0 ~
+1~!
+b0 ~"
+1~#
+b0 ~$
+b0 ~%
+1~&
+b11 ~'
+1~(
+$end
+
+#5000
+1!
+1&
+
+#10000
+0!
+0&
+
+#15000
+1!
+1&
+
+#20000
+0!
+0&
+
+#25000
+1!
+1&
+
+#30000
+0!
+0&
+
+#35000
+1!
+1&
+
+#40000
+0!
+0&
+
+#45000
+1!
+1"
+1&
+1'
+
+#50000
+0!
+0&
+
+#55000
+1!
+b0 !!
+b1000000 "!
+b1000000 #
+b1000000 $
+1&
+b0 '!
+b1000000 (
+b0 (!
+b1000000 )
+b101001 )!
+b1000000000000000000000000000000000000000000000000 *!
+b1000000000000000000000000000000000000000000000000 +!
+0,
+0.
+00
+b0 6
+b10000000 7
+b1000 8
+b1000 9
+b0 :
+b0 <
+b0 @
+b1000 B
+b0 C
+b1000000 H
+1I
+b1 J
+b0 K
+b0 L
+b0 M
+b101 N
+b11 O
+b10 R
+b10 S
+b111 T
+b1000000 X
+b1 Y
+b0 [
+b1000 ]
+b0 ^
+b1000000 c
+1d
+b1 e
+b0 f
+b0 g
+b0 h
+b101 i
+b11 j
+b10 m
+b10 n
+b111 o
+b1000000 s
+b1 t
+b0 w
+b10000000 x
+b0 {
+b10000000 |
+b10000000 }
+
+#60000
+0!
+0&
+
+#65000
+1!
+b1 !!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b1010000 #
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b1010000 $
+b1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b1000000 %
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b0 &%
+b0 &&
+b0 &(
+b1 '!
+b0 '#
+b0 '%
+b0 '&
+b1010000 (
+b100 (!
+b0 (#
+b0 ($
+b0 ()
+b1010000 )
+b101101 )!
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b10000000000000000000000000000000000000000000000000000 *!
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b10000000000000000000000000000000000000000000000000000 +!
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+0-!
+b0 -#
+b0 -&
+b0 -(
+b100001111 .!
+b0 .&
+b100001111 /!
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b10000000 2!
+b0 2#
+b0 2(
+b0 3&
+b1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111 5!
+b0 5"
+b0 5'
+b1 6
+06!
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+08!
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b10 ;
+b11110000 ;!
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <!
+b0 <"
+b0 <'
+b0 <(
+b10 =
+b0 =!
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b1 @!
+b0 @#
+b0 @$
+b0 @)
+b10 A
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b1000000 B!
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b10 D
+b0 D%
+b0 D&
+b0 D(
+b111 E!
+b0 E#
+b0 E&
+b0 E(
+b11 F!
+b0 F&
+b100 G!
+b0 G$
+b0 G)
+b1010000 H
+b11 H!
+b0 H"
+b0 H'
+b1000000 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b1111 L!
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+0N!
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b11 O
+b0 O!
+b0 O"
+b0 O'
+b0 O(
+b10 P
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b0 R&
+b0 S#
+b0 S$
+b1111 S%
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b0 U$
+0U%
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b1010000 X
+b0 X#
+b1111 X%
+b0 X&
+b0 X(
+b0 Y!
+b0 Y&
+b0 Z$
+0Z%
+b0 ["
+b0 ['
+b10 \
+b1000000000000000000000000000000000000000000000000 \%
+b0 ]#
+b1111 ]%
+b0 ](
+b0 ^!
+b0 ^&
+b10 _
+b0 _$
+0_%
+b0 `"
+b0 `'
+b10000000000000000 a%
+b0 b#
+b0 b(
+b1010000 c
+b0 c!
+b0 c&
+b0 d$
+0d%
+b0 e"
+b0 e'
+b1 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b11 j
+b0 j"
+b0 j$
+0j%
+b0 j'
+b10 k
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b0 r$
+b1 r%
+b1010000 s
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+0v%
+b0 v&
+b0 v'
+b1 w
+b0 w$
+b0 w%
+b0 w'
+b0 x"
+b1 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b1 {
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~
+b0 ~"
+b0 ~$
+b0 ~%
+
+#70000
+0!
+0&
+
+#75000
+1!
+b0 !!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b1000000 #
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b11000000 $
+b10001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b1100000 %
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b0 &%
+b0 &&
+b0 &(
+b0 '!
+b0 '#
+b0 '%
+b0 '&
+b1000000 (
+b0 (!
+b0 (#
+b0 ($
+b0 ()
+b11000000 )
+b101001 )!
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b10001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b1000000000000000000000000000000000000000000000000 *!
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b11111111111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000 +!
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b100001011 .!
+b0 .&
+b100001011 /!
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b10001000 2!
+b0 2#
+b0 2(
+13
+b1000 3!
+b0 3&
+14
+b10001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111 5!
+b0 5"
+b0 5'
+b0 6
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+09!
+b0 9#
+b0 9$
+b0 9)
+1:!
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;
+b11110100 ;!
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b1 <!
+b0 <"
+b0 <'
+b0 <(
+b0 =
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b10 @!
+b0 @#
+b0 @$
+b0 @)
+b0 A
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b1100000 B!
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D
+b0 D%
+b0 D&
+b0 D(
+b1111 E!
+b0 E#
+b0 E&
+b0 E(
+b10 F!
+b0 F&
+b101 G!
+b0 G$
+b0 G)
+b1000000 H
+b10 H!
+b0 H"
+b0 H'
+b1100000 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b1011 L!
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b11 O
+b0 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b0 R&
+b0 S#
+b0 S$
+b1011 S%
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b0 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b1000000 X
+b0 X#
+b1011 X%
+b0 X&
+b0 X(
+b0 Y!
+b0 Y&
+1Z
+b0 Z$
+b0 ["
+b0 ['
+b0 \
+b10001000000000000000000000000000000000000000000000000 \%
+b0 ]#
+b1011 ]%
+b0 ](
+b0 ^!
+b0 ^&
+b0 _
+b0 _$
+b0 `"
+b0 `'
+1a
+b100010000000000000000 a%
+b0 b#
+b1011 b%
+b0 b(
+b1000000 c
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10001 f%
+b0 g#
+b0 g(
+b0 h!
+b11 h%
+b0 h&
+b0 i$
+b11 j
+b0 j"
+b0 j$
+b0 j'
+b0 k
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b0 r$
+b10001 r%
+b1000000 s
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+1u
+b0 u!
+b0 u#
+0u%
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b1 x%
+b0 x'
+1y
+b0 y%
+b0 z#
+b0 z(
+b0 {
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b0 ~$
+b0 ~%
+
+#80000
+0!
+0&
+
+#85000
+1!
+b11110100 !!
+b0 !#
+b0 !$
+b0 !)
+b1000000 "!
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b1 #
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b1 $
+b10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+1&!
+b0 &#
+b0 &%
+b0 &&
+b0 &(
+b1111110100 '!
+b0 '#
+b0 '%
+b0 '&
+b1 (
+b1010000 (!
+b0 (#
+b0 ($
+b0 ()
+b1 )
+b11111001 )!
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b1 *!
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+1+
+b1 +!
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b0 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b10000000 2!
+b0 2#
+b0 2(
+03
+b0 3!
+b0 3&
+04
+b10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b11110100 6
+b0 6%
+b10000000 7
+b0 7#
+b0 7%
+b0 7(
+b1000 8
+b0 8#
+b0 8%
+b0 8&
+b1000 9
+b0 9#
+b0 9$
+b0 9)
+b111010 :
+0:!
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b111010 <
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b111010 @
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b1000 B
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b111010 C
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b1000 E
+b1111 E!
+b0 E#
+b0 E&
+b0 E(
+b10 F!
+b0 F&
+b1000 G
+b101 G!
+b0 G$
+b0 G)
+b1 H
+b10 H!
+b0 H"
+b0 H'
+0I
+b1100000 I!
+b0 I%
+b110 J
+b0 J#
+b0 J%
+b0 J(
+b1010 K
+b0 K#
+b0 K%
+b0 K&
+b101000 L
+b0 L#
+b0 L$
+b0 L)
+b111010 M
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b0 O
+b0 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R
+b0 R#
+b10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b0 R&
+b1101 S
+b0 S#
+b0 S$
+b0 S)
+b1 T
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U
+b0 U"
+b0 U$
+b0 U'
+b0 V
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b1 X
+b0 X#
+b0 X&
+b0 X(
+b110 Y
+b0 Y!
+b0 Y&
+0Z
+b0 Z$
+b111010 [
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000000 \%
+b1000 ]
+b0 ]#
+b0 ](
+b111010 ^
+b0 ^!
+b0 ^&
+b0 _$
+b1000 `
+b0 `"
+b0 `'
+0a
+b100000000000000000000 a%
+b1000 b
+b0 b#
+b0 b(
+b1 c
+b0 c!
+b0 c&
+0d
+b0 d$
+b110 e
+b0 e"
+b0 e'
+b1010 f
+b10000 f%
+b101000 g
+b0 g#
+b0 g(
+b111010 h
+b0 h!
+b0 h&
+b0 i
+b0 i$
+b0 j
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b1101 n
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b1 o
+b0 o!
+b0 o&
+b0 o'
+b0 p
+b0 p$
+b0 p%
+b0 p'
+b0 q
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b0 r$
+b10000 r%
+b1 s
+b0 s"
+b0 s#
+b0 s(
+b110 t
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+0u
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+1v%
+b0 v&
+b0 v'
+b11110100 w
+b0 w$
+b1 w%
+b0 w'
+b10000000 x
+b0 x"
+b0 x%
+b0 x'
+0y
+b0 y%
+b0 z#
+b0 z(
+b11110100 {
+b0 {!
+b0 {&
+b10000000 |
+b0 |$
+b10000000 }
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b0 ~$
+b0 ~%
+
+#90000
+0!
+0&
+
+#95000
+1!
+b1100 !!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b1111111 #
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b1111111 $
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+0&!
+b0 &#
+b0 &%
+b0 &&
+b0 &(
+b1100 '!
+b0 '#
+b0 '%
+b0 '&
+b1111111 (
+b110000 (!
+b0 (#
+b0 ($
+b0 ()
+b1111111 )
+b1011001 )!
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *!
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+0+
+b1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +!
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b0 2#
+02&
+b0 2(
+b0 3&
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b1100 6
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+18!
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b110 :
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b110 <
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b110 @
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b110 C
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b1111111 H
+b0 H"
+b0 H'
+1I
+b0 I%
+b111 J
+b0 J#
+b0 J%
+0J&
+b0 J(
+b110 K
+b0 K#
+b0 K%
+b0 K&
+b11000 L
+b0 L#
+b0 L$
+b0 L)
+b110 M
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b0 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b1100 S
+b0 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b0 U$
+b0 U'
+b0 V"
+0V&
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b1111111 X
+b0 X#
+b1 X&
+b0 X(
+b111 Y
+b0 Y!
+b0 Y&
+b0 Z$
+b110 [
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b110 ^
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+0`%
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b1111111 c
+b0 c!
+b0 c&
+1d
+b0 d$
+b111 e
+b0 e"
+b0 e'
+b110 f
+b10000 f%
+b11000 g
+b0 g#
+b0 g(
+b110 h
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b1100 n
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b0 r$
+b10000 r%
+b1111111 s
+b0 s"
+b0 s#
+b0 s(
+b111 t
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b1100 w
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b1100 {
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b0 ~$
+b0 ~%
+
+#100000
+0!
+0&
+
+#105000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b1000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+0$%
+b0 $'
+b0 $(
+b1111111 %
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b1 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b1000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b11011111 .!
+b1 .&
+b11011111 /!
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b0 2#
+b0 2(
+b0 3&
+b1000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111 5!
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b100100000 ;!
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b1100 <!
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b1101 @!
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b1111111 B!
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E!
+b0 E#
+b0 E&
+b0 E(
+b0 F!
+b1 F&
+b0 G!
+b0 G$
+b0 G)
+b0 H!
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b11011111 K!
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+0M!
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b100000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b1011111 Q!
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+0S!
+b100000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b11111 U#
+b100000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+0W#
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+0X$
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b1 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+0^$
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b1 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+0v$
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b1 ~$
+b0 ~%
+
+#110000
+0!
+0&
+
+#115000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b10 "%
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b10000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b10 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b10000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b11011110 .!
+b1 .&
+b11011110 /!
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b10000000 2!
+b0 2#
+b0 2(
+b0 3&
+b10000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111 5!
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b100100001 ;!
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b1 =!
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b11011110 K!
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b1000000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b1011110 Q!
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b1000000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b11110 U#
+b1000000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b11110 V$
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b10 Z$
+b0 ["
+b0 ['
+b1110 \$
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b10 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b110 t$
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b10 ~$
+b0 ~%
+
+#120000
+0!
+0&
+
+#125000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b11000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b11 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b11000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b11000000 2!
+b0 2#
+b0 2(
+b0 3&
+b11000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b1100000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b1100000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b1100000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b11 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b11 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b11 ~$
+b0 ~%
+
+#130000
+0!
+0&
+
+#135000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b1 "%
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b100000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b100 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b100000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b11011101 .!
+b1 .&
+b11011101 /!
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b10000000 2!
+b0 2#
+b0 2(
+b0 3&
+b100000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111 5!
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b100100010 ;!
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b10 =!
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b11011101 K!
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b10000000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b1011101 Q!
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b10000000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b11101 U#
+b10000000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b11101 V$
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b100 Z$
+b0 ["
+b0 ['
+b1101 \$
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b100 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b101 t$
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b100 ~$
+b0 ~%
+
+#140000
+0!
+0&
+
+#145000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b101000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b101 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b101000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b10100000 2!
+b0 2#
+b0 2(
+b0 3&
+b101000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b10100000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b10100000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b10100000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b101 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b101 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b101 ~$
+b0 ~%
+
+#150000
+0!
+0&
+
+#155000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b110000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b110 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b110000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b11000000 2!
+b0 2#
+b0 2(
+b0 3&
+b110000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b11000000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b11000000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b11000000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b110 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b110 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b110 ~$
+b0 ~%
+
+#160000
+0!
+0&
+
+#165000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b111000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b111 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b111000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b11100000 2!
+b0 2#
+b0 2(
+b0 3&
+b111000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b11100000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b11100000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b11100000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b111 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b111 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b111 ~$
+b0 ~%
+
+#170000
+0!
+0&
+
+#175000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "%
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b1000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b1000 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b1000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b11011100 .!
+b1 .&
+b11011100 /!
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b10000000 2!
+b0 2#
+b0 2(
+b0 3&
+b1000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111 5!
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b100100011 ;!
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b11 =!
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b11011100 K!
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b100000000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b1011100 Q!
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b100000000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b11100 U#
+b100000000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b11100 V$
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b1000 Z$
+b0 ["
+b0 ['
+b1100 \$
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b1000 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b100 t$
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b1000 ~$
+b0 ~%
+
+#180000
+0!
+0&
+
+#185000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b1001000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b1001 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b1001000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b10010000 2!
+b0 2#
+b0 2(
+b0 3&
+b1001000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b100100000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b100100000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b100100000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b1001 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b1001 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b1001 ~$
+b0 ~%
+
+#190000
+0!
+0&
+
+#195000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b1010000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b1010 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b1010000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b10100000 2!
+b0 2#
+b0 2(
+b0 3&
+b1010000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b101000000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b101000000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b101000000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b1010 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b1010 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b1010 ~$
+b0 ~%
+
+#200000
+0!
+0&
+
+#205000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b1011000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b1011 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b1011000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b10110000 2!
+b0 2#
+b0 2(
+b0 3&
+b1011000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b101100000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b101100000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b101100000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b1011 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b1011 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b1011 ~$
+b0 ~%
+
+#210000
+0!
+0&
+
+#215000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b1100000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b1100 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b1100000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b11000000 2!
+b0 2#
+b0 2(
+b0 3&
+b1100000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b110000000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b110000000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b110000000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b1100 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b1100 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b1100 ~$
+b0 ~%
+
+#220000
+0!
+0&
+
+#225000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b1101000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b1101 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b1101000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b11010000 2!
+b0 2#
+b0 2(
+b0 3&
+b1101000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b110100000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b110100000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b110100000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b1101 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b1101 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b1101 ~$
+b0 ~%
+
+#230000
+0!
+0&
+
+#235000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b1110000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b1110 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b1110000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b11100000 2!
+b0 2#
+b0 2(
+b0 3&
+b1110000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b111000000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b111000000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b111000000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b1110 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b1110 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b1110 ~$
+b0 ~%
+
+#240000
+0!
+0&
+
+#245000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b1111000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b0 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b1111 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b1111000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b11110000 2!
+b0 2#
+b0 2(
+b0 3&
+b1111000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b111100000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b111100000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b111100000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b1111 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b1111 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b1111 ~$
+b0 ~%
+
+#250000
+0!
+0&
+
+#255000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b11 "%
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+0#%
+b0 #'
+b0 #)
+b10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+1$%
+b0 $'
+b0 $(
+b1 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b0 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b11011011 .!
+b1 .&
+b11011011 /!
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b10000000 2!
+b0 2#
+b0 2(
+b0 3&
+b10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111 5!
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b100100100 ;!
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b1101 <!
+b0 <"
+b0 <'
+b0 <(
+b0 =!
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b1110 @!
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b11011011 K!
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b1000000000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b1011011 Q!
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b1000000000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b11011 U#
+b1000000000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b11011 V$
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b10000 Z$
+b0 ["
+b0 ['
+b1011 \$
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b10000 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b11 t$
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b10000 ~$
+b0 ~%
+
+#260000
+0!
+0&
+
+#265000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b10001000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+0$%
+b0 $'
+b0 $(
+b1 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b1 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b10001000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b10001000 2!
+b0 2#
+b0 2(
+b0 3&
+b10001000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b1000100000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b1000100000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b1000100000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b10001 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b10001 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b10001 ~$
+b0 ~%
+
+#270000
+0!
+0&
+
+#275000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b10 "%
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b10010000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b1 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b10 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b10010000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b10010000 2!
+b0 2#
+b0 2(
+b0 3&
+b10010000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b1001000000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b1001000000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b1001000000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b10010 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b10010 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b10010 ~$
+b0 ~%
+
+#280000
+0!
+0&
+
+#285000
+1!
+b0 !#
+b0 !$
+b0 !)
+b0 ""
+b0 "$
+b0 "'
+b0 ")
+b0 #"
+b0 #$
+b0 #'
+b0 #)
+b10011000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 $!
+b0 $"
+b0 $'
+b0 $(
+b1 %%
+b0 %&
+b0 %(
+1&
+b0 &#
+b11 &%
+b0 &&
+b0 &(
+b0 '#
+b0 '%
+b0 '&
+b0 (#
+b0 ($
+b0 ()
+b0 )"
+b0 )$
+b0 )'
+b0 ))
+b10011000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 *
+b0 *"
+b0 *$
+b0 *'
+b0 *)
+b0 +"
+b0 +'
+b0 +(
+b0 ,%
+b0 ,&
+b0 ,(
+b0 -#
+b0 -&
+b0 -(
+b1 .&
+b0 /$
+b0 /)
+b0 0"
+b0 0'
+b0 1%
+b10011000 2!
+b0 2#
+b0 2(
+b0 3&
+b10011000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 4!
+b0 4$
+b0 4)
+b0 5"
+b0 5'
+b0 6%
+b0 7#
+b0 7%
+b0 7(
+b0 8#
+b0 8%
+b0 8&
+b0 9#
+b0 9$
+b0 9)
+b0 :"
+b0 :$
+b0 :'
+b0 :)
+b0 ;"
+b0 ;$
+b0 ;'
+b0 ;)
+b0 <"
+b0 <'
+b0 <(
+b0 =%
+b0 =&
+b0 =(
+b0 >#
+b0 >%
+b0 >&
+b0 >(
+b0 ?#
+b0 ?%
+b0 ?&
+b0 @#
+b0 @$
+b0 @)
+b0 A"
+b0 A$
+b0 A'
+b0 A)
+b0 B"
+b0 B$
+b0 B'
+b0 B)
+b0 C"
+b0 C'
+b0 C(
+b0 D%
+b0 D&
+b0 D(
+b0 E#
+b0 E&
+b0 E(
+b1 F&
+b0 G$
+b0 G)
+b0 H"
+b0 H'
+b1111111 I!
+b0 I%
+b0 J#
+b0 J%
+b0 J(
+b0 K#
+b0 K%
+b0 K&
+b0 L#
+b0 L$
+b0 L)
+b0 M"
+b0 M$
+b0 M'
+b0 M)
+b0 N"
+b0 N$
+b0 N'
+b0 N)
+b1001100000000000000000000000000000000 O!
+b0 O"
+b0 O'
+b0 O(
+b0 P%
+b0 P&
+b0 P(
+b0 Q#
+b0 Q%
+b0 Q&
+b0 Q(
+b0 R#
+b10000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 R%
+b1 R&
+b1001100000000000000000000000000000000 S#
+b0 S$
+b0 S)
+b0 T!
+b0 T"
+b0 T$
+b0 T'
+b0 T)
+b0 U"
+b1001100000000000000000000000000000000 U$
+b0 U'
+b0 V"
+b0 V'
+b0 V(
+b100000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000 W%
+b0 W&
+b0 W(
+b0 X#
+b1 X&
+b0 X(
+b0 Y!
+b0 Y&
+b10011 Z$
+b0 ["
+b0 ['
+b10000000000000000000000000000000000000000000000000001 \%
+b0 ]#
+b0 ](
+b0 ^!
+b0 ^&
+b0 _$
+b0 `"
+b0 `'
+b100000000000000000000 a%
+b0 b#
+b0 b(
+b0 c!
+b0 c&
+b0 d$
+b0 e"
+b0 e'
+b10000 f%
+b0 g#
+b0 g(
+b0 h!
+b0 h&
+b0 i$
+b0 j"
+b0 j$
+b0 j'
+b0 k"
+b0 k$
+b0 k%
+b0 l"
+b0 l#
+b0 l(
+b0 m!
+b0 m#
+b0 m&
+b0 m(
+b0 n!
+b0 n#
+b0 n&
+b0 n(
+b0 o!
+b0 o&
+b0 o'
+b0 p$
+b0 p%
+b0 p'
+b0 q"
+b0 q$
+b0 q%
+b0 q'
+b0 r"
+b10011 r$
+b10000 r%
+b0 s"
+b0 s#
+b0 s(
+b0 t!
+b0 t#
+b0 t&
+b0 t(
+b0 u!
+b0 u#
+b0 u&
+b0 u(
+b0 v!
+b0 v&
+b0 v'
+b0 w$
+b1 w%
+b0 w'
+b0 x"
+b0 x%
+b0 x'
+b0 y%
+b0 z#
+b0 z(
+b0 {!
+b0 {&
+b0 |$
+b0 }"
+b0 }$
+b0 }'
+b0 ~"
+b10011 ~$
+b0 ~%
+
+#290000
+0!
+0&
+
+#295000
+1!
+1&

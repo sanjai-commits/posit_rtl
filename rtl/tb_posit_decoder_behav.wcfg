@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_posit_decoder_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_posit_decoder" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="8.451 ns"></ZoomEndTime>
+      <Cursor1Time time="3.950 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="254"></NameColumnWidth>
+      <ValueColumnWidth column_width="128"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="12" />
+   <wvobject fp_name="/tb_posit_decoder/posit_val_i" type="array">
+      <obj_property name="ElementShortName">posit_val_i[7:0]</obj_property>
+      <obj_property name="ObjectShortName">posit_val_i[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_decoder/sign_bit_o" type="logic">
+      <obj_property name="ElementShortName">sign_bit_o</obj_property>
+      <obj_property name="ObjectShortName">sign_bit_o</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_decoder/regime_o" type="array">
+      <obj_property name="ElementShortName">regime_o[5:0]</obj_property>
+      <obj_property name="ObjectShortName">regime_o[5:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_decoder/exponent_o" type="array">
+      <obj_property name="ElementShortName">exponent_o[1:0]</obj_property>
+      <obj_property name="ObjectShortName">exponent_o[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_decoder/mantissa_o" type="array">
+      <obj_property name="ElementShortName">mantissa_o[3:0]</obj_property>
+      <obj_property name="ObjectShortName">mantissa_o[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_decoder/N" type="array">
+      <obj_property name="ElementShortName">N[31:0]</obj_property>
+      <obj_property name="ObjectShortName">N[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_decoder/ES" type="array">
+      <obj_property name="ElementShortName">ES[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ES[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider11">
+      <obj_property name="label">ss</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_decoder/dut/inst_1/data_in_i" type="array">
+      <obj_property name="ElementShortName">data_in_i[6:0]</obj_property>
+      <obj_property name="ObjectShortName">data_in_i[6:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_decoder/dut/inst_1/leading_bit_i" type="logic">
+      <obj_property name="ElementShortName">leading_bit_i</obj_property>
+      <obj_property name="ObjectShortName">leading_bit_i</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_decoder/dut/inst_1/run_count_o" type="array">
+      <obj_property name="ElementShortName">run_count_o[2:0]</obj_property>
+      <obj_property name="ObjectShortName">run_count_o[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_decoder/dut/inst_1/data_in_i" type="array">
+      <obj_property name="ElementShortName">data_in_i[6:0]</obj_property>
+      <obj_property name="ObjectShortName">data_in_i[6:0]</obj_property>
+   </wvobject>
+</wave_config>

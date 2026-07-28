@@ -1,0 +1,16 @@
+Time resolution is 1 ps
+Test Case 1
+Posit     = 01000000
+Sign      = 0
+Regime(k) = 0
+Exponent  = 0
+Mantissa  = 1000
+
+Test Case 2
+Posit     = 01010000
+Sign      = 0
+Regime(k) = 0
+Exponent  = 2
+Mantissa  = 1000
+
+$finish called at time : 20 ns : File "C:/Project work/Posit_implementation/SoftPosit/rtl/tb/posit_decoder_tb.v" Line 49

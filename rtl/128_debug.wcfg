@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_posit_top_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_posit_top" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="73.692 ns"></ZoomEndTime>
+      <Cursor1Time time="32.586 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="584"></NameColumnWidth>
+      <ValueColumnWidth column_width="498"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="15" />
+   <wvobject fp_name="/tb_posit_top/posit_valA_i" type="array">
+      <obj_property name="ElementShortName">posit_valA_i[7:0]</obj_property>
+      <obj_property name="ObjectShortName">posit_valA_i[7:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_top/posit_valB_i" type="array">
+      <obj_property name="ElementShortName">posit_valB_i[7:0]</obj_property>
+      <obj_property name="ObjectShortName">posit_valB_i[7:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider550">
+      <obj_property name="label">Multiplier</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_top/dut/u_core/exception_detector_mul_i/posit_multiplier_i/expA_o" type="array">
+      <obj_property name="ElementShortName">expA_o[3:0]</obj_property>
+      <obj_property name="ObjectShortName">expA_o[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_top/dut/u_core/exception_detector_mul_i/posit_multiplier_i/kA_o" type="array">
+      <obj_property name="ElementShortName">kA_o[7:0]</obj_property>
+      <obj_property name="ObjectShortName">kA_o[7:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_top/dut/u_core/exception_detector_mul_i/posit_multiplier_i/product_o" type="array">
+      <obj_property name="ElementShortName">product_o[7:0]</obj_property>
+      <obj_property name="ObjectShortName">product_o[7:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider555">
+      <obj_property name="label">Accumulator</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_top/dut/u_core/exception_detector_mul_i/posit_multiplier_i/sign_bit_o" type="logic">
+      <obj_property name="ElementShortName">sign_bit_o</obj_property>
+      <obj_property name="ObjectShortName">sign_bit_o</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_top/dut/u_core/posit_quire_accumulator_i/aligned_product" type="array">
+      <obj_property name="ElementShortName">aligned_product[127:0]</obj_property>
+      <obj_property name="ObjectShortName">aligned_product[127:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_top/dut/u_core/posit_quire_accumulator_i/quire_acc_ext_o" type="array">
+      <obj_property name="ElementShortName">quire_acc_ext_o[511:0]</obj_property>
+      <obj_property name="ObjectShortName">quire_acc_ext_o[511:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_top/dut/u_core/posit_quire_accumulator_i/carry_acc_o" type="logic">
+      <obj_property name="ElementShortName">carry_acc_o</obj_property>
+      <obj_property name="ObjectShortName">carry_acc_o</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_top/dut/u_core/posit_quire_accumulator_i/QUIRE_BIAS" type="array">
+      <obj_property name="ElementShortName">QUIRE_BIAS[31:0]</obj_property>
+      <obj_property name="ObjectShortName">QUIRE_BIAS[31:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider687">
+      <obj_property name="label">Encoder</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_top/dut/u_core/quire_encoder_i/quire_acc_i" type="array">
+      <obj_property name="ElementShortName">quire_acc_i[511:0]</obj_property>
+      <obj_property name="ObjectShortName">quire_acc_i[511:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_top/dut/u_core/quire_encoder_i/posit_val_o" type="array">
+      <obj_property name="ElementShortName">posit_val_o[7:0]</obj_property>
+      <obj_property name="ObjectShortName">posit_val_o[7:0]</obj_property>
+   </wvobject>
+</wave_config>

@@ -1,0 +1,7 @@
+Running: xsim.dir/posit_quire_acc_tb_behav/xsimk.exe -simmode gui -wdb posit_quire_acc_tb_behav.wdb -simrunnum 0 -socket 54686
+Design successfully loaded
+Design Loading Memory Usage: 28864 KB (Peak: 28864 KB)
+Design Loading CPU Usage: 687 ms
+Simulation completed
+Simulation Memory Usage: 30096 KB (Peak: 30096 KB)
+Simulation CPU Usage: 796 ms

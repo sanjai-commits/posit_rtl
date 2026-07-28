@@ -1,0 +1,7 @@
+Running: xsim.dir/quire_encoder_behav/xsimk.exe -simmode gui -wdb quire_encoder_behav.wdb -simrunnum 0 -socket 59960
+Design successfully loaded
+Design Loading Memory Usage: 29996 KB (Peak: 29996 KB)
+Design Loading CPU Usage: 921 ms
+Simulation completed
+Simulation Memory Usage: 31172 KB (Peak: 31172 KB)
+Simulation CPU Usage: 1030 ms

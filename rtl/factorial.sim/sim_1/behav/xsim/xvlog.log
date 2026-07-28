@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Project work/Posit_implementation/SoftPosit/rtl/factorial.srcs/sim_1/new/rand_tb.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module random_tb
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Project work/Posit_implementation/SoftPosit/rtl/factorial.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl

@@ -1,0 +1,9 @@
+0.7
+2020.2
+Nov  8 2024
+22:36:57
+C:/Project work/Posit_implementation/SoftPosit/rtl/header/POSIT_CONSTANT.vh,1779657726,verilog,,,,,,,,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/posit_optimization_2.sim/sim_1/behav/xsim/glbl.v,1724786425,verilog,,,,glbl,,,,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/posit_optimization_2.srcs/sources_1/new/leading_bit_detector.v,1784569144,verilog,,C:/Project work/Posit_implementation/SoftPosit/rtl/posit_optimization_2.srcs/sources_1/new/posit_decoder.v,,leading_bit_detector,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/posit_optimization_2.srcs/sources_1/new/posit_decoder.v,1784569515,verilog,,C:/Project work/Posit_implementation/SoftPosit/rtl/tb/posit_decoder_tb.v,C:/Project work/Posit_implementation/SoftPosit/rtl/header/POSIT_CONSTANT.vh,posit_decoder,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/tb/posit_decoder_tb.v,1784569369,verilog,,,,tb_posit_decoder,,,../../../../header,,,,,

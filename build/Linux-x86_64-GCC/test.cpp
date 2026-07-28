@@ -2,25 +2,36 @@
 #include <cstdint>
 
 extern "C" {
-#include "softposit.h"
+    #include "softposit.h"
 }
 
 int main()
 {
-    // // Example posit value
-    uint8_t my_8bit_posit = 0x12;
+    uint8_t my_8bit_positA = 0xBF;
+    uint8_t my_8bit_positB = 0xB8;
 
-//     // Align 8-bit posit to MSB of 32-bit container
-    uint32_t raw_bits_aligned = (uint32_t)my_8bit_posit << 24;
+    uint32_t rawA = (uint32_t)my_8bit_positA << 24;
+    uint32_t rawB = (uint32_t)my_8bit_positB << 24;
 
-//     // Cast to dynamic ES=2 posit
-    posit_2_t p_dynamic = castPX2(raw_bits_aligned);
+    posit_2_t pA = castPX2(rawA);
+    posit_2_t pB = castPX2(rawB);
 
-//     // Convert to double
-    double result = convertPX2ToDouble(p_dynamic);
+    quire_2_t q;
+    q = qX2Clr();
+    q = qX2_fdp_add(q, pA, pB);
 
-    std::cout << "cpp.. Double value = " << result << std::endl;
+    posit_2_t pResult = qX2_to_pX2(q, 8);
+
+    double resultA = convertPX2ToDouble(pA);
+    double resultB = convertPX2ToDouble(pB);
+
+    std::cout << "A = " << resultA << std::endl;
+    std::cout << "B = " << resultB << std::endl;
+
+    double result = convertPX2ToDouble(pResult);
+
+    std::cout << "\nDEBUG VALUES" << std::endl;
+    std::cout << "MulAdd q_out = " << result << std::endl;
 
     return 0;
 }
-

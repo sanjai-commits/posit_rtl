@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Project work/Posit_implementation/SoftPosit/rtl/systemverilog/sv_src/quire_encoder.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module quire_encoder
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Project work/Posit_implementation/SoftPosit/rtl/systemverilog/sv_tb/quire_encoder_tb.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module quire_encoder_tb

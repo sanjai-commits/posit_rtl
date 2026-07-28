@@ -1,0 +1,7 @@
+Running: xsim.dir/lzd_4bit_tb_behav/xsimk.exe -simmode gui -wdb lzd_4bit_tb_behav.wdb -simrunnum 0 -socket 57070
+Design successfully loaded
+Design Loading Memory Usage: 29872 KB (Peak: 29872 KB)
+Design Loading CPU Usage: 983 ms
+Simulation completed
+Simulation Memory Usage: 31008 KB (Peak: 31008 KB)
+Simulation CPU Usage: 1203 ms

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_posit_mac_quire_core_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_posit_mac_quire_core" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="411.999 ns"></ZoomEndTime>
+      <Cursor1Time time="365.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="322"></NameColumnWidth>
+      <ValueColumnWidth column_width="102"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="10" />
+   <wvobject type="divider" fp_name="divider92">
+      <obj_property name="label">Acc</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_mac_quire_core/dut/posit_quire_accumulator_i/q_i" type="array">
+      <obj_property name="ElementShortName">q_i[127:0]</obj_property>
+      <obj_property name="ObjectShortName">q_i[127:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_mac_quire_core/dut/posit_quire_accumulator_i/quire_acc_o" type="array">
+      <obj_property name="ElementShortName">quire_acc_o[127:0]</obj_property>
+      <obj_property name="ObjectShortName">quire_acc_o[127:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_mac_quire_core/dut/posit_quire_accumulator_i/quire_nar_o" type="logic">
+      <obj_property name="ElementShortName">quire_nar_o</obj_property>
+      <obj_property name="ObjectShortName">quire_nar_o</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_mac_quire_core/dut/posit_quire_accumulator_i/carry_acc_o" type="logic">
+      <obj_property name="ElementShortName">carry_acc_o</obj_property>
+      <obj_property name="ObjectShortName">carry_acc_o</obj_property>
+   </wvobject>
+   <wvobject type="divider" fp_name="divider97">
+      <obj_property name="label">Encoder</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_mac_quire_core/dut/quire_encoder_i/quire_acc_i" type="array">
+      <obj_property name="ElementShortName">quire_acc_i[127:0]</obj_property>
+      <obj_property name="ObjectShortName">quire_acc_i[127:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_mac_quire_core/dut/quire_encoder_i/kA_e_o" type="array">
+      <obj_property name="ElementShortName">kA_e_o[9:0]</obj_property>
+      <obj_property name="ObjectShortName">kA_e_o[9:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_mac_quire_core/dut/quire_encoder_i/expA_e_o" type="array">
+      <obj_property name="ElementShortName">expA_e_o[7:0]</obj_property>
+      <obj_property name="ObjectShortName">expA_e_o[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_posit_mac_quire_core/dut/quire_encoder_i/regime_e_o" type="array">
+      <obj_property name="ElementShortName">regime_e_o[7:0]</obj_property>
+      <obj_property name="ObjectShortName">regime_e_o[7:0]</obj_property>
+   </wvobject>
+</wave_config>

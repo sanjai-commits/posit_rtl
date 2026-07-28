@@ -1,0 +1,7 @@
+Running: xsim.dir/posit_decoder_behav/xsimk.exe -simmode gui -wdb posit_decoder_behav.wdb -simrunnum 0 -socket 53488
+Design successfully loaded
+Design Loading Memory Usage: 29620 KB (Peak: 29620 KB)
+Design Loading CPU Usage: 984 ms
+Simulation completed
+Simulation Memory Usage: 30736 KB (Peak: 30736 KB)
+Simulation CPU Usage: 1046 ms

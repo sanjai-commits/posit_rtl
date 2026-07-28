@@ -67,7 +67,7 @@ initial begin
 
     // +1 × +1
     @(posedge clk);
-    posit_valA_i <= 8'h40;
+    posit_valA_i <= 8'hFC;
     posit_valB_i <= 8'h40;
 
     // +1 × +2

@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Mon Jul 20 19:57:58 2026
+# Process ID         : 43636
+# Current directory  : C:/Project work/Posit_implementation/SoftPosit/rtl/posit_optimization_2.runs/synth_1
+# Command line       : vivado.exe -log posit_decoder.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source posit_decoder.tcl
+# Log file           : C:/Project work/Posit_implementation/SoftPosit/rtl/posit_optimization_2.runs/synth_1/posit_decoder.vds
+# Journal file       : C:/Project work/Posit_implementation/SoftPosit/rtl/posit_optimization_2.runs/synth_1\vivado.jou
+# Running On         : SANJAI
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 7 8840HS w/ Radeon 780M Graphics     
+# CPU Frequency      : 3294 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16423 MB
+# Swap memory        : 17990 MB
+# Total Virtual      : 34414 MB
+# Available Virtual  : 4080 MB
+#-----------------------------------------------------------
+source posit_decoder.tcl -notrace

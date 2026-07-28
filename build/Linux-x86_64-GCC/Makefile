@@ -67,7 +67,7 @@ else
 endif
 
 C_INCLUDES = -I. -I$(SOURCE_DIR)/$(SPECIALIZE_TYPE) -I$(SOURCE_DIR)/include
-OPTIMISATION  = -O2 #-march=core-avx2
+OPTIMISATION  = -O0 -g #-O2 #-march=core-avx2
 COMPILE_C = \
   $(COMPILER) -std=gnu11 -c -Werror-implicit-function-declaration -DSOFTPOSIT_FAST_INT64 \
     $(SOFTPOSIT_OPTS) $(C_INCLUDES) $(OPTIMISATION) \

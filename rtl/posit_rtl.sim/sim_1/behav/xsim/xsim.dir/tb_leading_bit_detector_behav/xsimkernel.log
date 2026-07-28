@@ -1,0 +1,7 @@
+Running: xsim.dir/tb_leading_bit_detector_behav/xsimk.exe -simmode gui -wdb tb_leading_bit_detector_behav.wdb -simrunnum 0 -socket 49714
+Design successfully loaded
+Design Loading Memory Usage: 28720 KB (Peak: 28720 KB)
+Design Loading CPU Usage: 718 ms
+Simulation completed
+Simulation Memory Usage: 29992 KB (Peak: 29992 KB)
+Simulation CPU Usage: 796 ms

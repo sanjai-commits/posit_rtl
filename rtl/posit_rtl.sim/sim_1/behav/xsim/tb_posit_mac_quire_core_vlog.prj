@@ -1,0 +1,19 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  --include "../../../../header" \
+"../../../../src/exception_detector.v" \
+"../../../../src/exception_detector_mul.v" \
+"../../../../src/leading_bit_detector.v" \
+"../../../../src/leading_zero_counter.v" \
+"../../../../src/lzd_4bit.v" \
+"../../../../src/posit_decoder.v" \
+"../../../../src/posit_mac_quire_core.v" \
+"../../../../src/posit_multiplier.v" \
+"../../../../src/posit_quire_accumulator.v" \
+"../../../../src/quire_encoder.v" \
+"../../../../tb/posit_top_tb.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

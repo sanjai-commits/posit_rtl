@@ -19,8 +19,8 @@ extern "C" {
 } // extern "C"
 
 int main() {
-    uint8_t my_8bit_positA = 0x12;
-    uint8_t my_8bit_positB = 0x77;
+    uint8_t my_8bit_positA = 0x0B;
+    uint8_t my_8bit_positB = 0x7E;
 
     uint32_t rawA =(uint32_t)my_8bit_positA << 24;
     uint32_t rawB =(uint32_t)my_8bit_positB << 24;

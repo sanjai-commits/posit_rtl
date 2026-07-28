@@ -1,0 +1,11 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  --include "../../../../header" \
+"../../../../src/leading_bit_detector.v" \
+"../../../../src/posit_decoder.v" \
+"../../../../tb/posit_decoder_tb.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

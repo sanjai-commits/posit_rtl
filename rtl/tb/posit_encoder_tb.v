@@ -1,84 +1,63 @@
 `timescale 1ns/1ps
 
-module tb_quire_encoder;
+module tb;
 
-    // Parameters
-    parameter N      = 8;
-    parameter ES     = 2;
-    parameter FRAC_W = 64;
-    parameter Q_DIM  = 128;
+parameter N          = 8;
+parameter ES         = 2;
+parameter FRAC_WIDTH = 64;
+parameter Q_DIM      = 107;
 
-    // Inputs
-    reg  [Q_DIM-1:0] quire_acc_i;
-    reg              quire_nar_i;
+reg clk;
+reg rst_n;
+reg signed [Q_DIM-1:0] quire_acc_i;
+reg quire_nar_i;
 
-    // Outputs
-    wire signed [9:0] kA_e_o;
-    wire [N-1:0]      expA_e_o;
-    wire [31:0]       regime_e_o;
-    wire [FRAC_W-1:0] frac64A_o;
+wire [N-1:0] posit_val_o;
 
-    // DUT
-    quire_encoder #(
-        .N(N),
-        .ES(ES),
-        .FRAC_W(FRAC_W),
-        .Q_DIM(Q_DIM)
-    ) dut (
-        .quire_acc_i (quire_acc_i),
-        .quire_nar_i (quire_nar_i),
-        .kA_e_o      (kA_e_o),
-        .expA_e_o    (expA_e_o),
-        .regime_e_o  (regime_e_o),
-        .frac64A_o   (frac64A_o)
-    );
+quire_encoder #(
+    .N(N),
+    .ES(ES),
+    .FRAC_WIDTH(FRAC_WIDTH),
+    .Q_DIM(Q_DIM)
+) dut (
+    .clk(clk),
+    .rst_n(rst_n),
+    .quire_acc_i(quire_acc_i),
+    .quire_nar_i(quire_nar_i),
+    .posit_val_o(posit_val_o)
+);
 
-    // Stimulus
-    initial begin
+always #5 clk = ~clk;
 
-        // Test 1: Zero quire
-        quire_acc_i = 128'd0;
-        quire_nar_i = 1'b0;
-        #10;
+initial begin
+    clk = 0;
+    rst_n = 0;
+    quire_acc_i = 0;
+    quire_nar_i = 0;
 
-        // Test 2: Positive value
-        quire_acc_i = 128'h0000_0000_0000_0001_0000_0000_0000_0000;
-        #10;
+    #20;
+    rst_n = 1;
 
-        // Test 3: Negative value (MSB set)
-        quire_acc_i = 128'h8000_0000_0000_0000_0000_0000_0000_0000;
-        #10;
+    // Apply one test value
+    quire_acc_i = 107'h0000000000000000000000001;   // change this value
+    quire_nar_i = 0;
 
-        // Test 4: Random value
-        quire_acc_i = 128'h1234_5678_9ABC_DEF0_1357_2468_ABCD_EF01;
-        #10;
+    @(posedge clk);    // Stage 1 register
+    @(posedge clk);    // Stage 2 output
 
-        // Test 5: All ones
-        quire_acc_i = {Q_DIM{1'b1}};
-        #10;
+    $display("----------------------------");
+    $display("Input      = %h", quire_acc_i);
+    $display("zeros_q    = %0d", dut.zeros_q);
+    $display("zero_count = %0d", dut.zero_count_w);
+    $display("shifted    = %0d", dut.shifted_amt);
+    $display("kA         = %0d", dut.kA);
+    $display("expA       = %0d", dut.expA);
+    $display("regA       = %0d", dut.regA);
+    $display("frac64     = %h", dut.frac64A_w);
+    $display("posit_out  = %h", posit_val_o);
 
-        // Test 6: NaR
-        quire_nar_i = 1'b1;
-        quire_acc_i = 128'd0;
-        #10;
-
-        $finish;
-    end
-
-    // Monitor
-    initial begin
-        $display("Time\tNaR\tSign\tQuire");
-        $monitor("%0t\t%b\t%b\t%h",
-                 $time,
-                 quire_nar_i,
-                 quire_acc_i[Q_DIM-1],
-                 quire_acc_i);
-    end
-
-    // Wave dump
-    initial begin
-        $dumpfile("tb_quire_encoder.vcd");
-        $dumpvars(0, tb_quire_encoder);
-    end
+    #10;
+    $finish;
+end
 
 endmodule

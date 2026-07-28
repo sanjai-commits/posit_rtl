@@ -1,0 +1,23 @@
+0.7
+2020.2
+Nov  8 2024
+22:36:57
+C:/Project work/Posit_implementation/SoftPosit/rtl/header/POSIT_CONSTANT.vh,1779657726,verilog,,,,,,,,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/posit_rtl.sim/sim_1/behav/xsim/glbl.v,1779657726,verilog,,,,glbl,,,,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/src/exception_detector.v,1782386954,verilog,,C:/Project work/Posit_implementation/SoftPosit/rtl/src/exception_detector_mul.v,C:/Project work/Posit_implementation/SoftPosit/rtl/header/POSIT_CONSTANT.vh,exception_detector,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/src/exception_detector_mul.v,1783186613,verilog,,C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_bit_detector.v,C:/Project work/Posit_implementation/SoftPosit/rtl/header/POSIT_CONSTANT.vh,exception_detector_mul,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_bit_detector.v,1783192777,verilog,,C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v,,leading_bit_detector,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v,1783445935,verilog,,C:/Project work/Posit_implementation/SoftPosit/rtl/src/lzd_4bit.v,,leading_zero_counter,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/src/lzd_4bit.v,1783449213,verilog,,C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_zero_counter.v,,lzd_4bit,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_decoder.v,1782389742,verilog,,C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_mac_quire_core.v,C:/Project work/Posit_implementation/SoftPosit/rtl/header/POSIT_CONSTANT.vh;C:/Project work/Posit_implementation/SoftPosit/rtl/src/leading_bit_detector.v,posit_decoder,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_mac_quire.v,1783186476,verilog,,C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_mac_quire_core.v,,posit_mac_quire,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_mac_quire_core.v,1783440924,verilog,,C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_multiplier.v,C:/Project work/Posit_implementation/SoftPosit/rtl/header/POSIT_CONSTANT.vh,posit_mac_quire_core,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_multiplier.v,1783186685,verilog,,C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_quire_accumulator.v,C:/Project work/Posit_implementation/SoftPosit/rtl/header/POSIT_CONSTANT.vh,posit_multiplier,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_quire_accumulator.v,1783252851,verilog,,C:/Project work/Posit_implementation/SoftPosit/rtl/src/quire_encoder.v,,posit_quire_accumulator,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/src/quire_encoder.v,1783003384,verilog,,C:/Project work/Posit_implementation/SoftPosit/rtl/tb/posit_top_tb.v,,quire_encoder,,uvm,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/systemverilog/sv_tb/quire_encoder_tb.sv,1782384907,systemVerilog,,,,quire_encoder_tb,,uvm,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/tb/leading_bit_detector_tb.sv,1776540748,systemVerilog,,,,tb_leading_bit_detector,,uvm,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/tb/leading_zero_counter_tb.v,1782383699,verilog,,,,leading_zero_counter_tb,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/tb/posit_decoder_tb.v,1779657726,verilog,,C:/Project work/Posit_implementation/SoftPosit/rtl/src/posit_multiplier.v,,posit_decoder_tb,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/tb/posit_encoder_tb.v,1779657726,verilog,,,,posit_encoder_tb,,,../../../../header,,,,,
+C:/Project work/Posit_implementation/SoftPosit/rtl/tb/posit_top_tb.v,1782755502,verilog,,,,tb_posit_mac_quire_core,,,../../../../header,,,,,
