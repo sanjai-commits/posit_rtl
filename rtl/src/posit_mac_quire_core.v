@@ -20,6 +20,10 @@ wire                        carry_acc_w;
 
 wire                        zero_flag_w;
 wire                        nar_flag_w;
+wire                        zero_flagA_w;
+wire                        nar_flagA_w;
+wire                        zero_flagB_w;
+wire                        nar_flagB_w;
 wire                        sign_bitA;
 wire                        sign_bitB;
 
@@ -39,7 +43,7 @@ wire        [1:0]           exponent_b_w;
 
 wire                        quire_nar_w;
 
-// ----- Exception Detector and Decoder------
+// ----------- Decoder -------------------------
 posit_decoder #(
     .N(N),
     .ES(ES)

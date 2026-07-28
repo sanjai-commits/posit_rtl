@@ -7,9 +7,10 @@ module posit_decoder #(
     parameter       ES = 2
 )(
     input           [N-1:0]posit_val_i,
-    output                 sign_bit_o,
-    output signed   [5:0]  regime_o,
-    output          [1:0]  exponent_o,
+    output          sign_bit_o,
+    // output signed   [5:0] scale_val_o,
+    output signed   [5:0] regime_o,
+    output          [1:0] exponent_o,
     output   reg    [N-5:0]mantissa_o
 );
 
@@ -97,7 +98,7 @@ always @(*) begin
         fract_bits = 3'd0;
     end
     else begin //when fract is 1/2/3 bits
-        fract_bits = posit_m            ag & fract_mask;//equals  shift_amt[2:0] with mask
+        fract_bits = posit_mag & fract_mask;//equals  shift_amt[2:0] with mask
     end
 end
 
