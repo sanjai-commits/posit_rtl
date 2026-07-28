@@ -114,8 +114,6 @@ quire_encoder #(
     .ES(ES),
     .Q_DIM(Q_DIM)
 ) quire_encoder_i (
-    .clk(clk),
-    .rst_n(rst_n),
     .quire_acc_i(quire_acc_w),
     .quire_nar_i(quire_nar_w),
     .posit_val_o(posit_val_o)
